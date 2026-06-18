@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-dark: #0f172a;
+  --color-brand-darker: #020617;
+  --color-brand-light: #f8fafc;
+  --color-brand-cyan: #0ea5e9;
+  --color-brand-indigo: #635bff;
+  --color-brand-violet: #8b5cf6;
+  --color-brand-purple: #a855f7;
+  --color-brand-pink: #ec4899;
+  --font-outfit: var(--font-outfit), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+}
+
+/* Custom base resets and overrides */
+body {
+  background-color: #ffffff;
+  color: #0f172a; /* slate-900 */
+}
+
+/* Light-theme Glassmorphism & Shadow Panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8); /* slate-200 */
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(99, 91, 255, 0.3); /* brand-indigo */
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1; /* slate-300 */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #635bff; /* brand-indigo */
+}
