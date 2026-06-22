@@ -78,19 +78,19 @@ export default function Header() {
             <a href="#features" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
               Blog
             </a>
-            <a href="#contact" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
+            <Link href="/contact" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
               Contact Us
-            </a>
+            </Link>
           </nav>
 
           {/* Book Demo Button */}
           <div className="hidden md:flex items-center">
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_10px_25px_rgba(99,91,255,0.15)] hover:scale-[1.02] transition-all duration-200 cursor-pointer"
             >
               Book Free Demo
-            </a>
+            </Link>
           </div>
 
           {/* Mobile menu button */}
@@ -174,18 +174,18 @@ export default function Header() {
           <a href="#features" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
             Blog
           </a>
-          <a href="#contact" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+          <Link href="/contact" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
             Contact Us
-          </a>
+          </Link>
           
           <div className="pt-4 pb-2 px-3">
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               onClick={() => setIsOpen(false)}
               className="block w-full text-center py-3 rounded-full text-base font-semibold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_4px_15px_rgba(99,91,255,0.15)] transition-all"
             >
               Book Demo
-            </a>
+            </Link>
           </div>
         </div>
       </div>
