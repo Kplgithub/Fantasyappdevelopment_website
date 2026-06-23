@@ -1,16 +1,89 @@
 import Hero from "@/components/Hero";
 import SportsSelector from "@/components/SportsSelector";
 import Features from "@/components/Features";
+import ServicesSection from "@/components/ServicesSection";
 import HowItWorks from "@/components/HowItWorks";
+import DevProcess from "@/components/sports/DevProcess";
+import SportFAQs from "@/components/sports/SportFAQs";
 import ContactCTA from "@/components/ContactCTA";
 
 export default function Home() {
+  const processSteps = [
+    {
+      title: "Business Analysis",
+      description: "We understand your target audience, sports categories, monetization strategy, and project goals."
+    },
+    {
+      title: "Product Planning",
+      description: "Our team creates a detailed roadmap including features, user journeys, and platform architecture."
+    },
+    {
+      title: "UI/UX Design",
+      description: "We design intuitive user experiences that encourage participation and improve retention."
+    },
+    {
+      title: "Development",
+      description: "Our developers build secure, scalable, and high-performance applications for web and mobile platforms."
+    },
+    {
+      title: "API Integration",
+      description: "We integrate reliable sports data providers for real-time match updates and scoring."
+    },
+    {
+      title: "Testing",
+      description: "Every feature undergoes extensive testing to ensure smooth performance and security."
+    },
+    {
+      title: "Launch",
+      description: "We deploy your platform and ensure everything runs seamlessly."
+    },
+    {
+      title: "Ongoing Support",
+      description: "Our team provides maintenance, updates, and feature enhancements after launch."
+    }
+  ];
+
+  const faqItems = [
+    {
+      question: "How much does fantasy sports app development cost?",
+      answer: "The cost depends on the features, the sports it supports, how complicated the platform is, any integrations needed, and how much customization is required. Projects can vary from simple MVP solutions to complex fantasy sports systems for large businesses."
+    },
+    {
+      question: "How long does development take?",
+      answer: "Most fantasy sports applications require between 8 and 20 weeks, depending on the project scope."
+    },
+    {
+      question: "Do you provide white label fantasy sports solutions?",
+      answer: "Yes. We offer ready-to-launch white label solutions that can be customized according to your brand requirements."
+    },
+    {
+      question: "Can you build a platform similar to leading fantasy sports apps?",
+      answer: "Yes. We develop custom fantasy sports apps with unique branding, advanced functionality, and scalable architecture tailored to your business goals."
+    },
+    {
+      question: "Do you provide post-launch support?",
+      answer: "Yes. We offer maintenance, updates, security monitoring, and technical support after launch."
+    }
+  ];
+
   return (
     <div className="flex flex-col bg-brand-dark min-h-screen text-zinc-100 overflow-x-hidden">
       <Hero />
       <SportsSelector />
       <Features />
+      <ServicesSection />
       <HowItWorks />
+      <DevProcess
+        process={processSteps}
+        accentGradient="from-brand-indigo via-brand-violet to-brand-cyan"
+        badgeBg="bg-indigo-50 border-indigo-100/80 text-brand-indigo"
+      />
+      <SportFAQs
+        faqs={faqItems}
+        accentGradient="from-brand-indigo via-brand-violet to-brand-cyan"
+        badgeBg="bg-indigo-50 border-indigo-100/80 text-brand-indigo"
+        bgClass="bg-brand-light border-y border-slate-200/50"
+      />
       <ContactCTA />
     </div>
   );

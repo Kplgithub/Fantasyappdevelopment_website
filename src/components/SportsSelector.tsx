@@ -64,7 +64,7 @@ export default function SportsSelector() {
               <motion.div
                 key={sport.name}
                 variants={cardVariants}
-                className="bg-white border border-slate-200/60 p-6 rounded-2xl text-center group cursor-pointer flex flex-col items-center justify-center gap-4 transition-all duration-300 hover:shadow-[0_15px_30px_-10px_rgba(99,91,255,0.08)] hover:border-brand-indigo/35 hover:-translate-y-1"
+                className="bg-white border border-slate-200/60 p-6 rounded-2xl text-center group cursor-pointer flex flex-col items-center justify-center gap-4 transition-all duration-300 hover:shadow-[0_15px_30px_-10px_rgba(16,120,248,0.08)] hover:border-brand-indigo/35 hover:-translate-y-1"
               >
                 <div className="h-12 w-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center group-hover:bg-brand-indigo group-hover:border-brand-indigo group-hover:text-white text-brand-indigo transition-all duration-300">
                   <Icon className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />

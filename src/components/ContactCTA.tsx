@@ -7,9 +7,9 @@ export default function ContactCTA() {
     <section className="py-24 bg-white relative overflow-hidden">
       {/* Background blurs */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-indigo/5 rounded-full blur-[140px] pointer-events-none" />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div 
+        <motion.div
           className="max-w-4xl mx-auto text-center bg-gradient-to-tr from-slate-50 via-white to-slate-50 p-12 md:p-16 rounded-[32px] border border-slate-200/80 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.04)]"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -27,7 +27,7 @@ export default function ContactCTA() {
               href="https://api.whatsapp.com/send?phone=917300362111"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-4 rounded-full text-base font-semibold text-white bg-brand-indigo hover:bg-indigo-700 hover:scale-[1.02] shadow-[0_8px_20px_rgba(99,91,255,0.18)] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-4 rounded-full text-base font-semibold text-white bg-brand-indigo hover:bg-indigo-700 hover:scale-[1.02] shadow-[0_8px_20px_rgba(16,120,248,0.18)] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
             >
               Get Free Consultation
             </a>

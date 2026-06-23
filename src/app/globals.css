@@ -5,7 +5,10 @@
   --color-brand-darker: #020617;
   --color-brand-light: #f8fafc;
   --color-brand-cyan: #0ea5e9;
-  --color-brand-indigo: #635bff;
+  --color-brand-indigo: #1078F8;
+  --color-indigo-50: #f0f7ff;
+  --color-indigo-100: #d8ebff;
+  --color-indigo-700: #0b5cb3;
   --color-brand-violet: #8b5cf6;
   --color-brand-purple: #a855f7;
   --color-brand-pink: #ec4899;
@@ -34,7 +37,7 @@ body {
 .glass-panel-hover:hover {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(99, 91, 255, 0.3); /* brand-indigo */
+  border-color: rgba(16, 120, 248, 0.3); /* brand-indigo */
   box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
 }
 
@@ -50,5 +53,5 @@ body {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #635bff; /* brand-indigo */
+  background: #1078F8; /* brand-indigo */
 }

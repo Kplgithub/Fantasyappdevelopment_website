@@ -9,12 +9,14 @@ interface SportFAQsProps {
   faqs: FAQItem[];
   accentGradient: string;
   badgeBg: string;
+  bgClass?: string;
 }
 
 export default function SportFAQs({
   faqs,
   accentGradient,
-  badgeBg
+  badgeBg,
+  bgClass = "bg-slate-50/50 border-t border-slate-100"
 }: SportFAQsProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -23,7 +25,7 @@ export default function SportFAQs({
   };
 
   return (
-    <section className="py-24 bg-slate-50/50 border-t border-slate-100 relative overflow-hidden" id="faqs">
+    <section className={`py-24 ${bgClass} relative overflow-hidden`} id="faqs">
       {/* Background soft glowing lights */}
       <div className="absolute bottom-[-10%] right-[-5%] w-[400px] h-[400px] bg-sky-50/40 rounded-full blur-[100px] pointer-events-none" />
 

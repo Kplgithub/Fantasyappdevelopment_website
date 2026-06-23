@@ -149,7 +149,7 @@ export default function Features() {
               return (
                 <div
                   key={index}
-                  className="bg-white border border-slate-200/60 p-8 rounded-2xl space-y-4 shadow-sm hover:shadow-[0_15px_30px_-10px_rgba(99,91,255,0.08)] hover:border-brand-indigo/35 hover:-translate-y-1 transition-all duration-300"
+                  className="bg-white border border-slate-200/60 p-8 rounded-2xl space-y-4 shadow-sm hover:shadow-[0_15px_30px_-10px_rgba(16,120,248,0.08)] hover:border-brand-indigo/35 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="h-10 w-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-brand-indigo">
                     <Icon className="h-5 w-5" />

@@ -93,7 +93,7 @@ export default function Header() {
           <div className="hidden md:flex items-center">
             <Link
               href="/contact"
-              className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_10px_25px_rgba(99,91,255,0.15)] hover:scale-[1.02] transition-all duration-200 cursor-pointer"
+              className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_10px_25px_rgba(16,120,248,0.15)] hover:scale-[1.02] transition-all duration-200 cursor-pointer"
             >
               Book Free Demo
             </Link>
@@ -188,7 +188,7 @@ export default function Header() {
             <Link
               href="/contact"
               onClick={() => setIsOpen(false)}
-              className="block w-full text-center py-3 rounded-full text-base font-semibold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_4px_15px_rgba(99,91,255,0.15)] transition-all"
+              className="block w-full text-center py-3 rounded-full text-base font-semibold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_4px_15px_rgba(16,120,248,0.15)] transition-all"
             >
               Book Demo
             </Link>

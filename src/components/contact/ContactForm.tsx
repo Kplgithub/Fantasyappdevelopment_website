@@ -240,7 +240,7 @@ export default function ContactForm() {
                               type="button"
                               onClick={() => handlePlatformToggle(opt)}
                               className={`px-4 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${isSelected
-                                ? "bg-indigo-50 border-brand-indigo text-brand-indigo shadow-[0_2px_8px_rgba(99,91,255,0.08)]"
+                                ? "bg-indigo-50 border-brand-indigo text-brand-indigo shadow-[0_2px_8px_rgba(16,120,248,0.08)]"
                                 : "bg-white border-slate-200 hover:border-slate-300 text-slate-600"
                                 }`}
                             >
@@ -270,7 +270,7 @@ export default function ContactForm() {
                                 }
                               }}
                               className={`px-4 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${isSelected
-                                ? "bg-indigo-50 border-brand-indigo text-brand-indigo shadow-[0_2px_8px_rgba(99,91,255,0.08)]"
+                                ? "bg-indigo-50 border-brand-indigo text-brand-indigo shadow-[0_2px_8px_rgba(16,120,248,0.08)]"
                                 : "bg-white border-slate-200 hover:border-slate-300 text-slate-600"
                                 }`}
                             >
@@ -301,7 +301,7 @@ export default function ContactForm() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 rounded-xl text-sm font-bold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_10px_25px_rgba(99,91,255,0.18)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-85 disabled:pointer-events-none"
+                      className="w-full py-4 rounded-xl text-sm font-bold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_10px_25px_rgba(16,120,248,0.18)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-85 disabled:pointer-events-none"
                     >
                       {isSubmitting ? (
                         <>

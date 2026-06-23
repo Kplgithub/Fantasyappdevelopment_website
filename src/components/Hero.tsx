@@ -74,7 +74,7 @@ export default function Hero() {
             >
               <Link
                 href="/contact"
-                className="px-8 py-4 rounded-full text-base font-semibold text-white bg-brand-indigo hover:bg-indigo-700 hover:scale-[1.02] shadow-[0_10px_25px_rgba(99,91,255,0.2)] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                className="px-8 py-4 rounded-full text-base font-semibold text-white bg-brand-indigo hover:bg-indigo-700 hover:scale-[1.02] shadow-[0_10px_25px_rgba(16,120,248,0.2)] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
               >
                 Book a Free Demo <ArrowRight className="h-5 w-5" />
               </Link>

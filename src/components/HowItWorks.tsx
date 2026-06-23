@@ -68,7 +68,7 @@ export default function HowItWorks() {
             <motion.div
               key={idx}
               variants={cardVariants}
-              className="bg-white border border-slate-200/60 p-8 rounded-2xl relative shadow-sm hover:shadow-[0_15px_30px_-10px_rgba(99,91,255,0.08)] hover:border-brand-indigo/35 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between min-h-[220px] group cursor-pointer"
+              className="bg-white border border-slate-200/60 p-8 rounded-2xl relative shadow-sm hover:shadow-[0_15px_30px_-10px_rgba(16,120,248,0.08)] hover:border-brand-indigo/35 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between min-h-[220px] group cursor-pointer"
             >
               <div className="flex justify-between items-start">
                 <span className="font-outfit text-5xl font-black text-slate-200/80 group-hover:text-brand-indigo/15 transition-colors duration-300 leading-none">
