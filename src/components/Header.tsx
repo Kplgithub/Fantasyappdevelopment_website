@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,9 +24,14 @@ export default function Header() {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center gap-2">
-              <span className="font-outfit text-2xl font-extrabold tracking-tight text-slate-900">
-                FANTASY<span className="text-brand-indigo">APP</span>
-              </span>
+              <Image
+                src="/fantasy-logo.jpeg"
+                alt="FantasyApp Logo"
+                width={160}
+                height={40}
+                className="h-10 w-auto object-contain"
+                priority
+              />
             </Link>
           </div>
 
@@ -39,7 +45,7 @@ export default function Header() {
             </a>
 
             {/* Dropdown Menu */}
-            <div 
+            <div
               className="relative"
               onMouseEnter={() => setIsServicesOpen(true)}
               onMouseLeave={() => setIsServicesOpen(false)}
@@ -177,7 +183,7 @@ export default function Header() {
           <Link href="/contact" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
             Contact Us
           </Link>
-          
+
           <div className="pt-4 pb-2 px-3">
             <Link
               href="/contact"
