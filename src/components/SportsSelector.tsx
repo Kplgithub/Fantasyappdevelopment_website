@@ -1,23 +1,18 @@
 "use client";
 
+import React from "react";
 import { motion } from "framer-motion";
-import {
-  Trophy,
-  Target,
-  Gamepad2,
-  Activity,
-  Zap,
-  Award
-} from "lucide-react";
+import { GiCricketBat, GiHockey } from "react-icons/gi";
+import { FaFutbol, FaBasketball, FaGamepad, FaFootball } from "react-icons/fa6";
 
 export default function SportsSelector() {
   const sports = [
-    { name: "Cricket", icon: Target, count: "14 Leagues Live" },
-    { name: "Football", icon: Trophy, count: "8 Leagues Live" },
-    { name: "Basketball", icon: Zap, count: "5 Leagues Live" },
-    { name: "Hockey", icon: Activity, count: "3 Leagues Live" },
-    { name: "eSports", icon: Gamepad2, count: "12 tournaments" },
-    { name: "Rugby", icon: Award, count: "2 Leagues Live" },
+    { name: "Cricket", icon: GiCricketBat, count: "14 Leagues Live" },
+    { name: "Football", icon: FaFutbol, count: "8 Leagues Live" },
+    { name: "Basketball", icon: FaBasketball, count: "5 Leagues Live" },
+    { name: "Hockey", icon: GiHockey, count: "3 Leagues Live" },
+    { name: "eSports", icon: FaGamepad, count: "12 tournaments" },
+    { name: "Rugby", icon: FaFootball, count: "2 Leagues Live" },
   ];
 
   const gridVariants = {

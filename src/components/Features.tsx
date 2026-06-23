@@ -2,18 +2,18 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Sparkles, 
-  Layers, 
-  UserCheck, 
-  Wallet, 
-  Lock, 
-  Tv, 
-  PlusCircle, 
-  BarChart3, 
-  Users, 
-  TrendingUp, 
-  CreditCard, 
+import {
+  Sparkles,
+  Layers,
+  UserCheck,
+  Wallet,
+  Lock,
+  Tv,
+  PlusCircle,
+  BarChart3,
+  Users,
+  TrendingUp,
+  CreditCard,
   Settings
 } from "lucide-react";
 
@@ -22,72 +22,72 @@ export default function Features() {
 
   const userFeatures = [
     {
-      title: "Live Match Lobby",
-      description: "Filter matches by sport, view entry fees, prize pools, and spots remaining in real-time.",
+      title: "Easy Sign Up & Login",
+      description: "Users can sign up easily with their email, phone number, or social media for a simple start.",
       icon: Layers,
     },
     {
-      title: "Tactical Team Builder",
-      description: "Select your dream roster within standard credit cap limits with detailed player statistics.",
+      title: "Build Fantasy Teams",
+      description: "Users can create their teams by picking players based on upcoming games, budgets, and stats.",
       icon: UserCheck,
     },
     {
-      title: "Secure Instant Wallet",
-      description: "Quick, hassle-free deposits and withdrawals using encrypted payment gateways.",
+      title: "Different Contest Types",
+      description: "We offer many contest options like public contests, private leagues, head-to-head matches, and big competitions.",
       icon: Wallet,
     },
     {
-      title: "Private League Creation",
-      description: "Create custom leagues with custom rules to invite friends and play privately.",
+      title: "Live Match Updates",
+      description: "Users get real-time scores, player stats, and fantasy points to stay engaged during matches.",
       icon: Lock,
     },
     {
-      title: "Live Real-time Scoreboards",
-      description: "Track player performances and live scoreboard updates seamlessly during games.",
+      title: "Safe Wallet Management",
+      description: "Users can add money, take out winnings, track their transactions, and manage bonuses safely.",
       icon: Tv,
     },
     {
-      title: "AI Team Suggestions",
-      description: "Intelligent analytics-based auto-picks to guide users in drafting competitive teams.",
+      title: "Leaderboards & Rankings",
+      description: "We increase competition and engagement with leaderboards that show top players and contest winners.",
       icon: Sparkles,
     },
   ];
 
   const adminFeatures = [
     {
-      title: "Dynamic Contest Creator",
-      description: "Create mega pools, head-to-head, or private contests with dynamic pricing instantly.",
+      title: "Contest Management",
+      description: "Create and manage contests. Control prizes, entry fees, and rules.",
       icon: PlusCircle,
     },
     {
-      title: "Real-time Analytics Desk",
-      description: "Detailed graphs and tabular logs of active users, league entries, and fees collected.",
+      title: "User Management",
+      description: "Handle user accounts, check profiles, answer support requests, and watch user activities from one place.",
       icon: BarChart3,
     },
     {
-      title: "User Management Hub",
-      description: "Full control over profiles, wallets, KYC verification, and user compliance.",
+      title: "Reports & Analytics",
+      description: "Get detailed information about user growth, contest results, money made, and how users engage with the platform.",
       icon: Users,
     },
     {
-      title: "Profit & Revenue Insights",
-      description: "Track platform commission rates, earnings, payouts, and net profit distribution.",
+      title: "Match & Player Management",
+      description: "Update match times, player details, scoring rules, and sports information easily.",
       icon: TrendingUp,
     },
     {
-      title: "Gateway Configuration",
-      description: "Activate/deactivate credit card processing, local UPIs, and secure bank transfers.",
+      title: "Wallet & Transaction Monitoring",
+      description: "Keep track of deposits, withdrawals, bonuses, and all money activity on the platform.",
       icon: CreditCard,
     },
     {
-      title: "Platform CMS Control",
-      description: "Manage FAQs, banners, marketing campaigns, and real-time push notifications.",
+      title: "Security & Fraud Detection",
+      description: "Keep the platform safe with tools to monitor activity, find suspicious actions, and verify users securely.",
       icon: Settings,
     },
   ];
 
   return (
-    <section id="features" className="py-24 bg-white relative overflow-hidden">
+    <section id="features" className="pt-12 pb-24 md:pt-16 bg-white relative overflow-hidden">
       {/* Background blurs */}
       <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-brand-indigo/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-[10%] right-[-10%] w-[500px] h-[500px] bg-brand-violet/5 rounded-full blur-[120px] pointer-events-none" />
@@ -95,19 +95,18 @@ export default function Features() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-6">
           <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Feature-Rich Management Suite
+            Features That Drive User Engagement
           </h2>
           <p className="text-slate-600 text-lg leading-relaxed">
-            Our software isolates user interaction interfaces and administrator command panels to deliver smooth, scalable operations.
+            A good fantasy sports app needs to give a smooth and fun experience for players and managers. Our fantasy app has strong features to get more users, keep them coming back, and make managing the platform easier.
           </p>
 
           {/* Dynamic Tab Switcher (Stripe Style) */}
           <div className="inline-flex p-1.5 rounded-full bg-slate-100 border border-slate-200/50 relative">
             <button
               onClick={() => setActiveTab("user")}
-              className={`relative z-10 px-6 py-2.5 rounded-full text-sm font-semibold transition-colors duration-300 cursor-pointer ${
-                activeTab === "user" ? "text-slate-900" : "text-slate-500 hover:text-slate-800"
-              }`}
+              className={`relative z-10 px-6 py-2.5 rounded-full text-sm font-semibold transition-colors duration-300 cursor-pointer ${activeTab === "user" ? "text-slate-900" : "text-slate-500 hover:text-slate-800"
+                }`}
             >
               {activeTab === "user" && (
                 <motion.div
@@ -120,9 +119,8 @@ export default function Features() {
             </button>
             <button
               onClick={() => setActiveTab("admin")}
-              className={`relative z-10 px-6 py-2.5 rounded-full text-sm font-semibold transition-colors duration-300 cursor-pointer ${
-                activeTab === "admin" ? "text-slate-900" : "text-slate-500 hover:text-slate-800"
-              }`}
+              className={`relative z-10 px-6 py-2.5 rounded-full text-sm font-semibold transition-colors duration-300 cursor-pointer ${activeTab === "admin" ? "text-slate-900" : "text-slate-500 hover:text-slate-800"
+                }`}
             >
               {activeTab === "admin" && (
                 <motion.div
@@ -131,7 +129,7 @@ export default function Features() {
                   transition={{ type: "spring", stiffness: 350, damping: 25 }}
                 />
               )}
-              <span className="relative z-20">Admin Panel Capabilities</span>
+              <span className="relative z-20">Admin Panel Features</span>
             </button>
           </div>
         </div>
