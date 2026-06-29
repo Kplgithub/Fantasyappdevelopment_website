@@ -24,7 +24,7 @@ export default function ContactCTA() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <a
-              href="https://api.whatsapp.com/send?phone=917300362111"
+              href="https://api.whatsapp.com/send?phone=919571999427"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-4 rounded-full text-base font-semibold text-white bg-brand-indigo hover:bg-indigo-700 hover:scale-[1.02] shadow-[0_8px_20px_rgba(16,120,248,0.18)] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
@@ -32,7 +32,7 @@ export default function ContactCTA() {
               Get Free Consultation
             </a>
             <a
-              href="mailto:contact@fantasyappsolutions.com"
+              href="mailto:info@fantasyappdevelopment.com"
               className="w-full sm:w-auto px-8 py-4 rounded-full text-base font-semibold text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 hover:scale-[1.02] transition-all duration-200 flex items-center justify-center cursor-pointer"
             >
               Email Us Directly

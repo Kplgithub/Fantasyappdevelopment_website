@@ -1,17 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, MessageSquare, MapPin, CheckCircle2, Loader2, Sparkles, Phone } from "lucide-react";
+import { Mail, MapPin, CheckCircle2, Loader2, Sparkles, Phone } from "lucide-react";
+import ReCAPTCHA from "react-google-recaptcha";
+
+import { countriesList } from "@/data/countries";
 
 export default function ContactForm() {
   // Form State
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [company, setCompany] = useState("");
-  const [platforms, setPlatforms] = useState<string[]>([]);
-  const [budget, setBudget] = useState("");
-  const [notes, setNotes] = useState("");
+  const [country, setCountry] = useState("");
+  const [phoneCode, setPhoneCode] = useState("+1");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [subject, setSubject] = useState("General Inquiry");
+  const [message, setMessage] = useState("");
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
 
   // UI Flow State
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -20,26 +25,23 @@ export default function ContactForm() {
   // Field validation warnings
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const budgetOptions = ["< $10k", "$10k - $25k", "$25k - $75k", "$75k+"];
-  const platformOptions = ["Mobile App", "Web Dashboard", "Custom Live APIs", "White-Label Setup"];
-
-  const handlePlatformToggle = (platform: string) => {
-    if (platforms.includes(platform)) {
-      setPlatforms(platforms.filter((p) => p !== platform));
-    } else {
-      setPlatforms([...platforms, platform]);
-    }
-  };
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const validate = () => {
     const tempErrors: Record<string, string> = {};
     if (!name.trim()) tempErrors.name = "Full name is required";
+
     if (!email.trim()) {
-      tempErrors.email = "Work email is required";
+      tempErrors.email = "Email is required";
     } else if (!/\S+@\S+\.\S+/.test(email)) {
       tempErrors.email = "Please enter a valid email address";
     }
-    if (!budget) tempErrors.budget = "Please select a budget range";
+
+    if (!country) tempErrors.country = "Country selection is required";
+    if (!phoneNumber.trim()) tempErrors.number = "Phone number is required";
+    if (!subject.trim()) tempErrors.subject = "Subject is required";
+    if (!message.trim()) tempErrors.message = "Message is required";
+    if (!recaptchaToken) tempErrors.captcha = "Please complete the CAPTCHA";
 
     setErrors(tempErrors);
     return Object.keys(tempErrors).length === 0;
@@ -51,11 +53,42 @@ export default function ContactForm() {
 
     setIsSubmitting(true);
 
-    // Simulate API request processing
-    await new Promise((resolve) => setTimeout(resolve, 1800));
+    try {
+      const response = await fetch("http://localhost:7001/get-form-data", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          country,
+          number: `${phoneCode} ${phoneNumber.trim()}`,
+          subject,
+          message,
+          "g-recaptcha-response": recaptchaToken,
+          pagefrom: typeof window !== "undefined" ? window.location.href : "https://dinoustech.com/contact",
+        }),
+      });
 
-    setIsSubmitting(false);
-    setIsSuccess(true);
+      if (response.ok) {
+        const data = await response.json();
+        console.log("Form submitted successfully:", data);
+        setIsSuccess(true);
+      } else {
+        const errorData = await response.json();
+        setErrors({ submit: errorData.error || "Form submission failed. Please try again." });
+        // Reset Captcha on failure to require re-validation
+        setRecaptchaToken(null);
+        recaptchaRef.current?.reset();
+      }
+    } catch (err) {
+      setErrors({ submit: "Failed to submit. Please check your network connection." });
+      setRecaptchaToken(null);
+      recaptchaRef.current?.reset();
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -77,7 +110,7 @@ export default function ContactForm() {
           >
             <div>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 border border-indigo-100 text-xs font-semibold text-brand-indigo">
-                <Sparkles className="h-3.5 w-3.5" /> Book a Scoping Consultation
+                <Sparkles className="h-3.5 w-3.5" /> Contact Our Team
               </div>
               <h1 className="font-outfit text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-6 leading-[1.15]">
                 Let&apos;s build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo via-brand-violet to-brand-cyan">epic</span> together.
@@ -133,20 +166,20 @@ export default function ContactForm() {
               </h4>
               <div className="space-y-3">
                 <a
-                  href="mailto:contact@fantasyappsolutions.com"
+                  href="mailto:info@fantasyappdevelopment.com"
                   className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-100 hover:border-brand-indigo/30 shadow-sm transition-all duration-200 text-sm font-semibold text-slate-700 hover:text-brand-indigo"
                 >
                   <Mail className="h-5 w-5 text-brand-indigo" />
-                  contact@fantasyappsolutions.com
+                  info@fantasyappdevelopment.com
                 </a>
                 <a
-                  href="https://api.whatsapp.com/send?phone=917300362111"
+                  href="https://api.whatsapp.com/send?phone=919571999427"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-100 hover:border-brand-indigo/30 shadow-sm transition-all duration-200 text-sm font-semibold text-slate-700 hover:text-brand-indigo"
                 >
                   <Phone className="h-5 w-5 text-brand-indigo" />
-                  +91 73003 62111 (WhatsApp Scoping)
+                  +91 95719 99427
                 </a>
                 <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-100/80 text-sm text-slate-500 shadow-sm">
                   <MapPin className="h-5 w-5 text-brand-indigo" />
@@ -175,6 +208,13 @@ export default function ContactForm() {
                     exit={{ opacity: 0, y: -20 }}
                     transition={{ duration: 0.25 }}
                   >
+                    {/* General Submit Error */}
+                    {errors.submit && (
+                      <div className="p-4 rounded-xl bg-rose-50 border border-rose-100 text-xs font-semibold text-rose-600">
+                        {errors.submit}
+                      </div>
+                    )}
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Name input */}
                       <div className="space-y-2">
@@ -185,8 +225,11 @@ export default function ContactForm() {
                           id="name"
                           type="text"
                           value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder="Jane Doe"
+                          onChange={(e) => {
+                            setName(e.target.value);
+                            if (errors.name) setErrors({ ...errors, name: "" });
+                          }}
+                          placeholder="John Doe"
                           className={`w-full px-4 py-3 rounded-xl border bg-slate-50/50 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo/20 transition-all text-sm font-medium ${errors.name ? "border-rose-400 focus:border-rose-500" : "border-slate-200 focus:border-brand-indigo"
                             }`}
                         />
@@ -196,14 +239,17 @@ export default function ContactForm() {
                       {/* Email input */}
                       <div className="space-y-2">
                         <label htmlFor="email" className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                          Work Email
+                          Email Address
                         </label>
                         <input
                           id="email"
                           type="email"
                           value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="jane@company.com"
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            if (errors.email) setErrors({ ...errors, email: "" });
+                          }}
+                          placeholder="john@example.com"
                           className={`w-full px-4 py-3 rounded-xl border bg-slate-50/50 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo/20 transition-all text-sm font-medium ${errors.email ? "border-rose-400 focus:border-rose-500" : "border-slate-200 focus:border-brand-indigo"
                             }`}
                         />
@@ -211,90 +257,129 @@ export default function ContactForm() {
                       </div>
                     </div>
 
-                    {/* Company input */}
-                    <div className="space-y-2">
-                      <label htmlFor="company" className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Company / Project Name <span className="text-slate-400 font-normal">(Optional)</span>
-                      </label>
-                      <input
-                        id="company"
-                        type="text"
-                        value={company}
-                        onChange={(e) => setCompany(e.target.value)}
-                        placeholder="My Sports Inc."
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo/20 focus:border-brand-indigo transition-all text-sm font-medium"
-                      />
-                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {/* Country Select Dropdown */}
+                      <div className="space-y-2">
+                        <label htmlFor="country" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                          Country
+                        </label>
+                        <select
+                          id="country"
+                          value={country}
+                          onChange={(e) => {
+                            const selectedCountry = e.target.value;
+                            setCountry(selectedCountry);
+                            // Auto-sync dialing code
+                            const matched = countriesList.find(c => c.name === selectedCountry);
+                            if (matched) {
+                              setPhoneCode(matched.code);
+                            }
+                            if (errors.country) setErrors({ ...errors, country: "" });
+                          }}
+                          className={`w-full px-4 py-3 rounded-xl border bg-slate-50/50 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo/20 transition-all text-sm font-semibold text-slate-700 cursor-pointer ${errors.country ? "border-rose-400 focus:border-rose-500" : "border-slate-200 focus:border-brand-indigo"}`}
+                        >
+                          <option value="" disabled>Select Country</option>
+                          {countriesList.map((c) => (
+                            <option key={c.name} value={c.name}>{c.name}</option>
+                          ))}
+                        </select>
+                        {errors.country && <p className="text-xs text-rose-500 font-semibold">{errors.country}</p>}
+                      </div>
 
-                    {/* Platform Selector pills */}
-                    <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
-                        What are you looking to build?
-                      </label>
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {platformOptions.map((opt) => {
-                          const isSelected = platforms.includes(opt);
-                          return (
-                            <button
-                              key={opt}
-                              type="button"
-                              onClick={() => handlePlatformToggle(opt)}
-                              className={`px-4 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${isSelected
-                                ? "bg-indigo-50 border-brand-indigo text-brand-indigo shadow-[0_2px_8px_rgba(16,120,248,0.08)]"
-                                : "bg-white border-slate-200 hover:border-slate-300 text-slate-600"
-                                }`}
-                            >
-                              {opt}
-                            </button>
-                          );
-                        })}
+                      {/* Phone Number with Dialing Code Selector */}
+                      <div className="space-y-2">
+                        <label htmlFor="phoneNumber" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                          Phone Number
+                        </label>
+                        <div className="flex gap-2">
+                          {/* Dial Code Dropdown */}
+                          <select
+                            value={phoneCode}
+                            onChange={(e) => setPhoneCode(e.target.value)}
+                            className="w-24 px-3 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo/20 focus:border-brand-indigo transition-all text-sm font-semibold text-slate-700 cursor-pointer"
+                          >
+                            {countriesList.map((c) => (
+                              <option key={`${c.iso}-${c.code}`} value={c.code}>
+                                {c.code} ({c.iso})
+                              </option>
+                            ))}
+                          </select>
+
+                          {/* Number text input */}
+                          <input
+                            id="phoneNumber"
+                            type="tel"
+                            value={phoneNumber}
+                            onChange={(e) => {
+                              setPhoneNumber(e.target.value);
+                              if (errors.number) setErrors({ ...errors, number: "" });
+                            }}
+                            placeholder="234 567 890"
+                            className={`flex-grow px-4 py-3 rounded-xl border bg-slate-50/50 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo/20 transition-all text-sm font-medium ${errors.number ? "border-rose-400 focus:border-rose-500" : "border-slate-200 focus:border-brand-indigo"
+                              }`}
+                          />
+                        </div>
+                        {errors.number && <p className="text-xs text-rose-500 font-semibold">{errors.number}</p>}
                       </div>
                     </div>
 
-                    {/* Budget selector pills */}
+                    {/* Subject Select Dropdown */}
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
-                        Project Budget Range
+                      <label htmlFor="subject" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Subject
                       </label>
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {budgetOptions.map((opt) => {
-                          const isSelected = budget === opt;
-                          return (
-                            <button
-                              key={opt}
-                              type="button"
-                              onClick={() => {
-                                setBudget(opt);
-                                if (errors.budget) {
-                                  setErrors({ ...errors, budget: "" });
-                                }
-                              }}
-                              className={`px-4 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${isSelected
-                                ? "bg-indigo-50 border-brand-indigo text-brand-indigo shadow-[0_2px_8px_rgba(16,120,248,0.08)]"
-                                : "bg-white border-slate-200 hover:border-slate-300 text-slate-600"
-                                }`}
-                            >
-                              {opt}
-                            </button>
-                          );
-                        })}
-                      </div>
-                      {errors.budget && <p className="text-xs text-rose-500 font-semibold">{errors.budget}</p>}
+                      <select
+                        id="subject"
+                        value={subject}
+                        onChange={(e) => {
+                          setSubject(e.target.value);
+                          if (errors.subject) setErrors({ ...errors, subject: "" });
+                        }}
+                        className={`w-full px-4 py-3 rounded-xl border bg-slate-50/50 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo/20 transition-all text-sm font-semibold text-slate-700 cursor-pointer ${errors.subject ? "border-rose-400 focus:border-rose-500" : "border-slate-200 focus:border-brand-indigo"
+                          }`}
+                      >
+                        <option value="General Inquiry">General Inquiry</option>
+                        <option value="Fantasy App Development">Fantasy App Development</option>
+                        <option value="Whitelabel Setup">Whitelabel Setup</option>
+                        <option value="Custom API Integration">Custom API Integration</option>
+                        <option value="Partnership Opportunity">Partnership Opportunity</option>
+                        <option value="Other">Other</option>
+                      </select>
+                      {errors.subject && <p className="text-xs text-rose-500 font-semibold">{errors.subject}</p>}
                     </div>
 
-                    {/* Project scope details */}
+                    {/* Message textarea */}
                     <div className="space-y-2">
-                      <label htmlFor="notes" className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Tell us more about your ideas
+                      <label htmlFor="message" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Message
                       </label>
                       <textarea
-                        id="notes"
+                        id="message"
                         rows={4}
-                        value={notes}
-                        onChange={(e) => setNotes(e.target.value)}
-                        placeholder="Tell us about the sports you want to cover, unique game models, or any launch timelines..."
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo/20 focus:border-brand-indigo transition-all text-sm font-medium resize-none leading-relaxed"
+                        value={message}
+                        onChange={(e) => {
+                          setMessage(e.target.value);
+                          if (errors.message) setErrors({ ...errors, message: "" });
+                        }}
+                        placeholder="Hello, I would like to know more about your services."
+                        className={`w-full px-4 py-3 rounded-xl border bg-slate-50/50 hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-indigo/20 transition-all text-sm font-medium resize-none leading-relaxed ${errors.message ? "border-rose-400 focus:border-rose-500" : "border-slate-200 focus:border-brand-indigo"
+                          }`}
                       />
+                      {errors.message && <p className="text-xs text-rose-500 font-semibold">{errors.message}</p>}
+                    </div>
+
+                    {/* Google reCAPTCHA v2 Widget */}
+                    <div className="flex flex-col items-center justify-center py-2">
+                      <ReCAPTCHA
+                        ref={recaptchaRef}
+                        sitekey="6LfKLDwtAAAAAKmVJuQS3E8dYEMl7zKBAdf7CnLZ"
+                        onChange={(token) => {
+                          setRecaptchaToken(token);
+                          if (errors.captcha) setErrors({ ...errors, captcha: "" });
+                        }}
+                        onExpired={() => setRecaptchaToken(null)}
+                      />
+                      {errors.captcha && <p className="text-xs text-rose-500 font-semibold mt-2">{errors.captcha}</p>}
                     </div>
 
                     {/* Submit Button */}
@@ -305,7 +390,7 @@ export default function ContactForm() {
                     >
                       {isSubmitting ? (
                         <>
-                          <Loader2 className="h-4 w-4 animate-spin" /> Customizing Scoping Board...
+                          <Loader2 className="h-4 w-4 animate-spin" /> Submitting Request...
                         </>
                       ) : (
                         "Submit Consultation Request"
@@ -328,7 +413,7 @@ export default function ContactForm() {
                         Request Received Successfully
                       </h2>
                       <p className="text-slate-500 text-sm leading-relaxed max-w-md mx-auto">
-                        Hi <span className="text-brand-indigo font-bold">{name}</span>, thanks for reaching out. We&apos;ve sent a scoping blueprint to <span className="text-slate-800 font-semibold">{email}</span>. One of our engineers will follow up within 24 hours.
+                        Hi <span className="text-brand-indigo font-bold">{name}</span>, thanks for reaching out. We&apos;ve received your message. One of our engineers will follow up within 24 hours.
                       </p>
                     </div>
 
@@ -338,10 +423,13 @@ export default function ContactForm() {
                           setIsSuccess(false);
                           setName("");
                           setEmail("");
-                          setCompany("");
-                          setPlatforms([]);
-                          setBudget("");
-                          setNotes("");
+                          setCountry("");
+                          setPhoneCode("+1");
+                          setPhoneNumber("");
+                          setSubject("General Inquiry");
+                          setMessage("");
+                          setRecaptchaToken(null);
+                          recaptchaRef.current?.reset();
                         }}
                         className="px-6 py-2.5 rounded-full text-xs font-bold text-slate-600 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-colors cursor-pointer"
                       >

@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import Hero from "@/components/Hero";
 import SportsSelector from "@/components/SportsSelector";
 import Features from "@/components/Features";
@@ -6,6 +7,14 @@ import HowItWorks from "@/components/HowItWorks";
 import DevProcess from "@/components/sports/DevProcess";
 import SportFAQs from "@/components/sports/SportFAQs";
 import ContactCTA from "@/components/ContactCTA";
+
+export const metadata: Metadata = {
+  title: "Fantasy Sports App Development Company | Fantasy App Developer",
+  description: "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
+  alternates: {
+    canonical: "https://fantasyappdevelopment.com/",
+  },
+};
 
 export default function Home() {
   const processSteps = [
@@ -70,14 +79,14 @@ export default function Home() {
     <div className="flex flex-col bg-brand-dark min-h-screen text-zinc-100 overflow-x-hidden">
       <Hero />
       <SportsSelector />
-      <Features />
-      <ServicesSection />
-      <HowItWorks />
       <DevProcess
         process={processSteps}
         accentGradient="from-brand-indigo via-brand-violet to-brand-cyan"
         badgeBg="bg-indigo-50 border-indigo-100/80 text-brand-indigo"
       />
+      <Features />
+      <ServicesSection />
+      <HowItWorks />
       <SportFAQs
         faqs={faqItems}
         accentGradient="from-brand-indigo via-brand-violet to-brand-cyan"
