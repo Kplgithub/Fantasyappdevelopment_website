@@ -139,10 +139,16 @@ export default function ServicesSection() {
           </div>
 
           {/* Right Column (Desktop Cards / Mobile Accordion) */}
-          <div className="lg:col-span-7 w-full space-y-4">
+          <div className="lg:col-span-7 w-full relative">
 
-            {/* Desktop View Cards - Hover Triggered */}
-            <div className="hidden lg:block space-y-4">
+            {/* Top Fade overlay to indicate scrollable content */}
+            <div className="absolute top-0 left-0 right-0 h-10 bg-gradient-to-b from-slate-50 via-slate-50/80 to-transparent pointer-events-none z-20 hidden lg:block" />
+
+            {/* Bottom Fade overlay to indicate scrollable content */}
+            <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-slate-50 via-slate-50/80 to-transparent pointer-events-none z-20 hidden lg:block" />
+
+            {/* Desktop View Cards - Scrollable Container */}
+            <div className="hidden lg:block max-h-[570px] overflow-y-auto py-4 pr-3 space-y-4 scroll-smooth">
               {services.map((item, index) => {
                 const Icon = item.icon;
                 const isActive = activeIndex === index;

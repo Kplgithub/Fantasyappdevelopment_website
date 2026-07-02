@@ -81,9 +81,9 @@ export default function Header() {
             <a href="#portfolio" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
               Portfolio
             </a>
-            <a href="#features" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
+            <Link href="/blogs" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
               Blog
-            </a>
+            </Link>
             <Link href="/contact" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
               Contact Us
             </Link>
@@ -177,9 +177,9 @@ export default function Header() {
           <a href="#portfolio" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
             Portfolio
           </a>
-          <a href="#features" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+          <Link href="/blogs" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
             Blog
-          </a>
+          </Link>
           <Link href="/contact" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
             Contact Us
           </Link>
