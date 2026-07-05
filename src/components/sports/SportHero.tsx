@@ -58,7 +58,7 @@ export default function SportHero({
   };
 
   return (
-    <section className="relative pt-32 pb-24 md:py-40 bg-gradient-to-b from-slate-100/90 via-slate-50/60 to-white overflow-hidden border-b border-slate-100">
+    <section className="relative pt-12 pb-16 md:pt-16 md:pb-24 bg-gradient-to-b from-slate-100/90 via-slate-50/60 to-white overflow-hidden border-b border-slate-100">
       {/* Stripe-like subtle background grid layout and mesh gradients */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a05_1px,transparent_1px),linear-gradient(to_bottom,#0f172a05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
 

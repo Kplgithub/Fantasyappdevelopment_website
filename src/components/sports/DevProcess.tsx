@@ -462,7 +462,7 @@ export default function DevProcess({
   return (
     <section
       ref={containerRef}
-      className="relative py-24 md:py-32 bg-gradient-to-b from-slate-50 via-white to-slate-50 text-slate-900 overflow-hidden"
+      className="py-16 md:py-20 bg-slate-950 border-y border-slate-900 relative overflow-hidden text-slate-100" 
       id="process"
     >
       <GradientDefs />
@@ -521,36 +521,16 @@ export default function DevProcess({
         />
       ))}
 
-      {/* ===== ENHANCED FLOATING BADGE ===== */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{
-          opacity: showFloatingBadge ? 1 : 0,
-          y: showFloatingBadge ? 0 : -20,
-        }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        className="hidden md:flex fixed top-24 left-1/2 -translate-x-1/2 z-40 pointer-events-none"
-      >
-        <div className="relative">
-          {/* Glow behind */}
-          <div className={`absolute inset-0 bg-gradient-to-r ${accentGradient} blur-xl opacity-30 rounded-full`} />
-          <div className="relative inline-flex items-center gap-3 px-5 py-3 rounded-full bg-white/95 backdrop-blur-xl border-2 border-indigo-100 shadow-2xl shadow-indigo-500/20">
-            <div className="flex items-center gap-2.5">
-              <div className="relative">
-                <span className={`h-2.5 w-2.5 rounded-full bg-gradient-to-r ${accentGradient} block`} />
-                <span className={`absolute inset-0 h-2.5 w-2.5 rounded-full bg-gradient-to-r ${accentGradient} animate-ping opacity-75`} />
-              </div>
-              <span className="text-[11px] font-black text-slate-600 uppercase tracking-widest">
-                Phase
-              </span>
-              <span className={`font-outfit text-base font-black bg-gradient-to-r ${accentGradient} bg-clip-text text-transparent`}>
-                {String(activeStep + 1).padStart(2, "0")}
-              </span>
-              <span className="text-[11px] font-bold text-slate-500">of 08</span>
-            </div>
-            <div className="h-5 w-[2px] bg-gradient-to-b from-transparent via-slate-300 to-transparent" />
-            <span className="text-[12px] font-bold text-slate-800 max-w-[160px] truncate">
-              {process[activeStep]?.title}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-xs font-semibold text-indigo-300 uppercase tracking-wider backdrop-blur-sm shadow-sm select-none">
+            Development Roadmap
+          </span>
+          <h2 className="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Fantasy Sports App{" "}
+            <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
+              Development Process
             </span>
           </div>
         </div>

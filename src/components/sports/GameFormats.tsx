@@ -28,12 +28,12 @@ export default function GameFormats({
   };
 
   return (
-    <section className="py-24 bg-slate-50/50 border-y border-slate-100 relative overflow-hidden" id="formats">
+    <section className="py-16 md:py-20 bg-slate-50/50 border-y border-slate-100 relative overflow-hidden" id="formats">
       {/* Mesh glow decoration */}
       <div className="absolute top-[-10%] right-[-10%] w-[300px] h-[300px] bg-sky-50/50 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold ${badgeBg}`}>
             Multiple Formats
           </span>
@@ -48,7 +48,7 @@ export default function GameFormats({
           </p>
         </div>
 
-        <motion.div 
+        <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="show"
@@ -63,7 +63,7 @@ export default function GameFormats({
             >
               {/* Card top gradient indicator on hover */}
               <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${accentGradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-              
+
               <div className="flex justify-between items-start">
                 <h3 className="font-outfit text-xl font-bold text-slate-900 group-hover:text-brand-indigo transition-colors">
                   {format.title}
