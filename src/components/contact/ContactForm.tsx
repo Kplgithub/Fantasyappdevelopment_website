@@ -109,9 +109,6 @@ export default function ContactForm() {
             transition={{ type: "spring", stiffness: 100, damping: 18 }}
           >
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 border border-indigo-100 text-xs font-semibold text-brand-indigo">
-                <Sparkles className="h-3.5 w-3.5" /> Contact Our Team
-              </div>
               <h1 className="font-outfit text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-6 leading-[1.15]">
                 Let&apos;s build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo via-brand-violet to-brand-cyan">epic</span> together.
               </h1>
@@ -120,73 +117,6 @@ export default function ContactForm() {
               </p>
             </div>
 
-            {/* Quick scoping roadmap */}
-            <div className="space-y-6 bg-white/70 border border-slate-200/50 p-6 rounded-3xl backdrop-blur-sm shadow-sm">
-              <h3 className="font-outfit text-sm font-bold uppercase tracking-wider text-slate-400">
-                Scoping Framework
-              </h3>
-
-              <div className="space-y-4">
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center font-bold text-xs text-brand-indigo shrink-0 mt-0.5">
-                    1
-                  </div>
-                  <div>
-                    <h4 className="font-outfit text-sm font-bold text-slate-800">Discovery Alignment</h4>
-                    <p className="text-xs text-slate-500 mt-1">We run scoping audits to structure your features under custom NDAs.</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center font-bold text-xs text-brand-indigo shrink-0 mt-0.5">
-                    2
-                  </div>
-                  <div>
-                    <h4 className="font-outfit text-sm font-bold text-slate-800">Dashboard Walkthrough</h4>
-                    <p className="text-xs text-slate-500 mt-1">Explore live models, admin panels, and real-time score feeds.</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="h-8 w-8 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center font-bold text-xs text-brand-indigo shrink-0 mt-0.5">
-                    3
-                  </div>
-                  <div>
-                    <h4 className="font-outfit text-sm font-bold text-slate-800">Custom Scope & Contract</h4>
-                    <p className="text-xs text-slate-500 mt-1">Get precise pricing models, scaling terms, and launch schedules.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Contact list channels */}
-            <div className="space-y-4 pt-4">
-              <h4 className="font-outfit text-sm font-bold uppercase tracking-wider text-slate-400">
-                Direct Channels
-              </h4>
-              <div className="space-y-3">
-                <a
-                  href="mailto:info@fantasyappdevelopment.com"
-                  className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-100 hover:border-brand-indigo/30 shadow-sm transition-all duration-200 text-sm font-semibold text-slate-700 hover:text-brand-indigo"
-                >
-                  <Mail className="h-5 w-5 text-brand-indigo" />
-                  info@fantasyappdevelopment.com
-                </a>
-                <a
-                  href="https://api.whatsapp.com/send?phone=919571999427"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-100 hover:border-brand-indigo/30 shadow-sm transition-all duration-200 text-sm font-semibold text-slate-700 hover:text-brand-indigo"
-                >
-                  <Phone className="h-5 w-5 text-brand-indigo" />
-                  +91 95719 99427
-                </a>
-                <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-100/80 text-sm text-slate-500 shadow-sm">
-                  <MapPin className="h-5 w-5 text-brand-indigo" />
-                  Global Delivery Operations
-                </div>
-              </div>
-            </div>
           </motion.div>
 
           {/* Right Pane - Form Card */}

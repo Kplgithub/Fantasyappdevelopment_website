@@ -33,7 +33,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-white text-slate-900 font-inter">
         <Header />
-        <main className="flex-grow pt-20">
+        <main className="flex-grow pt-24">
           {children}
         </main>
         <Footer />

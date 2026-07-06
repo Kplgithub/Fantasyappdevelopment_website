@@ -201,20 +201,36 @@ export const cricketConfig: SportConfig = {
   ],
   faqs: [
     {
-      question: "How does the points calculation system work in your fantasy cricket app?",
-      answer: "Points are calculated dynamically based on player performance (runs scored, wickets taken, strike rates, economy rates, catches, run-outs, etc.). The system receives ball-by-ball data feeds from integrated sports API providers and updates user ranks in real-time."
+      question: "How much does Fantasy Cricket App Development cost?",
+      answer: "The Fantasy Cricket App Development Cost depends on your project requirements, features, supported platforms, third-party integrations, design complexity, and customization level. A basic application costs less than an enterprise-grade platform with advanced features. Contact us for a customized estimate based on your business goals."
     },
     {
-      question: "Which live sports data APIs do you integrate?",
-      answer: "We support integrations with industry-leading sports data API providers such as EntitySport, Sportradar, Roanuz, and CricketAPI. We can also integrate any custom API feed that you provide."
+      question: "How long does Fantasy Cricket App Development take?",
+      answer: "The development timeline generally ranges from 8 to 20 weeks, depending on the project's complexity. A white-label solution can be launched much faster, while a custom fantasy cricket application with advanced functionality requires additional development and testing."
     },
     {
-      question: "Can the platform handle high traffic spikes during major cricket matches like the IPL final?",
-      answer: "Yes, our backend is architected using horizontal auto-scaling nodes, Redis caching layers, and database load balancing. This ensures the app can handle tens of thousands of concurrent requests and database operations per second during high-traffic matches."
+      question: "Can you build a Dream11-like app?",
+      answer: "Yes. We develop feature-rich fantasy cricket platforms inspired by popular applications like Dream11 while creating a unique product with your own branding, features, user experience, and business model."
     },
     {
-      question: "What geographical laws and regulations apply to fantasy cricket apps?",
-      answer: "In many countries (including India), fantasy sports are classified as 'Games of Skill', making them legally distinct from gambling. However, certain states have restrictions. We integrate geofencing APIs to block access from restricted regions, helping you remain compliant with local regulations."
+      question: "Do you provide white-label software?",
+      answer: "Yes. We offer fully customizable White Label Fantasy Cricket Software that enables businesses to launch quickly with their own branding, features, and monetization strategy while reducing development time and overall investment."
+    },
+    {
+      question: "Which payment gateways are supported?",
+      answer: "We integrate secure payment gateways such as Razorpay, PayU, Stripe, PayPal, Cashfree, PhonePe, Google Pay, UPI, and other payment solutions based on your business requirements and target market."
+    },
+    {
+      question: "Do you provide maintenance and support?",
+      answer: "Yes. Our team offers ongoing maintenance, performance optimization, security updates, bug fixes, feature enhancements, and technical support to ensure your fantasy cricket platform remains secure, stable, and up to date."
+    },
+    {
+      question: "Can you build Android and iOS apps?",
+      answer: "Yes. We develop high-performance fantasy cricket applications for Android, iOS, and the web. We also provide cross-platform solutions that deliver a consistent user experience across multiple devices."
+    },
+    {
+      question: "Can I customize the scoring system?",
+      answer: "Yes. We develop fully customizable fantasy cricket platforms where you can define your own scoring rules, contest formats, bonus points, player credits, league settings, and reward structures according to your business model."
     }
   ]
 };

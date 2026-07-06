@@ -9,6 +9,8 @@ import GameFormats from "@/components/sports/GameFormats";
 import DevProcess from "@/components/sports/DevProcess";
 import MonetizationModels from "@/components/sports/MonetizationModels";
 import TechStack from "@/components/sports/TechStack";
+import TournamentsSection from "@/components/sports/TournamentsSection";
+import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 import ContactCTA from "@/components/ContactCTA";
 
@@ -80,6 +82,16 @@ export default function FantasyCricketDevelopmentPage() {
         badgeBg={cfg.badgeBg}
       />
 
+      <TournamentsSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <WhyChooseSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+      
       <SportFAQs
         faqs={cfg.faqs}
         accentGradient={cfg.accentGradient}
