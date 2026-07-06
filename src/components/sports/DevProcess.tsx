@@ -90,172 +90,172 @@ function SidePreview({
       transition={{ duration: 0.7, delay: 0.4 }}
       className="hidden md:flex w-[calc(50%-48px)] items-center justify-center px-6 lg:px-8"
     >
-      <div className="relative w-full max-w-md">
-        {/* HUGE Watermark number */}
+      <div className="relative w-full max-w-sm">
+        {/* Watermark number */}
         <div
           className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
           aria-hidden
         >
           <span
-            className={`font-outfit text-[260px] lg:text-[280px] font-black leading-none bg-gradient-to-br ${accentGradient} bg-clip-text text-transparent opacity-[0.08]`}
+            className={`font-outfit text-[150px] lg:text-[170px] font-black leading-none bg-gradient-to-br ${accentGradient} bg-clip-text text-transparent opacity-[0.06]`}
           >
             {String(idx + 1).padStart(2, "0")}
           </span>
         </div>
 
         {/* Frosted glass container */}
-        <div className="relative z-10 p-6 rounded-3xl bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_-8px_rgba(99,102,241,0.15)]">
-          <div className="space-y-5">
-            {/* Tag pill — stronger */}
+        <div className="relative z-10 p-5 rounded-3xl bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_-8px_rgba(99,102,241,0.1)]">
+          <div className="space-y-4">
+            {/* Tag pill */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.6, duration: 0.5 }}
               className="flex justify-center"
             >
-              <span className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r ${accentGradient} text-white text-[11px] font-black uppercase tracking-[0.18em] shadow-lg shadow-indigo-500/30`}>
-                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+              <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r ${accentGradient} text-white text-[10px] font-black uppercase tracking-[0.15em] shadow-lg shadow-indigo-500/20`}>
+                <span className="h-1 w-1 rounded-full bg-white animate-pulse" />
                 {meta.tag}
               </span>
             </motion.div>
 
-            {/* BIGGER Stat Circle */}
+            {/* Stat Circle */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.7, duration: 0.5 }}
-              className="flex flex-col items-center gap-3"
+              className="flex flex-col items-center gap-2"
             >
               <div className="relative">
                 {/* Glow behind ring */}
-                <div className={`absolute inset-4 rounded-full bg-gradient-to-br ${accentGradient} opacity-20 blur-2xl`} />
+                <div className={`absolute inset-3 rounded-full bg-gradient-to-br ${accentGradient} opacity-10 blur-xl`} />
 
                 {/* Rotating dashed outer ring */}
                 <motion.svg
                   className="absolute inset-0"
-                  width="170" height="170" viewBox="0 0 170 170"
+                  width="120" height="120" viewBox="0 0 120 120"
                   animate={{ rotate: 360 }}
                   transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
                 >
                   <circle
-                    cx="85" cy="85" r="80"
+                    cx="60" cy="60" r="55"
                     fill="none"
                     stroke="url(#accent-grad)"
-                    strokeWidth="1.5"
-                    strokeDasharray="5 7"
-                    opacity="0.5"
+                    strokeWidth="1.2"
+                    strokeDasharray="4 6"
+                    opacity="0.4"
                   />
                 </motion.svg>
 
                 {/* Counter-rotating inner ring */}
                 <motion.svg
                   className="absolute inset-0"
-                  width="170" height="170" viewBox="0 0 170 170"
+                  width="120" height="120" viewBox="0 0 120 120"
                   animate={{ rotate: -360 }}
                   transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
                 >
                   <circle
-                    cx="85" cy="85" r="72"
+                    cx="60" cy="60" r="49"
                     fill="none"
                     stroke="url(#accent-grad)"
-                    strokeWidth="1"
-                    strokeDasharray="2 8"
+                    strokeWidth="0.8"
+                    strokeDasharray="2 6"
                     opacity="0.3"
                   />
                 </motion.svg>
 
                 {/* Progress ring */}
-                <svg width="170" height="170" viewBox="0 0 170 170" className="-rotate-90 relative">
+                <svg width="120" height="120" viewBox="0 0 120 120" className="-rotate-90 relative">
                   <circle
-                    cx="85" cy="85" r="66"
+                    cx="60" cy="60" r="43"
                     fill="none"
-                    stroke="rgb(226 232 240)"
-                    strokeWidth="6"
+                    stroke="rgb(241 245 249)"
+                    strokeWidth="5"
                   />
                   <motion.circle
-                    cx="85" cy="85" r="66"
+                    cx="60" cy="60" r="43"
                     fill="none"
                     stroke="url(#accent-grad-strong)"
-                    strokeWidth="6"
+                    strokeWidth="5"
                     strokeLinecap="round"
-                    strokeDasharray={2 * Math.PI * 66}
-                    initial={{ strokeDashoffset: 2 * Math.PI * 66 }}
+                    strokeDasharray={2 * Math.PI * 43}
+                    initial={{ strokeDashoffset: 2 * Math.PI * 43 }}
                     animate={
                       isInView
-                        ? { strokeDashoffset: 2 * Math.PI * 66 * (1 - progressPercent / 100) }
+                        ? { strokeDashoffset: 2 * Math.PI * 43 * (1 - progressPercent / 100) }
                         : {}
                     }
                     transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }}
                     style={{
-                      filter: "drop-shadow(0 2px 6px rgba(99,102,241,0.4))",
+                      filter: "drop-shadow(0 2px 4px rgba(99,102,241,0.3))",
                     }}
                   />
                 </svg>
 
                 {/* Center content */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <div className={`p-2 rounded-xl bg-gradient-to-br ${accentGradient} mb-2 shadow-lg shadow-indigo-500/30`}>
-                    <StatIcon className="h-5 w-5 text-white" strokeWidth={2.5} />
+                  <div className={`p-1.5 rounded-lg bg-gradient-to-br ${accentGradient} mb-1 shadow-md shadow-indigo-500/20`}>
+                    <StatIcon className="h-3.5 w-3.5 text-white" strokeWidth={2.5} />
                   </div>
-                  <span className={`font-outfit text-[32px] font-black bg-gradient-to-br ${accentGradient} bg-clip-text text-transparent leading-none tracking-tight`}>
+                  <span className={`font-outfit text-2xl font-black bg-gradient-to-br ${accentGradient} bg-clip-text text-transparent leading-none tracking-tight`}>
                     {meta.stat.value}
                   </span>
                 </div>
               </div>
 
-              <p className="text-[12px] text-slate-700 uppercase tracking-wider font-bold text-center">
+              <p className="text-[10px] text-slate-500 uppercase tracking-wider font-bold text-center">
                 {meta.stat.label}
               </p>
             </motion.div>
 
-            {/* Highlight badge — enhanced */}
+            {/* Highlight badge */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.9, duration: 0.5 }}
               className="flex justify-center"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border-2 border-indigo-100 shadow-md">
-                <div className={`p-1 rounded-md bg-gradient-to-br ${accentGradient}`}>
-                  <Sparkles className="h-3 w-3 text-white" strokeWidth={2.5} />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-indigo-50 shadow-sm">
+                <div className={`p-0.5 rounded bg-gradient-to-br ${accentGradient}`}>
+                  <Sparkles className="h-2.5 w-2.5 text-white" strokeWidth={2.5} />
                 </div>
-                <span className="text-[12px] font-bold text-slate-800">
+                <span className="text-[10px] font-bold text-slate-700">
                   {meta.highlight}
                 </span>
               </div>
             </motion.div>
 
-            {/* Tools/tech pills — enhanced */}
+            {/* Tools/tech pills */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 1, duration: 0.5 }}
-              className="flex flex-wrap justify-center gap-2"
+              className="flex flex-wrap justify-center gap-1.5"
             >
               {meta.tools.map((tool, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-[11px] font-bold shadow-sm hover:border-indigo-300 hover:text-indigo-600 transition-colors duration-300"
+                  className="inline-flex items-center px-2 py-1 rounded bg-white border border-slate-200 text-slate-600 text-[10px] font-semibold shadow-xs"
                 >
                   {tool}
                 </span>
               ))}
             </motion.div>
 
-            {/* Progress bar — enhanced */}
+            {/* Progress bar */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 1.1, duration: 0.5 }}
-              className="pt-2"
+              className="pt-1"
             >
-              <div className="flex items-center justify-between text-[10px] font-black text-slate-600 uppercase tracking-widest mb-2">
+              <div className="flex items-center justify-between text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1.5">
                 <span>Progress</span>
-                <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient} text-[12px]`}>
+                <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient} text-[11px]`}>
                   {idx + 1} / {totalSteps}
                 </span>
               </div>
-              <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden shadow-inner">
+              <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden shadow-inner">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={isInView ? { width: `${progressPercent}%` } : {}}
@@ -311,7 +311,7 @@ function StepCard({
     >
       {/* Connector line — thicker */}
       <div
-        className={`hidden md:block absolute top-1/2 h-[2px] w-[calc(50%-72px)] ${isEven ? "right-1/2 mr-[36px]" : "left-1/2 ml-[36px]"
+        className={`hidden md:block absolute top-1/2 h-[2px] w-[calc(50%-56px)] ${isEven ? "right-1/2 mr-[28px]" : "left-1/2 ml-[28px]"
           } -translate-y-1/2 z-0`}
       >
         <motion.div
@@ -323,28 +323,23 @@ function StepCard({
         />
       </div>
 
-      {/* LARGER Timeline Node */}
+      {/* Timeline Node */}
       <motion.div
         initial={{ scale: 0 }}
         animate={isInView ? { scale: 1 } : { scale: 0 }}
         transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.1 }}
         className="absolute left-6 md:left-1/2 z-10 -translate-x-1/2"
       >
-        <div className="relative h-14 w-14 rounded-full flex items-center justify-center">
+        <div className="relative h-10 w-10 rounded-full flex items-center justify-center">
           {/* Double pulsing rings */}
           <motion.div
-            animate={{ scale: [1, 1.8, 1], opacity: [0.4, 0, 0.4] }}
+            animate={{ scale: [1, 1.6, 1], opacity: [0.4, 0, 0.4] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             className={`absolute inset-0 rounded-full bg-gradient-to-r ${accentGradient} opacity-30`}
           />
-          <motion.div
-            animate={{ scale: [1, 1.5, 1], opacity: [0.5, 0, 0.5] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-            className={`absolute inset-0 rounded-full bg-gradient-to-r ${accentGradient} opacity-40`}
-          />
-          <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${accentGradient} p-[3px] shadow-xl shadow-indigo-500/40`}>
+          <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${accentGradient} p-[2px] shadow-lg shadow-indigo-500/30`}>
             <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
-              <span className={`font-outfit text-sm font-black bg-gradient-to-r ${accentGradient} bg-clip-text text-transparent`}>
+              <span className={`font-outfit text-xs font-black bg-gradient-to-r ${accentGradient} bg-clip-text text-transparent`}>
                 {String(idx + 1).padStart(2, "0")}
               </span>
             </div>
@@ -352,7 +347,7 @@ function StepCard({
         </div>
       </motion.div>
 
-      {/* ENHANCED Step Card */}
+      {/* Step Card */}
       <motion.div
         initial={{ opacity: 0, x: isEven ? 40 : -40, y: 20, scale: 0.95 }}
         animate={
@@ -361,76 +356,57 @@ function StepCard({
             : { opacity: 0, x: isEven ? 40 : -40, y: 20, scale: 0.95 }
         }
         transition={{ type: "spring", stiffness: 70, damping: 16, delay: 0.2 }}
-        className="w-full md:w-[calc(50%-48px)] pl-16 md:pl-0"
+        className="w-full md:w-[calc(50%-36px)] pl-16 md:pl-0"
       >
-        <div className="relative p-[2px] rounded-2xl transition-all duration-500 group-hover:-translate-y-2 bg-gradient-to-br from-indigo-200 via-slate-100 to-cyan-200 group-hover:from-indigo-400 group-hover:via-purple-300 group-hover:to-cyan-400 shadow-lg shadow-indigo-500/10 group-hover:shadow-2xl group-hover:shadow-indigo-500/20">
-          {/* Enhanced hover glow */}
-          <div className="absolute -inset-2 rounded-2xl opacity-0 group-hover:opacity-100 bg-gradient-to-br from-indigo-500/20 via-purple-500/10 to-cyan-500/20 blur-2xl transition-opacity duration-500 pointer-events-none" />
-
-          <div className="relative bg-white rounded-2xl p-7 overflow-hidden">
-            {/* THICKER top gradient bar */}
-            <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${accentGradient}`} />
-
-            {/* Enhanced background pattern */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(99,102,241,0.05),transparent_60%)] pointer-events-none" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_100%,rgba(6,182,212,0.04),transparent_60%)] pointer-events-none" />
+        <div className="relative p-[1.5px] rounded-2xl transition-all duration-500 hover:-translate-y-1.5 bg-gradient-to-br from-indigo-200 via-slate-100 to-cyan-200 hover:from-indigo-400 hover:via-purple-300 hover:to-cyan-400 shadow-md shadow-indigo-500/5 hover:shadow-xl hover:shadow-indigo-500/15">
+          <div className="relative bg-white rounded-2xl p-5 overflow-hidden">
+            {/* top gradient bar */}
+            <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${accentGradient}`} />
 
             {/* Header */}
-            <div className="flex items-start gap-4 mb-5 relative z-10">
-              <div className={`shrink-0 h-14 w-14 rounded-2xl bg-gradient-to-br ${accentGradient} flex items-center justify-center text-white shadow-lg shadow-indigo-500/30 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500 relative overflow-hidden`}>
-                {/* Icon shine */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
-                  animate={{ x: ["-100%", "200%"] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", repeatDelay: 2 }}
-                />
-                <Icon className="h-6 w-6 relative z-10" strokeWidth={2.5} />
+            <div className="flex items-start gap-3.5 mb-4 relative z-10">
+              <div className={`shrink-0 h-11 w-11 rounded-xl bg-gradient-to-br ${accentGradient} flex items-center justify-center text-white shadow-md shadow-indigo-500/20 hover:scale-105 transition-transform duration-300 relative overflow-hidden`}>
+                <Icon className="h-5 w-5 relative z-10" strokeWidth={2.5} />
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-2 flex-wrap">
-                  <span className={`font-outfit text-[10px] font-black px-2.5 py-1 rounded-md bg-gradient-to-r ${accentGradient} text-white uppercase tracking-wider shadow-sm`}>
+                <div className="flex items-center gap-1.5 mb-1 flex-wrap">
+                  <span className={`font-outfit text-[9px] font-black px-2 py-0.5 rounded bg-gradient-to-r ${accentGradient} text-white uppercase tracking-wider`}>
                     Phase {idx + 1}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-600 uppercase tracking-wider px-2 py-1 rounded-md bg-slate-100 border border-slate-200">
-                    <Clock className="h-3 w-3" />
+                  <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-slate-500 uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-50 border border-slate-100">
+                    <Clock className="h-2.5 w-2.5" />
                     {meta.duration}
                   </span>
                 </div>
-                <h3 className="font-outfit text-xl md:text-2xl font-black text-slate-900 leading-tight tracking-tight">
+                <h3 className="font-outfit text-lg font-black text-slate-900 leading-tight tracking-tight">
                   {step.title}
                 </h3>
               </div>
             </div>
 
-            <p className="text-slate-700 text-[15px] leading-relaxed mb-5 relative z-10 font-medium">
+            <p className="text-slate-600 text-sm leading-relaxed mb-4 relative z-10 font-normal">
               {step.description}
             </p>
 
-            {/* Enhanced Deliverables */}
-            <div className="relative z-10 pt-4 border-t-2 border-slate-100">
-              <div className="flex items-center gap-2 mb-3">
-                <div className={`h-1 w-6 rounded-full bg-gradient-to-r ${accentGradient}`} />
-                <p className="text-[11px] font-black text-slate-700 uppercase tracking-widest">
-                  Key Deliverables
+            {/* Deliverables */}
+            <div className="relative z-10 pt-3 border-t border-slate-100">
+              <div className="flex items-center gap-1.5 mb-2">
+                <div className={`h-0.5 w-4 rounded-full bg-gradient-to-r ${accentGradient}`} />
+                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                  Deliverables
                 </p>
               </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-1.5">
                 {meta.deliverables.map((d, i) => (
-                  <li key={i} className="flex items-center gap-2 text-[13px] text-slate-800 font-semibold">
-                    <div className={`shrink-0 h-5 w-5 rounded-md bg-gradient-to-br ${accentGradient} flex items-center justify-center shadow-sm shadow-indigo-500/20`}>
-                      <CheckCircle2 className="h-3 w-3 text-white" strokeWidth={3} />
+                  <li key={i} className="flex items-center gap-1.5 text-xs text-slate-700 font-medium">
+                    <div className={`shrink-0 h-4.5 w-4.5 rounded bg-gradient-to-br ${accentGradient} flex items-center justify-center shadow-xs`}>
+                      <CheckCircle2 className="h-2.5 w-2.5 text-white" strokeWidth={3} />
                     </div>
                     <span className="truncate">{d}</span>
                   </li>
                 ))}
               </ul>
             </div>
-
-            {/* Enhanced bottom hover line */}
-            <div className={`absolute bottom-0 left-0 h-[3px] w-0 group-hover:w-full bg-gradient-to-r ${accentGradient} transition-all duration-700 ease-out`} />
-
-            {/* Corner accent */}
-            <div className={`absolute top-4 right-4 w-16 h-16 bg-gradient-to-bl ${accentGradient} opacity-[0.06] group-hover:opacity-[0.12] rounded-full blur-2xl transition-opacity duration-500`} />
           </div>
         </div>
       </motion.div>
@@ -472,8 +448,8 @@ export default function DevProcess({
       <GradientDefs />
 
       {/* Top & Bottom fades */}
-      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-white to-transparent pointer-events-none z-0" />
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent pointer-events-none z-0" />
+      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-slate-950 to-transparent pointer-events-none z-0" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-950 to-transparent pointer-events-none z-0" />
 
       {/* Decorative dividers — enhanced */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-[3px] bg-gradient-to-r from-transparent via-indigo-300 to-transparent" />
@@ -614,7 +590,7 @@ export default function DevProcess({
         </div>
 
         {/* Timeline */}
-        <div className="relative max-w-6xl mx-auto space-y-10 md:space-y-14">
+        <div className="relative max-w-6xl mx-auto space-y-6 md:space-y-8">
           {/* Static line — thicker */}
           <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[3px] bg-gradient-to-b from-slate-200 via-slate-200/60 to-slate-200 -translate-x-1/2 pointer-events-none z-0 rounded-full" />
 

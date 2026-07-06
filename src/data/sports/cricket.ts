@@ -154,31 +154,31 @@ export const cricketConfig: SportConfig = {
   process: [
     {
       title: "Requirement Analysis",
-      description: "With an understanding of what your company needs, we will ensure the development of the best roadmap for your success."
+      description: "We analyze your business needs to define a clear roadmap, technical specs, and project success metrics."
     },
     {
       title: "UI/UX Design",
-      description: "Our design team develops intuitive and engaging interfaces to help make navigation easier and enhance usability for sustained engagement."
+      description: "Our design team crafts intuitive, responsive interfaces to enhance usability and drive high user engagement."
     },
     {
-      title: "App Architecture & Development",
-      description: "Our developers develop an application for fantasy cricket with the latest technology and best practices of software development in mind."
+      title: "Architecture & Development",
+      description: "We build your app using a scalable architecture, robust tech stacks, and modular coding best practices."
     },
     {
-      title: "API & Third-Party Integration",
-      description: "We integrate live cricket APIs, payment gateways, SMS services, push notifications, analytics tools, and secure wallet functionality for seamless operations."
+      title: "API & Live Feed Integration",
+      description: "We integrate real-time sports data feeds, payment gateways, SMS engines, and push notification modules."
     },
     {
       title: "Quality Assurance & Testing",
-      description: "Every feature undergoes comprehensive functional, security, compatibility, and performance testing to ensure a bug-free and reliable gaming experience."
+      description: "We perform functional, security, and load testing to deliver a zero-bug, high-performance gaming platform."
     },
     {
       title: "Deployment & Launch",
-      description: "After successful testing, we deploy your fantasy cricket application on Android, iOS, and web platforms with complete launch assistance."
+      description: "We manage the submission and launch process on the Apple App Store, Google Play, and web servers."
     },
     {
-      title: "Ongoing Support & Maintenance",
-      description: "Our team continuously provides updates, security enhancements, performance optimization, bug fixes, and new feature implementations to keep your platform competitive."
+      title: "Support & Maintenance",
+      description: "We offer proactive server monitoring, security updates, bug fixes, and feature enhancement support."
     }
   ],
   techStack: [
