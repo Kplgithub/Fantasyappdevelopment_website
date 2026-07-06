@@ -1,18 +1,19 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { GiCricketBat, GiHockey } from "react-icons/gi";
 import { FaFutbol, FaBasketball, FaGamepad, FaFootball } from "react-icons/fa6";
 
 export default function SportsSelector() {
   const sports = [
-    { name: "Cricket", icon: GiCricketBat, count: "14 Leagues Live" },
-    { name: "Football", icon: FaFutbol, count: "8 Leagues Live" },
-    { name: "Basketball", icon: FaBasketball, count: "5 Leagues Live" },
-    { name: "Hockey", icon: GiHockey, count: "3 Leagues Live" },
-    { name: "eSports", icon: FaGamepad, count: "12 tournaments" },
-    { name: "Rugby", icon: FaFootball, count: "2 Leagues Live" },
+    { name: "Cricket", icon: GiCricketBat, count: "14 Leagues Live", href: "/services/fantasy-cricket-app-development" },
+    { name: "Football", icon: FaFutbol, count: "8 Leagues Live", href: "/services/fantasy-football-app-development" },
+    { name: "Basketball", icon: FaBasketball, count: "5 Leagues Live", href: "/services/fantasy-basketball-app-development" },
+    { name: "Hockey", icon: GiHockey, count: "3 Leagues Live", href: "/services/fantasy-hockey-app-development" },
+    { name: "eSports", icon: FaGamepad, count: "12 tournaments", href: "/services/fantasy-esports-app-development" },
+    { name: "Rugby", icon: FaFootball, count: "2 Leagues Live", href: "/services/fantasy-rugby-app-development" },
   ];
 
   const gridVariants = {
@@ -61,23 +62,24 @@ export default function SportsSelector() {
           {sports.map((sport) => {
             const Icon = sport.icon;
             return (
-              <motion.div
-                key={sport.name}
-                variants={cardVariants}
-                className="bg-white border border-slate-200/60 p-6 rounded-2xl text-center group cursor-pointer flex flex-col items-center justify-center gap-4 transition-all duration-300 hover:shadow-[0_15px_30px_-10px_rgba(16,120,248,0.08)] hover:border-brand-indigo/35 hover:-translate-y-1"
-              >
-                <div className="h-12 w-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center group-hover:bg-brand-indigo group-hover:border-brand-indigo group-hover:text-white text-brand-indigo transition-all duration-300">
-                  <Icon className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
-                </div>
-                <div>
-                  <h3 className="font-outfit font-bold text-slate-800 text-base group-hover:text-brand-indigo transition-colors">
-                    {sport.name}
-                  </h3>
-                  <span className="text-xs text-slate-500 block mt-1 group-hover:text-slate-600">
-                    {sport.count}
-                  </span>
-                </div>
-              </motion.div>
+              <Link href={sport.href} key={sport.name} className="block">
+                <motion.div
+                  variants={cardVariants}
+                  className="h-full bg-white border border-slate-200/60 p-6 rounded-2xl text-center group cursor-pointer flex flex-col items-center justify-center gap-4 transition-all duration-300 hover:shadow-[0_15px_30px_-10px_rgba(99,102,241,0.08)] hover:border-brand-indigo/35 hover:-translate-y-1"
+                >
+                  <div className="h-12 w-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center group-hover:bg-brand-indigo group-hover:border-brand-indigo group-hover:text-white text-brand-indigo transition-all duration-300">
+                    <Icon className="h-6 w-6 group-hover:scale-110 transition-transform duration-300" />
+                  </div>
+                  <div>
+                    <h3 className="font-outfit font-bold text-slate-800 text-base group-hover:text-brand-indigo transition-colors">
+                      {sport.name}
+                    </h3>
+                    <span className="text-xs text-slate-500 block mt-1 group-hover:text-slate-600">
+                      {sport.count}
+                    </span>
+                  </div>
+                </motion.div>
+              </Link>
             );
           })}
         </motion.div>
