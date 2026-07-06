@@ -33,6 +33,35 @@ export default function SportHero({
   primaryBtnBg,
   stats
 }: SportHeroProps) {
+  // Helper to split title into highlighted part and normal text part
+  const getParsedTitle = (fullTitle: string) => {
+    const appDevSuffix = " App Development";
+    const devSuffix = " Development";
+
+    if (fullTitle.endsWith(appDevSuffix)) {
+      const main = fullTitle.substring(0, fullTitle.length - appDevSuffix.length);
+      return { highlight: main, normal: appDevSuffix };
+    }
+    
+    if (fullTitle.endsWith(devSuffix)) {
+      const main = fullTitle.substring(0, fullTitle.length - devSuffix.length);
+      return { highlight: main, normal: devSuffix };
+    }
+
+    // Fallback: Split in half or highlight everything
+    const words = fullTitle.split(" ");
+    if (words.length > 2) {
+      const mid = Math.ceil(words.length / 2);
+      const highlight = words.slice(0, mid).join(" ");
+      const normal = " " + words.slice(mid).join(" ");
+      return { highlight, normal };
+    }
+
+    return { highlight: fullTitle, normal: "" };
+  };
+
+  const parsedTitle = getParsedTitle(title);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -86,10 +115,10 @@ export default function SportHero({
               variants={itemVariants}
               className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-slate-900"
             >
-              Custom{" "}
               <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
-                {title}
+                {parsedTitle.highlight}
               </span>
+              {parsedTitle.normal}
             </motion.h1>
 
             <motion.p

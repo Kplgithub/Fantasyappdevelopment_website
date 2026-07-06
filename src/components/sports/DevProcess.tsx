@@ -31,6 +31,7 @@ interface DevProcessProps {
   process: ProcessStep[];
   accentGradient: string;
   badgeBg: string;
+  sportName?: string;
 }
 
 const stepIcons = [
@@ -71,14 +72,16 @@ function SidePreview({
   meta,
   isInView,
   accentGradient,
+  totalSteps,
 }: {
   idx: number;
   meta: typeof stepMeta[number];
   isInView: boolean;
   accentGradient: string;
+  totalSteps: number;
 }) {
   const StatIcon = meta.icon;
-  const progressPercent = ((idx + 1) / 8) * 100;
+  const progressPercent = ((idx + 1) / totalSteps) * 100;
 
   return (
     <motion.div
@@ -249,7 +252,7 @@ function SidePreview({
               <div className="flex items-center justify-between text-[10px] font-black text-slate-600 uppercase tracking-widest mb-2">
                 <span>Progress</span>
                 <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient} text-[12px]`}>
-                  {idx + 1} / 8
+                  {idx + 1} / {totalSteps}
                 </span>
               </div>
               <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden shadow-inner">
@@ -281,12 +284,14 @@ function StepCard({
   isEven,
   accentGradient,
   onInView,
+  totalSteps,
 }: {
   step: ProcessStep;
   idx: number;
   isEven: boolean;
   accentGradient: string;
   onInView: (idx: number) => void;
+  totalSteps: number;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(cardRef, { once: true, margin: "-80px" });
@@ -301,15 +306,13 @@ function StepCard({
   return (
     <div
       ref={cardRef}
-      className={`flex flex-col md:flex-row relative items-start md:items-center justify-between ${
-        isEven ? "md:flex-row-reverse" : ""
-      } group`}
+      className={`flex flex-col md:flex-row relative items-start md:items-center justify-between ${isEven ? "md:flex-row-reverse" : ""
+        } group`}
     >
       {/* Connector line — thicker */}
       <div
-        className={`hidden md:block absolute top-1/2 h-[2px] w-[calc(50%-72px)] ${
-          isEven ? "right-1/2 mr-[36px]" : "left-1/2 ml-[36px]"
-        } -translate-y-1/2 z-0`}
+        className={`hidden md:block absolute top-1/2 h-[2px] w-[calc(50%-72px)] ${isEven ? "right-1/2 mr-[36px]" : "left-1/2 ml-[36px]"
+          } -translate-y-1/2 z-0`}
       >
         <motion.div
           initial={{ scaleX: 0 }}
@@ -432,7 +435,7 @@ function StepCard({
         </div>
       </motion.div>
 
-      <SidePreview idx={idx} meta={meta} isInView={isInView} accentGradient={accentGradient} />
+      <SidePreview idx={idx} meta={meta} isInView={isInView} accentGradient={accentGradient} totalSteps={totalSteps} />
     </div>
   );
 }
@@ -440,6 +443,7 @@ function StepCard({
 export default function DevProcess({
   process,
   accentGradient,
+  sportName = "Sports",
 }: DevProcessProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -462,7 +466,7 @@ export default function DevProcess({
   return (
     <section
       ref={containerRef}
-      className="py-16 md:py-20 bg-slate-950 border-y border-slate-900 relative overflow-hidden text-slate-100" 
+      className="py-16 md:py-20 bg-slate-950 border-y border-slate-900 relative overflow-hidden text-slate-100"
       id="process"
     >
       <GradientDefs />
@@ -522,21 +526,6 @@ export default function DevProcess({
       ))}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-xs font-semibold text-indigo-300 uppercase tracking-wider backdrop-blur-sm shadow-sm select-none">
-            Development Roadmap
-          </span>
-          <h2 className="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            Fantasy Sports App{" "}
-            <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
-              Development Process
-            </span>
-          </div>
-        </div>
-      </motion.div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* ===== ENHANCED HEADER ===== */}
         <div ref={headerRef} className="text-center max-w-4xl mx-auto mb-20 md:mb-24 space-y-6">
           <motion.div
@@ -563,9 +552,9 @@ export default function DevProcess({
             initial={{ opacity: 0, y: 30 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.1]"
+            className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1]"
           >
-            Fantasy Sports App{" "}
+            Fantasy {sportName} App{" "}
             <span className="relative inline-block">
               <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
                 Development Process
@@ -594,10 +583,9 @@ export default function DevProcess({
             initial={{ opacity: 0, y: 30 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="text-slate-700 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-medium"
+            className="text-slate-400 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto font-medium"
           >
-            From architectural design to dynamic launch, we coordinate closely
-            to ensure a flawless execution of your software platform.
+            This is because our streamlined process of developing fantasy cricket apps assures that all projects will be executed with accuracy, security, scalability, and high performance.
           </motion.p>
 
           {/* Stats row */}
@@ -608,7 +596,7 @@ export default function DevProcess({
             className="flex flex-wrap justify-center gap-3 md:gap-4 pt-2"
           >
             {[
-              { icon: Flag, label: "8 Phases" },
+              { icon: Flag, label: `${process.length} Phases` },
               { icon: Clock, label: "16-30 Weeks" },
               { icon: Award, label: "Lifetime Support" },
             ].map((item, i) => {
@@ -661,6 +649,7 @@ export default function DevProcess({
               isEven={idx % 2 === 0}
               accentGradient={accentGradient}
               onInView={setActiveStep}
+              totalSteps={process.length}
             />
           ))}
 

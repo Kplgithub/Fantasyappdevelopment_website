@@ -1,7 +1,10 @@
 import { Metadata } from "next";
 import { cricketConfig } from "@/data/sports/cricket";
 import SportHero from "@/components/sports/SportHero";
+import BenefitsSection from "@/components/sports/BenefitsSection";
+import CloneAppSection from "@/components/sports/CloneAppSection";
 import SportFeatures from "@/components/sports/SportFeatures";
+import SolutionsSection from "@/components/sports/SolutionsSection";
 import GameFormats from "@/components/sports/GameFormats";
 import DevProcess from "@/components/sports/DevProcess";
 import MonetizationModels from "@/components/sports/MonetizationModels";
@@ -30,15 +33,28 @@ export default function FantasyCricketDevelopmentPage() {
         primaryBtnBg={cfg.primaryBtnBg}
         stats={cfg.stats}
       />
-      
-      <SportFeatures
-        sportName={cfg.name}
-        userFeatures={cfg.features.user}
-        adminFeatures={cfg.features.admin}
+
+      <BenefitsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
       />
 
+      <CloneAppSection />
+
+      <SportFeatures
+        sportName={cfg.name}
+        userFeatures={cfg.features.user}
+        adminFeatures={cfg.features.admin}
+        advancedFeatures={cfg.features.advanced}
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <SolutionsSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+      
       <GameFormats
         formats={cfg.formats}
         accentGradient={cfg.accentGradient}
@@ -55,6 +71,7 @@ export default function FantasyCricketDevelopmentPage() {
         process={cfg.process}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
       />
 
       <TechStack

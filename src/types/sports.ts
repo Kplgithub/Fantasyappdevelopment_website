@@ -30,6 +30,7 @@ export interface SportConfig {
   features: {
     user: Feature[];
     admin: Feature[];
+    advanced?: Feature[];
   };
   formats: GameFormat[];
   monetization: Feature[];
