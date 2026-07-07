@@ -122,12 +122,9 @@ export default function ContactForm() {
 
             {/* Contact Channels Grid */}
             <div className="space-y-4">
-              <h3 className="font-outfit text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">
-                Direct Channels
-              </h3>
-              
+
               <div className="grid grid-cols-1 gap-4">
-                
+
                 {/* Email Box */}
                 <a
                   href="mailto:info@fantasyappdevelopment.com"
@@ -167,18 +164,17 @@ export default function ContactForm() {
                 </a>
 
                 {/* Map/HQ Address Box */}
-                <div className="flex gap-4 p-5 rounded-2xl bg-white border border-slate-200/60 shadow-sm hover:border-brand-indigo/35 hover:shadow-md transition-all duration-300 group">
+                <div className="flex gap-4 p-5 rounded-2xl bg-white border border-slate-200/60 shadow-sm hover:border-brand-indigo/35 hover:shadow-md transition-all duration-300 group items-center">
                   <div className="h-10 w-10 rounded-xl bg-indigo-50 flex items-center justify-center text-brand-indigo group-hover:bg-brand-indigo group-hover:text-white transition-all duration-300 shrink-0">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="font-outfit text-sm font-bold text-slate-800">Headquarters Office</h4>
-                    <p className="text-xs text-slate-500 mt-0.5">DinousTech development operations center</p>
-                    <span className="text-sm font-bold text-slate-700 block mt-1.5">
-                      DinousTech HQ, Sector 63, Noida, India
+                    <span className="text-sm font-bold text-slate-700 block leading-relaxed">
+                      RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura, Jaipur, Rajasthan 302021
                     </span>
                   </div>
                 </div>
+
 
               </div>
             </div>
