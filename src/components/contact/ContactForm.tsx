@@ -164,16 +164,21 @@ export default function ContactForm() {
                 </a>
 
                 {/* Map/HQ Address Box */}
-                <div className="flex gap-4 p-5 rounded-2xl bg-white border border-slate-200/60 shadow-sm hover:border-brand-indigo/35 hover:shadow-md transition-all duration-300 group items-center">
+                <a
+                  href="https://maps.app.goo.gl/gpMUiuaNH6CVSr8x8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex gap-4 p-5 rounded-2xl bg-white border border-slate-200/60 shadow-sm hover:border-brand-indigo/35 hover:shadow-md transition-all duration-300 group items-center cursor-pointer"
+                >
                   <div className="h-10 w-10 rounded-xl bg-indigo-50 flex items-center justify-center text-brand-indigo group-hover:bg-brand-indigo group-hover:text-white transition-all duration-300 shrink-0">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="text-sm font-bold text-slate-700 block leading-relaxed">
+                    <span className="text-sm font-bold text-slate-700 block leading-relaxed group-hover:text-brand-indigo transition-colors">
                       RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura, Jaipur, Rajasthan 302021
                     </span>
                   </div>
-                </div>
+                </a>
 
 
               </div>

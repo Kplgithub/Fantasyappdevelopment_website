@@ -47,15 +47,15 @@ export default function WhyChooseSection({
   const pillars = [
     {
       title: "Tailored Roadmap for Success",
-      desc: "Choosing the right Fantasy Cricket App Development Company is one of the most important decisions for the success of your fantasy sports business. At Fantasy App Development, we combine industry expertise, modern technologies, and a user-focused approach to build high-performance fantasy cricket platforms that deliver exceptional gaming experiences. From startups to established enterprises, we provide end-to-end Fantasy Cricket App Development Services tailored to your unique business goals.",
+      desc: "Hiring the best fantasy cricket app development company is probably the most critical decision that determines the success of your fantasy sports business. Here at fantasy app development, we combine our rich industry knowledge with innovative technologies to create efficient and high-performing platforms that provide an outstanding gaming experience to users. No matter whether you are just starting your business or looking to expand your existing enterprise, we can offer you comprehensive fantasy cricket app development services according to your needs.",
     },
     {
       title: "Secure & Scalable Infrastructure",
-      desc: "As an experienced Fantasy Cricket App Developer, we develop secure, scalable, and feature-rich applications with real-time cricket data integration, advanced contest management, intuitive user interfaces, and reliable payment solutions. Our team follows industry best practices to ensure every platform performs smoothly during high-traffic tournaments while maintaining data security and platform stability.",
+      desc: "Being an experienced fantasy cricket app developer, we create safe and scalable apps that include integration of live cricket data, contests management, intuitive UI, and convenient payment options. We use industry-standard development practices to make sure that all platforms operate smoothly during peak loads and are safe from any attacks or leaks.",
     },
     {
       title: "Long-Term Support & Winnings",
-      desc: "Whether you need Custom Fantasy Cricket App Development, White Label Fantasy Cricket Software, or a Dream11 Clone App Development solution, we focus on delivering quality, transparency, and long-term support. With our expertise in Fantasy Cricket Software Development, we help businesses launch competitive platforms that attract users, increase engagement, and create sustainable revenue opportunities.",
+      desc: "In case if you require custom fantasy cricket app development, White Label fantasy cricket software, or a Dream11 like app development solution, we will pay special attention to providing quality and transparency. Our Fantasy Cricket Software Development services help businesses create platforms that attract gamers and generate additional income sources.",
     },
   ];
 
@@ -80,10 +80,10 @@ export default function WhyChooseSection({
       <div className="absolute bottom-[20%] right-[-5%] w-[450px] h-[450px] bg-brand-cyan/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Split Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
+
           {/* Left Column: Asymmetric Stats Matrix */}
           <motion.div
             variants={containerVariants}
@@ -102,7 +102,7 @@ export default function WhyChooseSection({
                   className={`p-6 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 shadow-2xl ${metric.glow} transition-all duration-300 relative group overflow-hidden`}
                 >
                   <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-indigo-500 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  
+
                   <div className="flex flex-col gap-4">
                     <div className="h-10 w-10 rounded-xl bg-slate-800/80 flex items-center justify-center text-indigo-400 group-hover:bg-gradient-to-br group-hover:from-indigo-500 group-hover:to-cyan-500 group-hover:text-white transition-all duration-300">
                       <IconComp className="h-5 w-5" />

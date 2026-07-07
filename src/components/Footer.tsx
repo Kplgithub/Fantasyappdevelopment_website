@@ -64,7 +64,7 @@ export default function Footer() {
             {/* Logo image rendered directly without container frame */}
             <Link href="/" className="-ml-3 inline-block hover:scale-[1.02] transition-transform duration-300">
               <Image
-                src="/fantasy-logo1.png"
+                src="/fantasy-logo.webp"
                 alt="FantasyApp Logo"
                 width={612}
                 height={408}
@@ -72,11 +72,11 @@ export default function Footer() {
               />
             </Link>
             <p className="text-sm text-slate-600 leading-relaxed font-normal">
-              We design and develop premium fantasy sports apps, websites, and custom software. Suited for startups and global enterprises seeking scalable gaming platforms.
+              Our software supports integration of live cricket APIs, payment gateways, SMS services, push notifications, analytics platforms, and wallet services for smooth functioning.
             </p>
 
             {/* Social Links */}
-            <div className="flex items-center gap-3 pt-2">
+            {/* <div className="flex items-center gap-3 pt-2">
               {socialLinks.map((social, sIdx) => (
                 <a
                   key={sIdx}
@@ -89,7 +89,7 @@ export default function Footer() {
                   {social.icon}
                 </a>
               ))}
-            </div>
+            </div> */}
           </div>
 
           {/* Quick Links */}
@@ -155,9 +155,14 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="h-4.5 w-4.5 text-indigo-500 shrink-0 mt-0.5" />
-                <span className="text-sm text-slate-600 leading-relaxed font-medium">
+                <a
+                  href="https://maps.app.goo.gl/gpMUiuaNH6CVSr8x8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-slate-600 hover:text-indigo-600 leading-relaxed font-medium transition-colors"
+                >
                   RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura, Jaipur, Rajasthan 302021
-                </span>
+                </a>
               </li>
             </ul>
 

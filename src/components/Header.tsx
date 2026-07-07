@@ -25,12 +25,13 @@ export default function Header() {
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center gap-2">
               <Image
-                src="/fantasy-logo1.png"
+                src="/fantasy-logo.webp"
                 alt="FantasyApp Logo"
                 width={612}
                 height={408}
                 className="h-24 w-auto object-contain"
                 priority
+                loading="eager"
               />
             </Link>
           </div>

@@ -6,7 +6,7 @@ export const cricketConfig: SportConfig = {
   title: "Fantasy Cricket App Development",
   subtitle: "World-Class Cricket Platform",
   heroDescription: "The fantasy cricket app development service helps organizations to create feature-filled fantasy gaming applications equipped with live game feeds, secure payment gateway, user-friendly interface, and efficient technology solutions. We build top-performing fantasy cricket apps for increasing user engagement and driving growth through a white-label application or a custom-built one.",
-  heroImage: "/cricket-showcase.png",
+  heroImage: "/cricket-showcase.webp",
   accentGradient: "from-brand-indigo via-blue-600 to-brand-cyan",
   accentGlow: "from-brand-indigo/15 via-blue-600/5 to-brand-cyan/10",
   badgeBg: "bg-blue-50 border-blue-100 text-blue-700",
@@ -154,31 +154,31 @@ export const cricketConfig: SportConfig = {
   process: [
     {
       title: "Requirement Analysis",
-      description: "We analyze your business needs to define a clear roadmap, technical specs, and project success metrics."
+      description: "With an understanding of what your company needs, we will ensure the development of the best roadmap for your success."
     },
     {
       title: "UI/UX Design",
-      description: "Our design team crafts intuitive, responsive interfaces to enhance usability and drive high user engagement."
+      description: "Our design team develops intuitive and engaging interfaces to help make navigation easier and enhance usability for sustained engagement."
     },
     {
-      title: "Architecture & Development",
-      description: "We build your app using a scalable architecture, robust tech stacks, and modular coding best practices."
+      title: "App Architecture & Development",
+      description: "Our developers develop an application for fantasy cricket with the latest technology and best practices of software development in mind."
     },
     {
-      title: "API & Live Feed Integration",
-      description: "We integrate real-time sports data feeds, payment gateways, SMS engines, and push notification modules."
+      title: "API & Third-Party Integration",
+      description: "Our team includes live cricket API integration, payment gateway, SMS services, push notifications, analytics software, and wallet services for smooth functioning."
     },
     {
       title: "Quality Assurance & Testing",
-      description: "We perform functional, security, and load testing to deliver a zero-bug, high-performance gaming platform."
+      description: "All functionalities are tested rigorously through functional tests, security tests, compatibility tests, and performance tests to make sure that there is no bug left in the app."
     },
     {
       title: "Deployment & Launch",
-      description: "We manage the submission and launch process on the Apple App Store, Google Play, and web servers."
+      description: "After the testing phase, our team will launch your fantasy cricket application on Android, iOS, and web-based platforms."
     },
     {
-      title: "Support & Maintenance",
-      description: "We offer proactive server monitoring, security updates, bug fixes, and feature enhancement support."
+      title: "Ongoing Support & Maintenance",
+      description: "The dedicated team keeps on updating, enhancing security, optimizing performance, fixing bugs, and implementing new features in the platform."
     }
   ],
   techStack: [
@@ -202,35 +202,35 @@ export const cricketConfig: SportConfig = {
   faqs: [
     {
       question: "How much does Fantasy Cricket App Development cost?",
-      answer: "The Fantasy Cricket App Development Cost depends on your project requirements, features, supported platforms, third-party integrations, design complexity, and customization level. A basic application costs less than an enterprise-grade platform with advanced features. Contact us for a customized estimate based on your business goals."
+      answer: "Fantasy cricket app development cost falls in the range between about $10,000 to $50,000, considering all your requirements for your application. The price of a basic application is lower than that of an enterprise-level platform with additional capabilities. Please feel free to contact us for a personalized quote for your business needs."
     },
     {
       question: "How long does Fantasy Cricket App Development take?",
-      answer: "The development timeline generally ranges from 8 to 20 weeks, depending on the project's complexity. A white-label solution can be launched much faster, while a custom fantasy cricket application with advanced functionality requires additional development and testing."
+      answer: "Development time varies depending on the complexity of the project and typically takes between 8 and 20 weeks. The time to develop the white-label solution is less compared to the customized fantasy cricket app that offers more complex functions."
     },
     {
       question: "Can you build a Dream11-like app?",
-      answer: "Yes. We develop feature-rich fantasy cricket platforms inspired by popular applications like Dream11 while creating a unique product with your own branding, features, user experience, and business model."
+      answer: "Yes. We develop fantasy cricket platforms packed with various features using our expertise gained in developing popular apps like Dream11."
     },
     {
       question: "Do you provide white-label software?",
-      answer: "Yes. We offer fully customizable White Label Fantasy Cricket Software that enables businesses to launch quickly with their own branding, features, and monetization strategy while reducing development time and overall investment."
+      answer: "Yes. We provide completely customizable White Label fantasy cricket software that allows you to set up your own platform within no time with your own branding and revenue model."
     },
     {
       question: "Which payment gateways are supported?",
-      answer: "We integrate secure payment gateways such as Razorpay, PayU, Stripe, PayPal, Cashfree, PhonePe, Google Pay, UPI, and other payment solutions based on your business requirements and target market."
+      answer: "We provide integration of payment gateways like Razorpay, PayU, Stripe, PayPal, Cashfree, PhonePe, Google Pay, UPI, and many more, depending upon your business needs."
     },
     {
       question: "Do you provide maintenance and support?",
-      answer: "Yes. Our team offers ongoing maintenance, performance optimization, security updates, bug fixes, feature enhancements, and technical support to ensure your fantasy cricket platform remains secure, stable, and up to date."
+      answer: "Yes. Our team provides regular maintenance services, performance improvements, security enhancements, bug fixes, feature additions, and much more to keep your platform secured and updated."
     },
     {
       question: "Can you build Android and iOS apps?",
-      answer: "Yes. We develop high-performance fantasy cricket applications for Android, iOS, and the web. We also provide cross-platform solutions that deliver a consistent user experience across multiple devices."
+      answer: "Yes. We build high-performance fantasy cricket apps for Android, iOS, and web platforms."
     },
     {
       question: "Can I customize the scoring system?",
-      answer: "Yes. We develop fully customizable fantasy cricket platforms where you can define your own scoring rules, contest formats, bonus points, player credits, league settings, and reward structures according to your business model."
+      answer: "Absolutely. We design custom fantasy cricket websites where you get to set the rules on how players earn points and compete against each other, depending on the model that suits your business needs."
     }
   ]
 };

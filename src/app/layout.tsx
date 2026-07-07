@@ -17,8 +17,17 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fantasyappdevelopment.com"),
+  alternates: {
+    canonical: "./",
+  },
   title: "FantasyApp - Premium Fantasy Sports Solutions",
   description: "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
+  icons: {
+    icon: "/fantasy-icon.webp",
+    shortcut: "/fantasy-icon.webp",
+    apple: "/fantasy-icon.webp",
+  },
   robots: {
     index: true,
     follow: true,

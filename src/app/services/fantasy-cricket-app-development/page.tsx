@@ -15,8 +15,8 @@ import SportFAQs from "@/components/sports/SportFAQs";
 import ContactCTA from "@/components/ContactCTA";
 
 export const metadata: Metadata = {
-  title: "Fantasy Cricket App Development Company | Build Live Cricket Platforms",
-  description: "Launch your own highly scalable fantasy cricket platform. Support IPL, BBL, and World Cup games with real-time API stats integration, live drafting, and custom admin portals.",
+  title: "Fantasy Cricket App Development | Fantasy Cricket App Developer",
+  description: "Develop a scalable fantasy cricket application with Fantasy App Development. We provide custom and Dream11-like fantasy cricket app development services.",
 };
 
 export default function FantasyCricketDevelopmentPage() {
@@ -56,7 +56,7 @@ export default function FantasyCricketDevelopmentPage() {
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
       />
-      
+
       <GameFormats
         formats={cfg.formats}
         accentGradient={cfg.accentGradient}
@@ -91,7 +91,7 @@ export default function FantasyCricketDevelopmentPage() {
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
       />
-      
+
       <SportFAQs
         faqs={cfg.faqs}
         accentGradient={cfg.accentGradient}

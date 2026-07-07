@@ -42,7 +42,7 @@ export default function SportHero({
       const main = fullTitle.substring(0, fullTitle.length - appDevSuffix.length);
       return { highlight: main, normal: appDevSuffix };
     }
-    
+
     if (fullTitle.endsWith(devSuffix)) {
       const main = fullTitle.substring(0, fullTitle.length - devSuffix.length);
       return { highlight: main, normal: devSuffix };
@@ -173,7 +173,7 @@ export default function SportHero({
               width={500}
               height={500}
               priority
-              className="w-full max-w-[480px] h-auto object-contain"
+              className="w-full max-w-[550px] h-auto object-contain"
             />
           </motion.div>
         </div>

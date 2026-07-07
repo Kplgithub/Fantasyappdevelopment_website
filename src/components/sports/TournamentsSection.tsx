@@ -78,7 +78,7 @@ export default function TournamentsSection({
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-indigo-50/10 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-16 space-y-4">
           <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold ${badgeBg}`}>
@@ -91,7 +91,7 @@ export default function TournamentsSection({
             </span>
           </h2>
           <p className="text-slate-600 mt-4 leading-relaxed text-sm md:text-base max-w-2xl mx-auto">
-            Our fantasy cricket app development solutions support leading domestic and international cricket tournaments, enabling users to create teams, join contests, and enjoy real-time fantasy experiences throughout the year. We integrate live match data, player statistics, and scoring systems for major cricket leagues, ensuring an engaging and reliable gaming experience across every competition.
+            The best fantasy cricket apps developed by us cater to popular domestic and international cricket leagues, allowing users to form teams and compete in these contests at any time of the year. Our platform provides information on live matches, performance stats, and scoring systems for all cricket leagues.
           </p>
         </div>
 
@@ -106,8 +106,8 @@ export default function TournamentsSection({
           {tournamentGroups.map((group, groupIdx) => {
             const GroupIcon = group.icon;
             return (
-              <motion.div 
-                key={groupIdx} 
+              <motion.div
+                key={groupIdx}
                 variants={laneVariants}
                 className="space-y-5"
               >
@@ -135,14 +135,14 @@ export default function TournamentsSection({
                     >
                       {/* Interactive glow border matching brand gradients */}
                       <div className={`absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r ${group.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-                      
+
                       <div className={`h-5 w-5 rounded-full ${group.bgLight} flex items-center justify-center text-indigo-600`}>
                         <CheckCircle className="h-3 w-3 group-hover:scale-110 transition-transform" />
                       </div>
                       <span className="text-sm font-bold text-slate-800 group-hover:text-brand-indigo transition-colors">
                         {item.name}
                       </span>
-                      
+
                       {item.popular && (
                         <span className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-gradient-to-r ${group.color} text-white shadow-sm shadow-indigo-500/20`}>
                           Popular

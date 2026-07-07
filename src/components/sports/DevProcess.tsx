@@ -561,7 +561,7 @@ export default function DevProcess({
             transition={{ duration: 0.7, delay: 0.3 }}
             className="text-slate-400 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto font-medium"
           >
-            This is because our streamlined process of developing fantasy cricket apps assures that all projects will be executed with accuracy, security, scalability, and high performance.
+            Our streamlined process of developing fantasy cricket apps assures that all projects will be executed with accuracy, security, scalability, and high performance.
           </motion.p>
 
           {/* Stats row */}
