@@ -17,8 +17,30 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fantasyappdevelopment.com"),
+  alternates: {
+    canonical: "./",
+  },
   title: "FantasyApp - Premium Fantasy Sports Solutions",
   description: "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
+  icons: {
+    icon: "/fantasy-icon.webp",
+    shortcut: "/fantasy-icon.webp",
+    apple: "/fantasy-icon.webp",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+      noimageindex: false,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -33,7 +55,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-white text-slate-900 font-inter">
         <Header />
-        <main className="flex-grow pt-20">
+        <main className="flex-grow pt-24">
           {children}
         </main>
         <Footer />

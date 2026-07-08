@@ -1,17 +1,21 @@
 import { Metadata } from "next";
 import { cricketConfig } from "@/data/sports/cricket";
 import SportHero from "@/components/sports/SportHero";
+import BenefitsSection from "@/components/sports/BenefitsSection";
+import CloneAppSection from "@/components/sports/CloneAppSection";
 import SportFeatures from "@/components/sports/SportFeatures";
+import SolutionsSection from "@/components/sports/SolutionsSection";
 import GameFormats from "@/components/sports/GameFormats";
 import DevProcess from "@/components/sports/DevProcess";
 import MonetizationModels from "@/components/sports/MonetizationModels";
 import TechStack from "@/components/sports/TechStack";
+import TournamentsSection from "@/components/sports/TournamentsSection";
+import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import SportFAQs from "@/components/sports/SportFAQs";
-import ContactCTA from "@/components/ContactCTA";
 
 export const metadata: Metadata = {
-  title: "Fantasy Cricket App Development Company | Build Live Cricket Platforms",
-  description: "Launch your own highly scalable fantasy cricket platform. Support IPL, BBL, and World Cup games with real-time API stats integration, live drafting, and custom admin portals.",
+  title: "Fantasy Cricket App Development | Fantasy Cricket App Developer",
+  description: "Develop a scalable fantasy cricket application with Fantasy App Development. We provide custom and Dream11-like fantasy cricket app development services.",
 };
 
 export default function FantasyCricketDevelopmentPage() {
@@ -30,11 +34,24 @@ export default function FantasyCricketDevelopmentPage() {
         primaryBtnBg={cfg.primaryBtnBg}
         stats={cfg.stats}
       />
-      
+
+      <BenefitsSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <CloneAppSection />
+
       <SportFeatures
         sportName={cfg.name}
         userFeatures={cfg.features.user}
         adminFeatures={cfg.features.admin}
+        advancedFeatures={cfg.features.advanced}
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <SolutionsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
       />
@@ -55,10 +72,21 @@ export default function FantasyCricketDevelopmentPage() {
         process={cfg.process}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
       />
 
       <TechStack
         techStack={cfg.techStack}
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <TournamentsSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <WhyChooseSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
       />
@@ -68,8 +96,6 @@ export default function FantasyCricketDevelopmentPage() {
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
       />
-
-      <ContactCTA />
     </div>
   );
 }

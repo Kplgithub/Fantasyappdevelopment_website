@@ -6,7 +6,6 @@ import ServicesSection from "@/components/ServicesSection";
 import HowItWorks from "@/components/HowItWorks";
 import DevProcess from "@/components/sports/DevProcess";
 import SportFAQs from "@/components/sports/SportFAQs";
-import ContactCTA from "@/components/ContactCTA";
 
 export const metadata: Metadata = {
   title: "Fantasy Sports App Development Company | Fantasy App Developer",
@@ -93,7 +92,6 @@ export default function Home() {
         badgeBg="bg-indigo-50 border-indigo-100/80 text-brand-indigo"
         bgClass="bg-brand-light border-y border-slate-200/50"
       />
-      <ContactCTA />
     </div>
   );
 }

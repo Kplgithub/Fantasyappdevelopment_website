@@ -5,12 +5,12 @@ export const cricketConfig: SportConfig = {
   name: "Cricket",
   title: "Fantasy Cricket App Development",
   subtitle: "World-Class Cricket Platform",
-  heroDescription: "Capitalize on the global cricket fever with a highly secure, scalable, and custom-branded fantasy cricket app. Fully equipped to host IPL, BBL, ICC World Cups, and domestic leagues with instant real-time data integration.",
-  heroImage: "/cricket-showcase.png",
-  accentGradient: "from-emerald-600 via-teal-500 to-indigo-600",
-  accentGlow: "from-emerald-500/15 via-teal-500/5 to-brand-indigo/10",
-  badgeBg: "bg-emerald-50 border-emerald-100 text-emerald-700",
-  primaryBtnBg: "bg-emerald-600 hover:bg-emerald-700 shadow-[0_10px_25px_rgba(16,185,129,0.2)]",
+  heroDescription: "The fantasy cricket app development service helps organizations to create feature-filled fantasy gaming applications equipped with live game feeds, secure payment gateway, user-friendly interface, and efficient technology solutions. We build top-performing fantasy cricket apps for increasing user engagement and driving growth through a white-label application or a custom-built one.",
+  heroImage: "/cricket-showcase.webp",
+  accentGradient: "from-brand-indigo via-blue-600 to-brand-cyan",
+  accentGlow: "from-brand-indigo/15 via-blue-600/5 to-brand-cyan/10",
+  badgeBg: "bg-blue-50 border-blue-100 text-blue-700",
+  primaryBtnBg: "bg-brand-indigo hover:bg-indigo-700 shadow-[0_10px_25px_rgba(16,120,248,0.2)]",
   stats: [
     { label: "Active Players", value: "5M+" },
     { label: "Matches Supported", value: "10,000+" },
@@ -19,51 +19,98 @@ export const cricketConfig: SportConfig = {
   features: {
     user: [
       {
-        title: "Live Points Calculator",
-        description: "Real-time ball-by-ball updates that automatically adjust user points as the live match progresses.",
-        iconName: "Zap"
+        title: "Easy Registration & Login",
+        description: "Provide users the option to sign up fast by means of email address, mobile number, or through social media with the help of secure registration and profile management.",
+        iconName: "UserPlus"
       },
       {
-        title: "Custom Roster Builder",
-        description: "Intelligent team creation screens with detailed player stats, credits constraints, and captain modifiers.",
+        title: "Create Fantasy Teams",
+        description: "Give users the ability to form balanced fantasy teams through the use of player credits and performance statistics.",
         iconName: "Users"
       },
       {
-        title: "Private & Public Contests",
-        description: "Allow users to join public lobbies or create private contests to play with their friends via invitation codes.",
+        title: "Join Multiple Contests",
+        description: "Users will be able to play in public, private, head-to-head, and mega games depending on their preference and budget.",
         iconName: "Trophy"
       },
       {
-        title: "Multi-League Lobby",
-        description: "Enable users to browse and participate in international tournaments (IPL, BBL, ICC World Cup, T20s, Test matches).",
-        iconName: "Globe"
+        title: "Live Scores & Fantasy Points",
+        description: "Provide real-time updates of matches, performances, and fantasy points calculations for exciting gaming experiences.",
+        iconName: "Zap"
       },
       {
-        title: "Secure Payment Gateway",
-        description: "Integrate top regional payment systems for instant deposits, cash withdrawals, and secure transactions.",
+        title: "Secure Wallet Management",
+        description: "Offer features like deposits, withdrawals, bonuses, and transaction history within an integrated, secure digital wallet that is secure.",
         iconName: "CreditCard"
+      },
+      {
+        title: "Leaderboards & Match History",
+        description: "Provide contest rankings, win history, and performance statistics for user motivation.",
+        iconName: "History"
       }
     ],
     admin: [
       {
-        title: "Real-Time Feed Manager",
-        description: "Live API management console to track, override, or verify player stats, match schedules, and active rosters.",
+        title: "User Management",
+        description: "Maintain user accounts, profile verification, activity monitoring, and management of account-related tasks from the central dashboard.",
+        iconName: "UserCheck"
+      },
+      {
+        title: "Contest Management",
+        description: "Manage contests by creating, editing, scheduling, and setting entry fees and prize limits.",
         iconName: "Sliders"
       },
       {
-        title: "Dynamic Prize Controller",
-        description: "Distribute winnings automatically based on preset configurations, and manage entry fees and platform commission.",
+        title: "Match & Player Management",
+        description: "Easily and accurately update match scheduling, player data, scoring regulations, and contest settings.",
+        iconName: "Calendar"
+      },
+      {
+        title: "Wallet & Transaction Control",
+        description: "Track deposits, withdrawal transactions, bonuses, commissions, and payments via a financial management module.",
         iconName: "Coins"
       },
       {
-        title: "User & KYC Verification",
-        description: "Perform manual or automated identity checks to ensure compliance with geographic regulations.",
-        iconName: "ShieldCheck"
+        title: "Reports & Business Analytics",
+        description: "Get comprehensive reports of user base, income, contests, and overall system performance for making well-informed business decisions.",
+        iconName: "TrendingUp"
       },
       {
-        title: "Analytics & Profit Reports",
-        description: "Visual tracking of active contests, total deposits, active users, system logs, and profit margins.",
-        iconName: "TrendingUp"
+        title: "Security & Access Control",
+        description: "Secure your data through role-based authentication, fraud detection, user validation, and enhanced administrative security.",
+        iconName: "ShieldCheck"
+      }
+    ],
+    advanced: [
+      {
+        title: "Real-Time API Integration",
+        description: "Embed trusted sports API services to provide live scores, players’ stats, schedules, and fantasy point updates instantly.",
+        iconName: "Globe"
+      },
+      {
+        title: "AI-Based Team Recommendations",
+        description: "Provide intelligent recommendations for the players depending on their performance in recent matches and current match conditions.",
+        iconName: "Cpu"
+      },
+      {
+        title: "Push Notifications",
+        description: "Instant notifications on match scheduling, contests, wins, promotions, and other important information from the platform.",
+        iconName: "Bell"
+      },
+      {
+        title: "Referral & Reward Program",
+        description: "Grow your user base through rewards for referrals, loyalty programs, bonuses, and promotions for active users.",
+        iconName: "Gift"
+      },
+      {
+        title: "Multi-Language Support",
+        description: "Provide the app in multiple languages to make it accessible to people from diverse regions.",
+        iconName: "Languages"
+      },
+      {
+        title: "Scalable Cloud Infrastructure",
+        description: "Provide cloud-based infrastructure with scalability and uptime for optimal performance during high-traffic tournaments.",
+        iconName: "Server"
       }
     ]
   },
@@ -106,28 +153,32 @@ export const cricketConfig: SportConfig = {
   ],
   process: [
     {
-      title: "Requirement Gathering & Analysis",
-      description: "Collaborate with you to outline your cricket app goals, targeted leagues, geographic rules, and unique features."
+      title: "Requirement Analysis",
+      description: "With an understanding of what your company needs, we will ensure the development of the best roadmap for your success."
     },
     {
-      title: "UI/UX Prototype Design",
-      description: "Design wireframes and clickable high-fidelity screens optimized for quick-action roster building and live-score viewing."
+      title: "UI/UX Design",
+      description: "Our design team develops intuitive and engaging interfaces to help make navigation easier and enhance usability for sustained engagement."
     },
     {
-      title: "Development & Data Integration",
-      description: "Write clean, robust code for the frontend client and high-performance backend, integrated with live sports APIs."
+      title: "App Architecture & Development",
+      description: "Our developers develop an application for fantasy cricket with the latest technology and best practices of software development in mind."
+    },
+    {
+      title: "API & Third-Party Integration",
+      description: "Our team includes live cricket API integration, payment gateway, SMS services, push notifications, analytics software, and wallet services for smooth functioning."
     },
     {
       title: "Quality Assurance & Testing",
-      description: "Rigorous functional, stress, and security audits ensuring smooth handling of high traffic volumes during major tournaments."
+      description: "All functionalities are tested rigorously through functional tests, security tests, compatibility tests, and performance tests to make sure that there is no bug left in the app."
     },
     {
-      title: "Deployment & Play Store Launch",
-      description: "Deploy backend instances and guide you through the process of publishing your Android/iOS app on Play Store and App Store."
+      title: "Deployment & Launch",
+      description: "After the testing phase, our team will launch your fantasy cricket application on Android, iOS, and web-based platforms."
     },
     {
-      title: "Post-Launch Support & Updates",
-      description: "Ongoing technical updates, feature additions, and scaling support as your active user base grows."
+      title: "Ongoing Support & Maintenance",
+      description: "The dedicated team keeps on updating, enhancing security, optimizing performance, fixing bugs, and implementing new features in the platform."
     }
   ],
   techStack: [
@@ -150,20 +201,36 @@ export const cricketConfig: SportConfig = {
   ],
   faqs: [
     {
-      question: "How does the points calculation system work in your fantasy cricket app?",
-      answer: "Points are calculated dynamically based on player performance (runs scored, wickets taken, strike rates, economy rates, catches, run-outs, etc.). The system receives ball-by-ball data feeds from integrated sports API providers and updates user ranks in real-time."
+      question: "How much does Fantasy Cricket App Development cost?",
+      answer: "Fantasy cricket app development cost falls in the range between about $10,000 to $50,000, considering all your requirements for your application. The price of a basic application is lower than that of an enterprise-level platform with additional capabilities. Please feel free to contact us for a personalized quote for your business needs."
     },
     {
-      question: "Which live sports data APIs do you integrate?",
-      answer: "We support integrations with industry-leading sports data API providers such as EntitySport, Sportradar, Roanuz, and CricketAPI. We can also integrate any custom API feed that you provide."
+      question: "How long does Fantasy Cricket App Development take?",
+      answer: "Development time varies depending on the complexity of the project and typically takes between 8 and 20 weeks. The time to develop the white-label solution is less compared to the customized fantasy cricket app that offers more complex functions."
     },
     {
-      question: "Can the platform handle high traffic spikes during major cricket matches like the IPL final?",
-      answer: "Yes, our backend is architected using horizontal auto-scaling nodes, Redis caching layers, and database load balancing. This ensures the app can handle tens of thousands of concurrent requests and database operations per second during high-traffic matches."
+      question: "Can you build a Dream11-like app?",
+      answer: "Yes. We develop fantasy cricket platforms packed with various features using our expertise gained in developing popular apps like Dream11."
     },
     {
-      question: "What geographical laws and regulations apply to fantasy cricket apps?",
-      answer: "In many countries (including India), fantasy sports are classified as 'Games of Skill', making them legally distinct from gambling. However, certain states have restrictions. We integrate geofencing APIs to block access from restricted regions, helping you remain compliant with local regulations."
+      question: "Do you provide white-label software?",
+      answer: "Yes. We provide completely customizable White Label fantasy cricket software that allows you to set up your own platform within no time with your own branding and revenue model."
+    },
+    {
+      question: "Which payment gateways are supported?",
+      answer: "We provide integration of payment gateways like Razorpay, PayU, Stripe, PayPal, Cashfree, PhonePe, Google Pay, UPI, and many more, depending upon your business needs."
+    },
+    {
+      question: "Do you provide maintenance and support?",
+      answer: "Yes. Our team provides regular maintenance services, performance improvements, security enhancements, bug fixes, feature additions, and much more to keep your platform secured and updated."
+    },
+    {
+      question: "Can you build Android and iOS apps?",
+      answer: "Yes. We build high-performance fantasy cricket apps for Android, iOS, and web platforms."
+    },
+    {
+      question: "Can I customize the scoring system?",
+      answer: "Absolutely. We design custom fantasy cricket websites where you get to set the rules on how players earn points and compete against each other, depending on the model that suits your business needs."
     }
   ]
 };

@@ -19,7 +19,7 @@ export default function ServicesSection() {
       shortDesc: "IPL, BBL, and international matches",
       desc: "We help businesses create fun fantasy cricket apps for IPL, T20, ODI, Test, and local leagues. Our apps have live scores, team creation, player stats, contest management, secure wallets, and real-time point calculations. Whether you want a custom app or a ready-made solution, we build scalable fantasy cricket apps that provide great user experiences and boost player participation during big tournaments.",
       href: "/services/fantasy-cricket-app-development",
-      image: "/cricket-showcase.png"
+      image: "/cricket-showcase.webp"
     },
     {
       id: "football",
@@ -46,7 +46,7 @@ export default function ServicesSection() {
       shortDesc: "NHL and international league setups",
       desc: "Build immersive fantasy hockey apps for NHL and international tournaments. Provide real-time player transfer markets, customizable point rules, and advanced user dashboards. Scalable database structure built to handle rapid score updates and live game analytics.",
       href: "/services/fantasy-hockey-app-development",
-      image: "/cricket-showcase.png"
+      image: "/cricket-showcase.webp"
     },
     {
       id: "baseball",
