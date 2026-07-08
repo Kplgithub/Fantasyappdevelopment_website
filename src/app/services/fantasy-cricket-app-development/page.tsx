@@ -12,7 +12,6 @@ import TechStack from "@/components/sports/TechStack";
 import TournamentsSection from "@/components/sports/TournamentsSection";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import SportFAQs from "@/components/sports/SportFAQs";
-import ContactCTA from "@/components/ContactCTA";
 
 export const metadata: Metadata = {
   title: "Fantasy Cricket App Development | Fantasy Cricket App Developer",
@@ -97,8 +96,6 @@ export default function FantasyCricketDevelopmentPage() {
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
       />
-
-      <ContactCTA />
     </div>
   );
 }
