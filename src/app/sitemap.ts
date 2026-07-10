@@ -1,6 +1,16 @@
 import { MetadataRoute } from "next";
 
-export const dynamic = "force-static";
+const getApiBase = () => {
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL;
+  }
+  if (process.env.NODE_ENV === "development") {
+    return "http://localhost:7001";
+  }
+  return "https://api.fantasyappdevelopment.com";
+};
+
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://fantasyappdevelopment.com";
@@ -11,13 +21,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/contact",
     "/blogs",
     "/services/fantasy-cricket-app-development",
-    "/services/fantasy-football-app-development",
-    "/services/fantasy-basketball-app-development",
-    "/services/fantasy-hockey-app-development",
-    "/services/fantasy-baseball-app-development",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
+    // Modern SEO standard: Use a fixed deployment date for static files, not the current request date.
+    lastModified: new Date("2026-07-10"),
     changeFrequency: "weekly",
     priority: route === "" ? 1.0 : 0.8,
   }));
@@ -25,11 +32,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Fetch dynamic blog routes from the API
   let blogRoutes: MetadataRoute.Sitemap = [];
   try {
-    const response = await fetch("https://api.fantasyappdevelopment.com/blogs");
+    const response = await fetch(`${getApiBase()}/blogs`);
     if (response.ok) {
       const resJson = await response.json();
       if (resJson.status && Array.isArray(resJson.data)) {
-        blogRoutes = resJson.data.map((blog: any) => ({
+        // Filter out drafts (status != 'checked') and entries without a valid pageTitle to prevent 404s
+        const activeBlogs = resJson.data.filter(
+          (blog: any) => blog && blog.pageTitle && blog.status === "checked"
+        );
+
+        blogRoutes = activeBlogs.map((blog: any) => ({
           url: `${baseUrl}/blogs/${blog.pageTitle}`,
           lastModified: new Date(blog.updatedAt || blog.createdAt || new Date()),
           changeFrequency: "weekly",
