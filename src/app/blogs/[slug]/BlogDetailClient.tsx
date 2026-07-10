@@ -21,6 +21,9 @@ interface Blog {
 }
 
 const getApiBase = () => {
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL;
+  }
   if (typeof window !== "undefined") {
     if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
       return "http://localhost:7001";
@@ -50,7 +53,7 @@ export default function BlogDetailClient({ slug }: { slug: string }) {
       try {
         setLoading(true);
         setError(null);
-        
+
         // Single blog endpoint is /blog/:name
         const response = await fetch(`${getApiBase()}/blog/${slug}`);
         if (!response.ok) {
@@ -59,7 +62,7 @@ export default function BlogDetailClient({ slug }: { slug: string }) {
           }
           throw new Error("Failed to load article detail");
         }
-        
+
         const resJson = await response.json();
         if (resJson.status && resJson.data) {
           setBlog(resJson.data);
@@ -76,13 +79,6 @@ export default function BlogDetailClient({ slug }: { slug: string }) {
 
     fetchBlogDetail();
   }, [slug]);
-
-  // Set Dynamic Document Title on mount/update
-  useEffect(() => {
-    if (blog) {
-      document.title = `${blog.titleTag || blog.title} | FantasyApp Blogs`;
-    }
-  }, [blog]);
 
   // Format Dates
   const formatDate = (dateStr?: string) => {
@@ -121,7 +117,7 @@ export default function BlogDetailClient({ slug }: { slug: string }) {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a02_1px,transparent_1px),linear-gradient(to_bottom,#0f172a02_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Navigation back button */}
         <div className="mb-8">
           <Link
@@ -161,7 +157,7 @@ export default function BlogDetailClient({ slug }: { slug: string }) {
         {/* Article Details Content */}
         {!loading && !error && blog && (
           <article className="bg-white border border-slate-200/60 rounded-[32px] overflow-hidden shadow-[0_15px_50px_-25px_rgba(0,0,0,0.05)]">
-            
+
             {/* Header info / Meta Area */}
             <div className="p-8 md:p-12 pb-6">
               {/* Category */}
@@ -173,11 +169,6 @@ export default function BlogDetailClient({ slug }: { slug: string }) {
               <h1 className="font-outfit text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
                 {blog.title}
               </h1>
-
-              {/* Description */}
-              <p className="text-slate-500 text-base md:text-lg mt-4 leading-relaxed font-medium">
-                {blog.description}
-              </p>
 
               {/* Author, Date, Readtime metadata */}
               <div className="flex flex-wrap items-center gap-6 mt-8 pt-6 border-t border-slate-100 text-xs font-medium text-slate-400">
@@ -192,7 +183,7 @@ export default function BlogDetailClient({ slug }: { slug: string }) {
                     </div>
                   </div>
                 )}
-                
+
                 <div className="flex items-center gap-1.5">
                   <Calendar className="h-4 w-4 text-slate-300" />
                   <span>Published on {formatDate(blog.date)}</span>
@@ -223,7 +214,7 @@ export default function BlogDetailClient({ slug }: { slug: string }) {
 
             {/* Rich Text Body Content */}
             <div className="p-8 md:p-12 pt-10">
-              <div 
+              <div
                 className="rich-text-content max-w-none"
                 dangerouslySetInnerHTML={{ __html: blog.additionalData || "" }}
               />
