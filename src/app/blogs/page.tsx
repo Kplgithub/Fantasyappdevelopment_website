@@ -22,6 +22,9 @@ interface Blog {
 }
 
 const getApiBase = () => {
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL;
+  }
   if (typeof window !== "undefined") {
     if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
       return "http://localhost:7001";
@@ -38,6 +41,34 @@ const getImageUrl = (imagePath?: string) => {
   const cleanPath = imagePath.startsWith("/") ? imagePath.slice(1) : imagePath;
   return `${getApiBase()}/${cleanPath}`;
 };
+
+function getExcerpt(htmlContent?: string, maxLength = 160): string {
+  if (!htmlContent) return "";
+  // Strip HTML tags
+  let cleanText = htmlContent.replace(/<[^>]*>/g, " ");
+  // Decode common HTML entities
+  cleanText = cleanText
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&ldquo;/g, "“")
+    .replace(/&rdquo;/g, "”")
+    .replace(/&lsquo;/g, "‘")
+    .replace(/&rsquo;/g, "’");
+
+  // Collapse whitespace
+  cleanText = cleanText.replace(/\s+/g, " ").trim();
+
+  if (cleanText.length <= maxLength) return cleanText;
+
+  // Cut at maxLength and find last space to not break word
+  const truncated = cleanText.slice(0, maxLength);
+  const lastSpace = truncated.lastIndexOf(" ");
+  return (lastSpace > 0 ? truncated.slice(0, lastSpace) : truncated) + "...";
+}
 
 export default function BlogsPage() {
   const [blogs, setBlogs] = useState<Blog[]>([]);
@@ -123,7 +154,7 @@ export default function BlogsPage() {
       <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-gradient-to-bl from-brand-violet/10 via-brand-cyan/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 relative z-10">
-        
+
         {/* Header Hero Area */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.div
@@ -165,11 +196,10 @@ export default function BlogsPage() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                  selectedCategory === cat
-                    ? "bg-brand-indigo text-white shadow-sm"
-                    : "bg-slate-50 border border-slate-200/80 text-slate-600 hover:bg-slate-100 hover:text-slate-800"
-                }`}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${selectedCategory === cat
+                  ? "bg-brand-indigo text-white shadow-sm"
+                  : "bg-slate-50 border border-slate-200/80 text-slate-600 hover:bg-slate-100 hover:text-slate-800"
+                  }`}
               >
                 {cat}
               </button>
@@ -246,7 +276,7 @@ export default function BlogsPage() {
         {/* Articles List Content */}
         {!loading && !error && filteredBlogs.length > 0 && (
           <div className="space-y-12">
-            
+
             {/* Featured Post Card */}
             {featuredBlog && (
               <motion.div
@@ -300,7 +330,7 @@ export default function BlogsPage() {
                   </h2>
 
                   <p className="text-slate-600 text-sm mt-4 leading-relaxed line-clamp-3">
-                    {featuredBlog.description}
+                    {featuredBlog.description || getExcerpt(featuredBlog.additionalData, 160)}
                   </p>
 
                   <div className="mt-8">
@@ -372,7 +402,7 @@ export default function BlogsPage() {
                       </h3>
 
                       <p className="text-slate-500 text-xs mt-3 leading-relaxed line-clamp-3 flex-grow">
-                        {blog.description}
+                        {blog.description || getExcerpt(blog.additionalData, 160)}
                       </p>
 
                       <div className="mt-6 pt-4 border-t border-slate-100 shrink-0">
