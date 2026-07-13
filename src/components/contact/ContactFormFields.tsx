@@ -205,7 +205,7 @@ export function ContactFormFields({
       <button
         type="submit"
         disabled={isLoading}
-        className={`w-full font-semibold text-white bg-gradient-to-r from-brand-indigo to-brand-violet rounded-lg hover:shadow-lg hover:shadow-brand-indigo/25 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed ${isFooter ? 'py-2.5 text-sm' : 'py-3.5 text-base'}`}
+        className={`w-full font-semibold text-white bg-brand-indigo hover:bg-indigo-700 rounded-lg hover:shadow-lg hover:shadow-brand-indigo/25 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed ${isFooter ? 'py-2.5 text-sm' : 'py-3.5 text-base'}`}
       >
         {isLoading ? (
           <>
