@@ -1,61 +1,56 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Rocket, ShieldCheck, Lock, Activity, ArrowUpRight } from "lucide-react";
-import LucideIcon from "./LucideIcon";
+import { Rocket, ShieldCheck, Lock, Activity } from "lucide-react";
 
 interface WhyChooseSectionProps {
-  accentGradient: string;
-  badgeBg: string;
+  accentGradient?: string;
+  badgeBg?: string;
 }
 
 export default function WhyChooseSection({
-  accentGradient,
-  badgeBg,
+  accentGradient = "from-slate-900 to-blue-700",
+  badgeBg = "bg-slate-100",
 }: WhyChooseSectionProps) {
   const metrics = [
     {
       value: "50+",
       label: "Apps Launched",
-      desc: "Delivering high-performance gaming platforms worldwide.",
+      desc: "Trusted to build and launch fantasy sports platforms for multiple markets.",
       icon: Rocket,
-      glow: "shadow-indigo-500/10",
     },
     {
       value: "99.9%",
-      label: "Feed Uptime",
-      desc: "Instant live data synchronization with zero latency.",
+      label: "System Uptime",
+      desc: "Stable live-data integrations designed for smooth, real-time gameplay.",
       icon: Activity,
-      glow: "shadow-emerald-500/10",
     },
     {
       value: "100%",
       label: "Secure Wallets",
-      desc: "Multi-layered encryption for risk-free transactions.",
+      desc: "Protected wallet and payment systems with industry-standard security practices.",
       icon: Lock,
-      glow: "shadow-cyan-500/10",
     },
     {
       value: "24/7",
       label: "Tech Support",
-      desc: "Ongoing maintenance, server monitoring, and updates.",
+      desc: "Continuous monitoring, maintenance, and support after launch.",
       icon: ShieldCheck,
-      glow: "shadow-blue-500/10",
     },
   ];
 
   const pillars = [
     {
-      title: "Tailored Roadmap for Success",
-      desc: "Hiring the best fantasy cricket app development company is probably the most critical decision that determines the success of your fantasy sports business. Here at fantasy app development, we combine our rich industry knowledge with innovative technologies to create efficient and high-performing platforms that provide an outstanding gaming experience to users. No matter whether you are just starting your business or looking to expand your existing enterprise, we can offer you comprehensive fantasy cricket app development services according to your needs.",
+      title: "Tailored Product Strategy",
+      desc: "We align product planning, core features, and delivery milestones with your business goals. Whether you are launching a new fantasy cricket platform or scaling an existing one, our team helps you move forward with a clear and practical roadmap.",
     },
     {
-      title: "Secure & Scalable Infrastructure",
-      desc: "Being an experienced fantasy cricket app developer, we create safe and scalable apps that include integration of live cricket data, contests management, intuitive UI, and convenient payment options. We use industry-standard development practices to make sure that all platforms operate smoothly during peak loads and are safe from any attacks or leaks.",
+      title: "Secure and Scalable Development",
+      desc: "Our platforms are built with reliable architecture, live cricket data integrations, contest management modules, intuitive user flows, and secure payment systems. This ensures consistent performance, even during high traffic periods.",
     },
     {
-      title: "Long-Term Support & Winnings",
-      desc: "In case if you require custom fantasy cricket app development, White Label fantasy cricket software, or a Dream11 like app development solution, we will pay special attention to providing quality and transparency. Our Fantasy Cricket Software Development services help businesses create platforms that attract gamers and generate additional income sources.",
+      title: "Long-Term Growth Support",
+      desc: "From custom fantasy cricket app development to white-label solutions, we focus on transparent delivery and long-term value. Our support helps businesses improve user retention, maintain platform performance, and create sustainable revenue opportunities.",
     },
   ];
 
@@ -63,110 +58,135 @@ export default function WhyChooseSection({
     hidden: {},
     show: {
       transition: {
-        staggerChildren: 0.1,
+        staggerChildren: 0.12,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 100, damping: 14 } },
+    hidden: { opacity: 0, y: 24 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: "spring" as const,
+        stiffness: 90,
+        damping: 16,
+      },
+    },
   };
 
   return (
-    <section className="py-16 md:py-24 bg-slate-950 border-t border-slate-900 relative overflow-hidden text-slate-100" id="why-choose-us">
-      {/* Background visual neon orbs */}
-      <div className="absolute top-[20%] left-[-10%] w-[500px] h-[500px] bg-indigo-500/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-[20%] right-[-5%] w-[450px] h-[450px] bg-brand-cyan/5 rounded-full blur-[120px] pointer-events-none" />
+    <section
+      id="why-choose-us"
+      className="relative border-t border-slate-200 bg-white py-16 text-slate-900 md:py-24"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-slate-50 to-transparent"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* Split Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-
-          {/* Left Column: Asymmetric Stats Matrix */}
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Column: Metrics */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
-            className="lg:col-span-5 grid grid-cols-2 gap-4 lg:gap-6 order-2 lg:order-1"
+            viewport={{ once: true, margin: "-80px" }}
+            className="order-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:order-1 lg:gap-6"
           >
-            {metrics.map((metric, idx) => {
+            {metrics.map((metric) => {
               const IconComp = metric.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  variants={itemVariants}
-                  whileHover={{ y: -5, scale: 1.02 }}
-                  className={`p-6 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 shadow-2xl ${metric.glow} transition-all duration-300 relative group overflow-hidden`}
-                >
-                  <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-indigo-500 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
+              return (
+                <motion.article
+                  key={metric.label}
+                  variants={itemVariants}
+                  whileHover={{ y: -4 }}
+                  className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm transition-all duration-300 hover:border-slate-300 hover:shadow-md"
+                >
                   <div className="flex flex-col gap-4">
-                    <div className="h-10 w-10 rounded-xl bg-slate-800/80 flex items-center justify-center text-indigo-400 group-hover:bg-gradient-to-br group-hover:from-indigo-500 group-hover:to-cyan-500 group-hover:text-white transition-all duration-300">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                       <IconComp className="h-5 w-5" />
                     </div>
+
                     <div className="space-y-1">
-                      <h4 className="font-outfit text-3xl font-black text-white tracking-tight">
+                      <h4 className="font-outfit text-3xl font-bold tracking-tight text-slate-900">
                         {metric.value}
                       </h4>
-                      <p className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-600">
                         {metric.label}
                       </p>
                     </div>
-                    <p className="text-[11px] leading-relaxed text-slate-500">
+
+                    <p className="text-sm leading-6 text-slate-600">
                       {metric.desc}
                     </p>
                   </div>
-                </motion.div>
+                </motion.article>
               );
             })}
           </motion.div>
 
-          {/* Right Column: Copy & Value Pillars */}
+          {/* Right Column: Content */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 space-y-8 order-1 lg:order-2"
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="order-1 space-y-8 lg:col-span-7 lg:order-2"
           >
             <div className="space-y-4">
-              <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border border-indigo-500/20 text-xs font-semibold text-indigo-300 bg-indigo-500/5`}>
-                Core Competence
+              <span
+                className={`inline-flex items-center rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 ${badgeBg}`}
+              >
+                Why Choose Us
               </span>
-              <h2 className="font-outfit text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.15]">
+
+              <h2 className="font-outfit text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
                 Why Choose{" "}
-                <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
+                <span
+                  className={`bg-gradient-to-r ${accentGradient} bg-clip-text text-transparent`}
+                >
                   Fantasy App Development
                 </span>
                 ?
               </h2>
+
+              <p className="max-w-3xl text-sm leading-7 text-slate-600 md:text-base">
+                We build reliable, scalable, and secure fantasy cricket platforms
+                that are designed for performance, user engagement, and long-term
+                business growth.
+              </p>
             </div>
 
-            {/* List of value pillars */}
-            <div className="space-y-6">
-              {pillars.map((pillar, pIdx) => (
-                <div key={pIdx} className="flex gap-4 p-5 rounded-2xl bg-slate-900/40 border border-slate-900/60 hover:border-slate-800 transition-all duration-300">
-                  <div className="flex-shrink-0 flex items-center justify-center h-7 w-7 rounded-full bg-indigo-500/10 text-[11px] font-bold text-indigo-400 select-none border border-indigo-500/20">
-                    {(pIdx + 1).toString().padStart(2, "0")}
+            {/* Value Pillars */}
+            <div className="space-y-4">
+              {pillars.map((pillar, index) => (
+                <article
+                  key={pillar.title}
+                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:border-slate-300 hover:shadow-md"
+                >
+                  <div className="flex gap-4">
+                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-xs font-semibold text-slate-700">
+                      {(index + 1).toString().padStart(2, "0")}
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="font-outfit text-base font-semibold text-slate-900">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-sm leading-7 text-slate-600">
+                        {pillar.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div className="space-y-2">
-                    <h3 className="font-outfit text-md font-bold text-white group-hover:text-indigo-400 transition-colors">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs md:text-sm text-slate-400 leading-relaxed font-normal">
-                      {pillar.desc}
-                    </p>
-                  </div>
-                </div>
+                </article>
               ))}
             </div>
           </motion.div>
-
         </div>
-
       </div>
     </section>
   );
