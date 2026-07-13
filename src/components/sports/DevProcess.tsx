@@ -20,11 +20,24 @@ import {
   Zap,
   Award,
   Flag,
+  Users,
+  Building2,
+  MessageCircle,
+  Coffee,
+  Smile,
+  Lightbulb,
 } from "lucide-react";
 
 interface ProcessStep {
   title: string;
   description: string;
+  deliverables?: string[];
+  tools?: string[];
+  duration?: string;
+  tag?: string;
+  stat?: { value: string; label: string };
+  highlight?: string;
+  humanNote?: string;
 }
 
 interface DevProcessProps {
@@ -38,50 +51,98 @@ const stepIcons = [
   BarChart3, Map, Palette, Code2, Cpu, ShieldCheck, Rocket, HeartHandshake,
 ];
 
-const stepMeta = [
-  { duration: "1-2 weeks", deliverables: ["Market analysis", "Competitor research", "User personas"], stat: { value: "100+", label: "Data points analyzed" }, tag: "Discovery", icon: TrendingUp, highlight: "Research-driven", tools: ["Figma", "Notion", "Miro"] },
-  { duration: "2-3 weeks", deliverables: ["Product roadmap", "Feature specs", "Tech stack"], stat: { value: "50+", label: "Features mapped" }, tag: "Strategy", icon: Target, highlight: "Blueprint ready", tools: ["Jira", "Confluence", "Lucidchart"] },
-  { duration: "2-4 weeks", deliverables: ["Wireframes", "UI mockups", "Design system"], stat: { value: "25+", label: "Screens designed" }, tag: "Creative", icon: Palette, highlight: "Pixel-perfect", tools: ["Figma", "Adobe XD", "Framer"] },
-  { duration: "6-10 weeks", deliverables: ["Frontend build", "API integration", "Core features"], stat: { value: "10k+", label: "Lines of code" }, tag: "Build", icon: Code2, highlight: "Modern stack", tools: ["React", "Next.js", "TypeScript"] },
-  { duration: "4-6 weeks", deliverables: ["Backend logic", "Database setup", "Real-time engine"], stat: { value: "99.9%", label: "Uptime target" }, tag: "Engineering", icon: Cpu, highlight: "Scalable core", tools: ["Node.js", "PostgreSQL", "Redis"] },
-  { duration: "2-3 weeks", deliverables: ["QA testing", "Security audit", "Performance checks"], stat: { value: "500+", label: "Test cases run" }, tag: "Quality", icon: ShieldCheck, highlight: "Battle-tested", tools: ["Jest", "Cypress", "Sentry"] },
-  { duration: "1 week", deliverables: ["App store deploy", "Server setup", "Go-live support"], stat: { value: "24/7", label: "Launch support" }, tag: "Deployment", icon: Zap, highlight: "Ready to scale", tools: ["AWS", "Docker", "Vercel"] },
-  { duration: "Ongoing", deliverables: ["24/7 monitoring", "Feature updates", "Bug fixes"], stat: { value: "365", label: "Days of support" }, tag: "Growth", icon: Award, highlight: "Always evolving", tools: ["Datadog", "Slack", "Linear"] },
+// Default metadata - written like a real person talking
+const defaultStepMeta = [
+  { 
+    duration: "1-2 weeks", 
+    deliverables: ["Market analysis", "Competitor research", "User personas"], 
+    stat: { value: "100+", label: "Data points" }, 
+    tag: "Discovery", 
+    highlight: "Research-driven", 
+    tools: ["Figma", "Notion", "Miro"],
+    humanNote: "We listen first. Really listen. Then we figure out what actually matters."
+  },
+  { 
+    duration: "2-3 weeks", 
+    deliverables: ["Product roadmap", "Feature specs", "Tech stack"], 
+    stat: { value: "50+", label: "Features mapped" }, 
+    tag: "Strategy", 
+    highlight: "Blueprint ready", 
+    tools: ["Jira", "Confluence", "Lucidchart"],
+    humanNote: "No surprises. We map everything out so you know exactly what's coming."
+  },
+  { 
+    duration: "2-4 weeks", 
+    deliverables: ["Wireframes", "UI mockups", "Design system"], 
+    stat: { value: "25+", label: "Screens designed" }, 
+    tag: "Creative", 
+    highlight: "Pixel-perfect", 
+    tools: ["Figma", "Adobe XD", "Framer"],
+    humanNote: "Design isn't just about looks—it's about how users feel when they use your app."
+  },
+  { 
+    duration: "6-10 weeks", 
+    deliverables: ["Frontend build", "API integration", "Core features"], 
+    stat: { value: "10k+", label: "Lines of code" }, 
+    tag: "Build", 
+    highlight: "Modern stack", 
+    tools: ["React", "Next.js", "TypeScript"],
+    humanNote: "This is where the magic happens. We build fast, test often, and keep you in the loop."
+  },
+  { 
+    duration: "4-6 weeks", 
+    deliverables: ["Backend logic", "Database setup", "Real-time engine"], 
+    stat: { value: "99.9%", label: "Uptime target" }, 
+    tag: "Engineering", 
+    highlight: "Scalable core", 
+    tools: ["Node.js", "PostgreSQL", "Redis"],
+    humanNote: "We build the engine that powers your app—reliable, fast, and built to grow."
+  },
+  { 
+    duration: "2-3 weeks", 
+    deliverables: ["QA testing", "Security audit", "Performance checks"], 
+    stat: { value: "500+", label: "Test cases run" }, 
+    tag: "Quality", 
+    highlight: "Battle-tested", 
+    tools: ["Jest", "Cypress", "Sentry"],
+    humanNote: "We break things so you don't have to. Every bug caught is a headache saved."
+  },
+  { 
+    duration: "1 week", 
+    deliverables: ["App store deploy", "Server setup", "Go-live support"], 
+    stat: { value: "24/7", label: "Launch support" }, 
+    tag: "Deployment", 
+    highlight: "Ready to scale", 
+    tools: ["AWS", "Docker", "Vercel"],
+    humanNote: "Launch day is a big deal. We're there with you, making sure everything goes smoothly."
+  },
+  { 
+    duration: "Ongoing", 
+    deliverables: ["24/7 monitoring", "Feature updates", "Bug fixes"], 
+    stat: { value: "365", label: "Days of support" }, 
+    tag: "Growth", 
+    highlight: "Always evolving", 
+    tools: ["Datadog", "Slack", "Linear"],
+    humanNote: "Your app is alive. We keep it healthy, updated, and growing with your users."
+  },
 ];
 
-function GradientDefs() {
-  return (
-    <svg width="0" height="0" className="absolute" aria-hidden>
-      <defs>
-        <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#6366f1" />
-          <stop offset="100%" stopColor="#06b6d4" />
-        </linearGradient>
-        <linearGradient id="accent-grad-strong" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#4f46e5" />
-          <stop offset="100%" stopColor="#0891b2" />
-        </linearGradient>
-      </defs>
-    </svg>
-  );
-}
-
-// ===== Enhanced Side Preview =====
 function SidePreview({
   idx,
   meta,
   isInView,
-  accentGradient,
   totalSteps,
 }: {
   idx: number;
-  meta: typeof stepMeta[number];
+  meta: typeof defaultStepMeta[number];
   isInView: boolean;
   accentGradient: string;
   totalSteps: number;
 }) {
-  const StatIcon = meta.icon;
-  const progressPercent = ((idx + 1) / totalSteps) * 100;
+  // const StatIcon = meta.icon || TrendingUp;
+  // const progressPercent = ((idx + 1) / totalSteps) * 100;
+   const StatIcon = TrendingUp; // was: meta.icon || TrendingUp;
+  const progressPercent = ((idx + 1) / totalSteps) * 100
 
   return (
     <motion.div
@@ -91,20 +152,7 @@ function SidePreview({
       className="hidden md:flex w-[calc(50%-48px)] items-center justify-center px-6 lg:px-8"
     >
       <div className="relative w-full max-w-sm">
-        {/* Watermark number */}
-        <div
-          className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
-          aria-hidden
-        >
-          <span
-            className={`font-outfit text-[150px] lg:text-[170px] font-black leading-none bg-gradient-to-br ${accentGradient} bg-clip-text text-transparent opacity-[0.06]`}
-          >
-            {String(idx + 1).padStart(2, "0")}
-          </span>
-        </div>
-
-        {/* Frosted glass container */}
-        <div className="relative z-10 p-5 rounded-3xl bg-white/60 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_-8px_rgba(99,102,241,0.1)]">
+        <div className="relative z-10 p-5 rounded-3xl bg-white/10 backdrop-blur-sm border border-white/10 shadow-lg">
           <div className="space-y-4">
             {/* Tag pill */}
             <motion.div
@@ -113,7 +161,7 @@ function SidePreview({
               transition={{ delay: 0.6, duration: 0.5 }}
               className="flex justify-center"
             >
-              <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r ${accentGradient} text-white text-[10px] font-black uppercase tracking-[0.15em] shadow-lg shadow-indigo-500/20`}>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-[10px] font-bold uppercase tracking-[0.15em] backdrop-blur-sm">
                 <span className="h-1 w-1 rounded-full bg-white animate-pulse" />
                 {meta.tag}
               </span>
@@ -127,100 +175,56 @@ function SidePreview({
               className="flex flex-col items-center gap-2"
             >
               <div className="relative">
-                {/* Glow behind ring */}
-                <div className={`absolute inset-3 rounded-full bg-gradient-to-br ${accentGradient} opacity-10 blur-xl`} />
-
-                {/* Rotating dashed outer ring */}
-                <motion.svg
-                  className="absolute inset-0"
-                  width="120" height="120" viewBox="0 0 120 120"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-                >
+                <svg width="100" height="100" viewBox="0 0 100 100" className="-rotate-90">
                   <circle
-                    cx="60" cy="60" r="55"
+                    cx="50" cy="50" r="40"
                     fill="none"
-                    stroke="url(#accent-grad)"
-                    strokeWidth="1.2"
-                    strokeDasharray="4 6"
-                    opacity="0.4"
-                  />
-                </motion.svg>
-
-                {/* Counter-rotating inner ring */}
-                <motion.svg
-                  className="absolute inset-0"
-                  width="120" height="120" viewBox="0 0 120 120"
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-                >
-                  <circle
-                    cx="60" cy="60" r="49"
-                    fill="none"
-                    stroke="url(#accent-grad)"
-                    strokeWidth="0.8"
-                    strokeDasharray="2 6"
-                    opacity="0.3"
-                  />
-                </motion.svg>
-
-                {/* Progress ring */}
-                <svg width="120" height="120" viewBox="0 0 120 120" className="-rotate-90 relative">
-                  <circle
-                    cx="60" cy="60" r="43"
-                    fill="none"
-                    stroke="rgb(241 245 249)"
-                    strokeWidth="5"
+                    stroke="rgba(255,255,255,0.2)"
+                    strokeWidth="4"
                   />
                   <motion.circle
-                    cx="60" cy="60" r="43"
+                    cx="50" cy="50" r="40"
                     fill="none"
-                    stroke="url(#accent-grad-strong)"
-                    strokeWidth="5"
+                    stroke="#ffffff"
+                    strokeWidth="4"
                     strokeLinecap="round"
-                    strokeDasharray={2 * Math.PI * 43}
-                    initial={{ strokeDashoffset: 2 * Math.PI * 43 }}
+                    strokeDasharray={2 * Math.PI * 40}
+                    initial={{ strokeDashoffset: 2 * Math.PI * 40 }}
                     animate={
                       isInView
-                        ? { strokeDashoffset: 2 * Math.PI * 43 * (1 - progressPercent / 100) }
+                        ? { strokeDashoffset: 2 * Math.PI * 40 * (1 - progressPercent / 100) }
                         : {}
                     }
                     transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }}
-                    style={{
-                      filter: "drop-shadow(0 2px 4px rgba(99,102,241,0.3))",
-                    }}
                   />
                 </svg>
 
-                {/* Center content */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <div className={`p-1.5 rounded-lg bg-gradient-to-br ${accentGradient} mb-1 shadow-md shadow-indigo-500/20`}>
-                    <StatIcon className="h-3.5 w-3.5 text-white" strokeWidth={2.5} />
+                  <div className="p-1 rounded-lg bg-white/20 mb-0.5">
+                    <StatIcon className="h-3 w-3 text-white" strokeWidth={2.5} />
                   </div>
-                  <span className={`font-outfit text-2xl font-black bg-gradient-to-br ${accentGradient} bg-clip-text text-transparent leading-none tracking-tight`}>
+                  <span className="font-outfit text-xl font-black text-white leading-none tracking-tight">
                     {meta.stat.value}
                   </span>
                 </div>
               </div>
 
-              <p className="text-[10px] text-slate-500 uppercase tracking-wider font-bold text-center">
+              <p className="text-[9px] text-white/60 uppercase tracking-wider font-bold text-center">
                 {meta.stat.label}
               </p>
             </motion.div>
 
-            {/* Highlight badge */}
+            {/* Human note */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.9, duration: 0.5 }}
+              transition={{ delay: 0.85, duration: 0.5 }}
               className="flex justify-center"
             >
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-indigo-50 shadow-sm">
-                <div className={`p-0.5 rounded bg-gradient-to-br ${accentGradient}`}>
-                  <Sparkles className="h-2.5 w-2.5 text-white" strokeWidth={2.5} />
-                </div>
-                <span className="text-[10px] font-bold text-slate-700">
-                  {meta.highlight}
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 max-w-[200px]">
+                <MessageCircle className="h-3 w-3 text-white/70" strokeWidth={2} />
+                <span className="text-[10px] font-medium text-white/80 italic leading-tight">
+                  "{meta.humanNote}"
                 </span>
               </div>
             </motion.div>
@@ -235,7 +239,7 @@ function SidePreview({
               {meta.tools.map((tool, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center px-2 py-1 rounded bg-white border border-slate-200 text-slate-600 text-[10px] font-semibold shadow-xs"
+                  className="inline-flex items-center px-2 py-0.5 rounded bg-white/10 backdrop-blur-sm text-white/70 text-[9px] font-medium border border-white/10"
                 >
                   {tool}
                 </span>
@@ -249,26 +253,19 @@ function SidePreview({
               transition={{ delay: 1.1, duration: 0.5 }}
               className="pt-1"
             >
-              <div className="flex items-center justify-between text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1.5">
+              <div className="flex items-center justify-between text-[8px] font-bold text-white/40 uppercase tracking-widest mb-1">
                 <span>Progress</span>
-                <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient} text-[11px]`}>
+                <span className="text-white/60 text-[10px]">
                   {idx + 1} / {totalSteps}
                 </span>
               </div>
-              <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden shadow-inner">
+              <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={isInView ? { width: `${progressPercent}%` } : {}}
                   transition={{ duration: 1, delay: 1.2, ease: "easeOut" }}
-                  className={`h-full bg-gradient-to-r ${accentGradient} rounded-full relative overflow-hidden`}
-                >
-                  {/* Shine effect */}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent"
-                    animate={{ x: ["-100%", "200%"] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", repeatDelay: 1 }}
-                  />
-                </motion.div>
+                  className="h-full bg-white rounded-full"
+                />
               </div>
             </motion.div>
           </div>
@@ -282,7 +279,6 @@ function StepCard({
   step,
   idx,
   isEven,
-  accentGradient,
   onInView,
   totalSteps,
 }: {
@@ -297,11 +293,36 @@ function StepCard({
   const isInView = useInView(cardRef, { once: true, margin: "-80px" });
   const isCentered = useInView(cardRef, { margin: "-40% 0px -40% 0px" });
   const Icon = stepIcons[idx % stepIcons.length];
-  const meta = stepMeta[idx % stepMeta.length];
+  
+  const defaultMeta = defaultStepMeta[idx % defaultStepMeta.length];
+  const meta = {
+    ...defaultMeta,
+    ...step,
+    deliverables: step.deliverables || defaultMeta.deliverables,
+    tools: step.tools || defaultMeta.tools,
+    duration: step.duration || defaultMeta.duration,
+    tag: step.tag || defaultMeta.tag,
+    stat: step.stat || defaultMeta.stat,
+    highlight: step.highlight || defaultMeta.highlight,
+    humanNote: step.humanNote || defaultMeta.humanNote,
+  };
 
   useEffect(() => {
     if (isCentered) onInView(idx);
   }, [isCentered, idx, onInView]);
+
+  const colors = [
+    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
+    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
+    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
+    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
+    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
+    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
+    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
+    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
+  ];
+
+  const color = colors[idx % colors.length];
 
   return (
     <div
@@ -309,7 +330,7 @@ function StepCard({
       className={`flex flex-col md:flex-row relative items-start md:items-center justify-between ${isEven ? "md:flex-row-reverse" : ""
         } group`}
     >
-      {/* Connector line — thicker */}
+      {/* Connector line */}
       <div
         className={`hidden md:block absolute top-1/2 h-[2px] w-[calc(50%-56px)] ${isEven ? "right-1/2 mr-[28px]" : "left-1/2 ml-[28px]"
           } -translate-y-1/2 z-0`}
@@ -318,7 +339,7 @@ function StepCard({
           initial={{ scaleX: 0 }}
           animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-          className={`w-full h-full bg-gradient-to-r ${accentGradient} opacity-60`}
+          className="w-full h-full bg-white/20"
           style={{ originX: isEven ? 1 : 0 }}
         />
       </div>
@@ -330,102 +351,125 @@ function StepCard({
         transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.1 }}
         className="absolute left-6 md:left-1/2 z-10 -translate-x-1/2"
       >
-        <div className="relative h-10 w-10 rounded-full flex items-center justify-center">
-          {/* Double pulsing rings */}
-          <motion.div
-            animate={{ scale: [1, 1.6, 1], opacity: [0.4, 0, 0.4] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className={`absolute inset-0 rounded-full bg-gradient-to-r ${accentGradient} opacity-30`}
-          />
-          <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${accentGradient} p-[2px] shadow-lg shadow-indigo-500/30`}>
-            <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
-              <span className={`font-outfit text-xs font-black bg-gradient-to-r ${accentGradient} bg-clip-text text-transparent`}>
-                {String(idx + 1).padStart(2, "0")}
-              </span>
-            </div>
+        <div className="relative h-9 w-9 rounded-full flex items-center justify-center">
+          <div className="absolute inset-0 rounded-full bg-white/20" />
+          <div className="absolute inset-0 rounded-full bg-slate-900 border-2 border-white/30 flex items-center justify-center">
+            <span className="font-outfit text-[10px] font-bold text-white">
+              {String(idx + 1).padStart(2, "0")}
+            </span>
           </div>
         </div>
       </motion.div>
 
       {/* Step Card */}
       <motion.div
-        initial={{ opacity: 0, x: isEven ? 40 : -40, y: 20, scale: 0.95 }}
+        initial={{ opacity: 0, x: isEven ? 30 : -30, y: 15 }}
         animate={
           isInView
-            ? { opacity: 1, x: 0, y: 0, scale: 1 }
-            : { opacity: 0, x: isEven ? 40 : -40, y: 20, scale: 0.95 }
+            ? { opacity: 1, x: 0, y: 0 }
+            : { opacity: 0, x: isEven ? 30 : -30, y: 15 }
         }
-        transition={{ type: "spring", stiffness: 70, damping: 16, delay: 0.2 }}
+        transition={{ type: "spring", stiffness: 80, damping: 18, delay: 0.2 }}
         className="w-full md:w-[calc(50%-36px)] pl-16 md:pl-0"
       >
-        <div className="relative p-[1.5px] rounded-2xl transition-all duration-500 hover:-translate-y-1.5 bg-gradient-to-br from-indigo-200 via-slate-100 to-cyan-200 hover:from-indigo-400 hover:via-purple-300 hover:to-cyan-400 shadow-md shadow-indigo-500/5 hover:shadow-xl hover:shadow-indigo-500/15">
-          <div className="relative bg-white rounded-2xl p-5 overflow-hidden">
-            {/* top gradient bar */}
-            <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${accentGradient}`} />
-
-            {/* Header */}
-            <div className="flex items-start gap-3.5 mb-4 relative z-10">
-              <div className={`shrink-0 h-11 w-11 rounded-xl bg-gradient-to-br ${accentGradient} flex items-center justify-center text-white shadow-md shadow-indigo-500/20 hover:scale-105 transition-transform duration-300 relative overflow-hidden`}>
-                <Icon className="h-5 w-5 relative z-10" strokeWidth={2.5} />
+        <div className="relative bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 p-5 shadow-lg hover:shadow-xl transition-shadow duration-300">
+          {/* Header */}
+          <div className="flex items-start gap-3.5 mb-3">
+            <div className={`shrink-0 h-10 w-10 rounded-xl ${color.iconBg} flex items-center justify-center ${color.text}`}>
+              <Icon className="h-4.5 w-4.5" strokeWidth={2.5} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                <span className={`text-[8px] font-bold px-2 py-0.5 rounded ${color.bg} ${color.text} uppercase tracking-wider border border-white/10`}>
+                  Phase {idx + 1}
+                </span>
+                <span className="inline-flex items-center gap-0.5 text-[8px] font-bold text-white/60 uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/5 border border-white/10">
+                  <Clock className="h-2.5 w-2.5" />
+                  {meta.duration}
+                </span>
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                  <span className={`font-outfit text-[9px] font-black px-2 py-0.5 rounded bg-gradient-to-r ${accentGradient} text-white uppercase tracking-wider`}>
-                    Phase {idx + 1}
-                  </span>
-                  <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-slate-500 uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-50 border border-slate-100">
-                    <Clock className="h-2.5 w-2.5" />
-                    {meta.duration}
-                  </span>
+              <h3 className="font-outfit text-lg font-bold text-white leading-tight tracking-tight">
+                {step.title}
+              </h3>
+            </div>
+          </div>
+
+          <p className="text-white/70 text-sm leading-relaxed mb-3">
+            {step.description}
+          </p>
+
+          {/* Human touch */}
+          <div className="relative z-10 mb-3 p-3 rounded-xl bg-white/5 border border-white/10">
+            <div className="flex items-start gap-2.5">
+              <div className="shrink-0 mt-0.5">
+                <div className="h-6 w-6 rounded-full bg-white/10 flex items-center justify-center">
+                  <Smile className="h-3.5 w-3.5 text-white/70" strokeWidth={2} />
                 </div>
-                <h3 className="font-outfit text-lg font-black text-slate-900 leading-tight tracking-tight">
-                  {step.title}
-                </h3>
               </div>
+              <p className="text-[12px] text-white/80 leading-relaxed font-medium">
+                {meta.humanNote}
+              </p>
             </div>
+          </div>
 
-            <p className="text-slate-600 text-sm leading-relaxed mb-4 relative z-10 font-normal">
-              {step.description}
-            </p>
-
-            {/* Deliverables */}
-            <div className="relative z-10 pt-3 border-t border-slate-100">
-              <div className="flex items-center gap-1.5 mb-2">
-                <div className={`h-0.5 w-4 rounded-full bg-gradient-to-r ${accentGradient}`} />
-                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-                  Deliverables
-                </p>
-              </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-1.5">
-                {meta.deliverables.map((d, i) => (
-                  <li key={i} className="flex items-center gap-1.5 text-xs text-slate-700 font-medium">
-                    <div className={`shrink-0 h-4.5 w-4.5 rounded bg-gradient-to-br ${accentGradient} flex items-center justify-center shadow-xs`}>
-                      <CheckCircle2 className="h-2.5 w-2.5 text-white" strokeWidth={3} />
-                    </div>
-                    <span className="truncate">{d}</span>
-                  </li>
-                ))}
-              </ul>
+          {/* Deliverables */}
+          <div className="relative z-10 pt-2 border-t border-white/10">
+            <div className="flex items-center gap-1.5 mb-2">
+              <div className="h-0.5 w-4 rounded-full bg-white/30" />
+              <p className="text-[9px] font-bold text-white/50 uppercase tracking-widest">
+                What you get
+              </p>
             </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-1.5">
+              {meta.deliverables.map((d, i) => (
+                <motion.li 
+                  key={i} 
+                  className="flex items-center gap-1.5 text-xs text-white/70 font-medium"
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={isInView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ delay: 0.3 + i * 0.05 }}
+                >
+                  <div className={`shrink-0 h-4 w-4 rounded ${color.bg} flex items-center justify-center border border-white/20`}>
+                    <CheckCircle2 className={`h-2.5 w-2.5 ${color.text}`} strokeWidth={3} />
+                  </div>
+                  <span>{d}</span>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Tools */}
+          <div className="relative z-10 pt-2 mt-1 flex flex-wrap gap-1">
+            {meta.tools.slice(0, 3).map((tool, i) => (
+              <span
+                key={i}
+                className="text-[9px] font-medium text-white/50 bg-white/5 px-2 py-0.5 rounded border border-white/10"
+              >
+                {tool}
+              </span>
+            ))}
+            {meta.tools.length > 3 && (
+              <span className="text-[9px] font-medium text-white/30">
+                +{meta.tools.length - 3}
+              </span>
+            )}
           </div>
         </div>
       </motion.div>
 
-      <SidePreview idx={idx} meta={meta} isInView={isInView} accentGradient={accentGradient} totalSteps={totalSteps} />
+      <SidePreview idx={idx} meta={meta} isInView={isInView} accentGradient="from-indigo-500 to-cyan-500" totalSteps={totalSteps} />
     </div>
   );
 }
 
 export default function DevProcess({
   process,
-  accentGradient,
   sportName = "Sports",
 }: DevProcessProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-50px" });
   const [activeStep, setActiveStep] = useState(0);
-  const [showFloatingBadge, setShowFloatingBadge] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -433,93 +477,38 @@ export default function DevProcess({
   });
 
   const scaleY = useTransform(scrollYProgress, [0.05, 0.95], [0, 1]);
-  const glowOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.3, 0.7, 0.3]);
 
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setShowFloatingBadge(v > 0.08 && v < 0.95);
-  });
+  const humanTags = [
+    { icon: Users, label: "Real people" },
+    { icon: Coffee, label: "No BS" },
+    { icon: Lightbulb, label: "We actually care" },
+  ];
 
   return (
     <section
       ref={containerRef}
-      className="py-16 md:py-20 bg-slate-950 border-y border-slate-900 relative overflow-hidden text-slate-100"
+      className="py-16 md:py-20 bg-slate-900 border-y border-white/5 relative overflow-hidden"
       id="process"
     >
-      <GradientDefs />
+      {/* Subtle background pattern */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
 
-      {/* Top & Bottom fades */}
-      <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-slate-950 to-transparent pointer-events-none z-0" />
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-950 to-transparent pointer-events-none z-0" />
-
-      {/* Decorative dividers — enhanced */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-[3px] bg-gradient-to-r from-transparent via-indigo-300 to-transparent" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-80 h-[3px] bg-gradient-to-r from-transparent via-cyan-300 to-transparent" />
-
-      {/* Grid pattern — more visible */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(15,23,42,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.04)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_100%)]" />
-
-      {/* Stronger orbs */}
-      <motion.div
-        animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[5%] left-[-8%] w-[600px] h-[600px] bg-indigo-300/40 rounded-full blur-[130px] pointer-events-none z-0"
-      />
-      <motion.div
-        animate={{ x: [0, -25, 0], y: [0, 30, 0] }}
-        transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[45%] right-[-10%] w-[550px] h-[550px] bg-cyan-300/40 rounded-full blur-[130px] pointer-events-none z-0"
-      />
-      <motion.div
-        animate={{ x: [0, 20, 0], y: [0, -15, 0] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-[0%] left-[20%] w-[600px] h-[600px] bg-purple-300/30 rounded-full blur-[140px] pointer-events-none z-0"
-      />
-
-      {/* Particles — more visible */}
-      {[
-        { top: "8%", left: "15%", size: 3, dur: 9, del: 0 },
-        { top: "22%", left: "82%", size: 4, dur: 11, del: 1 },
-        { top: "38%", left: "8%", size: 2.5, dur: 8, del: 2 },
-        { top: "55%", left: "90%", size: 3.5, dur: 10, del: 0.5 },
-        { top: "72%", left: "18%", size: 2, dur: 7, del: 1.5 },
-        { top: "85%", left: "75%", size: 3, dur: 9, del: 2.5 },
-        { top: "45%", left: "50%", size: 2, dur: 12, del: 3 },
-        { top: "15%", left: "60%", size: 2.5, dur: 8, del: 1.8 },
-      ].map((p, i) => (
-        <motion.div
-          key={i}
-          className="absolute rounded-full pointer-events-none z-0"
-          style={{
-            top: p.top,
-            left: p.left,
-            width: `${p.size * 4}px`,
-            height: `${p.size * 4}px`,
-            background: "radial-gradient(circle, rgba(99,102,241,0.4), rgba(6,182,212,0.3))",
-          }}
-          animate={{ y: [0, -30, 0], x: [0, 15, 0], opacity: [0.3, 0.7, 0.3] }}
-          transition={{ duration: p.dur, repeat: Infinity, ease: "easeInOut", delay: p.del }}
-        />
-      ))}
+      {/* Subtle glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-white/5 rounded-full blur-[100px] pointer-events-none z-0" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* ===== ENHANCED HEADER ===== */}
-        <div ref={headerRef} className="text-center max-w-4xl mx-auto mb-20 md:mb-24 space-y-6">
+        {/* ===== HEADER ===== */}
+        <div ref={headerRef} className="text-center max-w-4xl mx-auto mb-16 md:mb-20 space-y-5">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             className="flex justify-center"
           >
-            <div className="relative">
-              {/* Glow behind badge */}
-              <div className={`absolute inset-0 bg-gradient-to-r ${accentGradient} blur-xl opacity-30 rounded-full`} />
-              <span className={`relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border-2 border-indigo-100 text-[12px] font-black text-transparent bg-clip-text bg-gradient-to-r ${accentGradient} uppercase tracking-[0.2em] shadow-lg`}>
-                <span className="text-indigo-600">
-                  <Sparkles className="h-4 w-4" strokeWidth={2.5} />
-                </span>
-                <span className={`bg-gradient-to-r ${accentGradient} bg-clip-text text-transparent`}>
-                  Development Roadmap
-                </span>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+              <HeartHandshake className="h-3.5 w-3.5 text-white/70" strokeWidth={2.5} />
+              <span className="text-[10px] font-bold text-white/60 uppercase tracking-widest">
+                How we work
               </span>
             </div>
           </motion.div>
@@ -528,30 +517,15 @@ export default function DevProcess({
             initial={{ opacity: 0, y: 30 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1]"
+            className="font-outfit text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.1]"
           >
-            Fantasy {sportName} App{" "}
-            <span className="relative inline-block">
-              <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
-                Development Process
-              </span>
-              {/* Underline decoration */}
-              <motion.svg
-                className="absolute -bottom-2 left-0 w-full"
-                viewBox="0 0 300 12"
-                fill="none"
-                initial={{ pathLength: 0 }}
-                animate={headerInView ? { pathLength: 1 } : {}}
-                transition={{ duration: 1.2, delay: 0.8, ease: "easeInOut" }}
-              >
-                <motion.path
-                  d="M2 8 Q75 2, 150 6 T298 4"
-                  stroke="url(#accent-grad)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-              </motion.svg>
+            We build your{" "}
+            <span className="text-[#FF6B35]">
+              {sportName} app
+            </span>
+            <br />
+            <span className="text-white/50 font-normal text-2xl sm:text-3xl lg:text-4xl">
+              like it's our own.
             </span>
           </motion.h2>
 
@@ -559,30 +533,25 @@ export default function DevProcess({
             initial={{ opacity: 0, y: 30 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="text-slate-400 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto font-medium"
+            className="text-white/50 text-base md:text-lg leading-relaxed max-w-2xl mx-auto"
           >
-            Our streamlined process of developing fantasy cricket apps assures that all projects will be executed with accuracy, security, scalability, and high performance.
+            We're a team of developers who actually care about what we build. 
+            No corporate nonsense—just honest work and real conversations.
           </motion.p>
 
-          {/* Stats row */}
+          {/* Human tags */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.45 }}
-            className="flex flex-wrap justify-center gap-3 md:gap-4 pt-2"
+            className="flex flex-wrap justify-center gap-2 pt-2"
           >
-            {[
-              { icon: Flag, label: `${process.length} Phases` },
-              { icon: Clock, label: "16-30 Weeks" },
-              { icon: Award, label: "Lifetime Support" },
-            ].map((item, i) => {
+            {humanTags.map((item, i) => {
               const IconComp = item.icon;
               return (
-                <div key={i} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border-2 border-slate-100 shadow-sm">
-                  <div className={`p-1 rounded-md bg-gradient-to-br ${accentGradient}`}>
-                    <IconComp className="h-3 w-3 text-white" strokeWidth={2.5} />
-                  </div>
-                  <span className="text-[12px] font-bold text-slate-800">{item.label}</span>
+                <div key={i} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/50 text-[11px] font-medium">
+                  <IconComp className="h-3 w-3 text-white/40" strokeWidth={2} />
+                  <span>{item.label}</span>
                 </div>
               );
             })}
@@ -591,29 +560,25 @@ export default function DevProcess({
 
         {/* Timeline */}
         <div className="relative max-w-6xl mx-auto space-y-6 md:space-y-8">
-          {/* Static line — thicker */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[3px] bg-gradient-to-b from-slate-200 via-slate-200/60 to-slate-200 -translate-x-1/2 pointer-events-none z-0 rounded-full" />
+          {/* Static line */}
+          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-white/10 -translate-x-1/2 pointer-events-none z-0 rounded-full" />
 
-          {/* Progress line — thicker & brighter */}
+          {/* Progress line */}
           <motion.div
             style={{ scaleY, originY: 0 }}
-            className={`absolute left-6 md:left-1/2 top-0 bottom-0 w-[3px] -translate-x-1/2 bg-gradient-to-b ${accentGradient} pointer-events-none z-[1] rounded-full`}
-          />
-          <motion.div
-            style={{ scaleY, originY: 0, opacity: glowOpacity }}
-            className={`absolute left-6 md:left-1/2 top-0 bottom-0 w-[12px] -translate-x-1/2 bg-gradient-to-b ${accentGradient} blur-xl pointer-events-none z-0`}
+            className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-white/40 pointer-events-none z-[1] rounded-full"
           />
 
-          {/* Start marker — larger */}
+          {/* Start marker */}
           <motion.div
             initial={{ scale: 0 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 200, damping: 15 }}
-            className="absolute left-6 md:left-1/2 -top-3 -translate-x-1/2 z-10"
+            className="absolute left-6 md:left-1/2 -top-2 -translate-x-1/2 z-10"
           >
-            <div className={`h-7 w-7 rounded-full bg-gradient-to-r ${accentGradient} shadow-xl shadow-indigo-500/40 flex items-center justify-center ring-4 ring-white`}>
-              <Flag className="h-3 w-3 text-white" strokeWidth={3} />
+            <div className="h-6 w-6 rounded-full bg-white shadow-md shadow-white/20 flex items-center justify-center ring-2 ring-white/20">
+              <HeartHandshake className="h-3 w-3 text-slate-900" strokeWidth={3} />
             </div>
           </motion.div>
 
@@ -623,65 +588,57 @@ export default function DevProcess({
               step={step}
               idx={idx}
               isEven={idx % 2 === 0}
-              accentGradient={accentGradient}
+              accentGradient="from-indigo-500 to-cyan-500"
               onInView={setActiveStep}
               totalSteps={process.length}
             />
           ))}
 
-          {/* End marker — larger */}
+          {/* End marker */}
           <motion.div
             initial={{ scale: 0 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 200, damping: 15 }}
-            className="absolute left-6 md:left-1/2 -bottom-4 -translate-x-1/2 z-10"
+            className="absolute left-6 md:left-1/2 -bottom-3 -translate-x-1/2 z-10"
           >
-            <div className={`h-10 w-10 rounded-full bg-gradient-to-r ${accentGradient} shadow-2xl shadow-indigo-500/50 flex items-center justify-center ring-4 ring-white`}>
-              <Rocket className="h-4 w-4 text-white" strokeWidth={2.5} />
+            <div className="h-8 w-8 rounded-full bg-white shadow-md shadow-white/20 flex items-center justify-center ring-2 ring-white/20">
+              <Rocket className="h-3.5 w-3.5 text-slate-900" strokeWidth={2.5} />
             </div>
           </motion.div>
         </div>
 
-        {/* ===== ENHANCED Bottom CTA ===== */}
+        {/* ===== Bottom CTA ===== */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.7 }}
-          className="text-center mt-24 md:mt-28"
+          className="text-center mt-20 md:mt-24"
         >
-          <div className="inline-flex flex-col items-center gap-6 p-8 md:p-10 rounded-3xl bg-white border-2 border-indigo-100 shadow-2xl shadow-indigo-500/10 relative overflow-hidden max-w-2xl mx-auto">
-            {/* Background decoration */}
-            <div className={`absolute -top-20 -right-20 w-40 h-40 bg-gradient-to-br ${accentGradient} rounded-full blur-3xl opacity-20`} />
-            <div className={`absolute -bottom-20 -left-20 w-40 h-40 bg-gradient-to-tr ${accentGradient} rounded-full blur-3xl opacity-20`} />
-
-            <div className="relative z-10 space-y-4">
-              <div className="flex justify-center">
-                <div className={`p-3 rounded-2xl bg-gradient-to-br ${accentGradient} shadow-xl shadow-indigo-500/30`}>
-                  <Rocket className="h-6 w-6 text-white" strokeWidth={2.5} />
-                </div>
+          <div className="inline-flex flex-col items-center gap-5 p-8 md:p-10 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/10 shadow-lg max-w-2xl mx-auto">
+            <div className="flex flex-col items-center gap-4">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/10">
+                <Coffee className="h-4 w-4 text-white/70" strokeWidth={2} />
+                <span className="text-[10px] font-bold text-white/60 uppercase tracking-widest">
+                  Let's talk
+                </span>
               </div>
               <div>
-                <p className="text-slate-500 text-xs font-black mb-2 uppercase tracking-widest">
-                  Ready to launch?
-                </p>
-                <h3 className="font-outfit text-2xl md:text-3xl font-black text-slate-900 mb-2">
-                  Build Something Extraordinary
+                <h3 className="font-outfit text-2xl md:text-3xl font-bold text-white mb-2">
+                  Got an idea? Let's chat.
                 </h3>
-                <p className="text-slate-600 text-sm max-w-md">
-                  Let's turn your fantasy sports vision into a market-ready platform.
+                <p className="text-white/50 text-sm max-w-md">
+                  No pressure. Just a real conversation about your project.
                 </p>
               </div>
-              <div className="relative z-10 pt-2">
-                <a
-                  href="#contact"
-                  className={`group/btn inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r ${accentGradient} text-white font-outfit font-black text-sm shadow-xl shadow-indigo-500/40 hover:shadow-2xl hover:shadow-indigo-500/50 hover:-translate-y-1 transition-all duration-300 uppercase tracking-wider`}
-                >
-                  Start Your Project
-                  <ArrowRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform duration-300" strokeWidth={2.5} />
-                </a>
-              </div>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#FF6B35] text-white font-bold text-sm hover:bg-[#e55a2b] shadow-md hover:shadow-lg transition-all duration-300"
+              >
+                Start a conversation
+                <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+              </a>
             </div>
           </div>
         </motion.div>

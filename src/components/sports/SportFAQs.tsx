@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, HelpCircle } from "lucide-react";
 import { FAQItem } from "@/types/sports";
 
 interface SportFAQsProps {
@@ -16,7 +16,7 @@ export default function SportFAQs({
   faqs,
   accentGradient,
   badgeBg,
-  bgClass = "bg-slate-50/50 border-t border-slate-100"
+  bgClass = "bg-gradient-to-b from-slate-50/60 via-white to-slate-50/60"
 }: SportFAQsProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -25,68 +25,147 @@ export default function SportFAQs({
   };
 
   return (
-    <section className={`py-16 md:py-20 ${bgClass} relative overflow-hidden`} id="faqs">
-      {/* Background soft glowing lights */}
-      <div className="absolute bottom-[-10%] right-[-5%] w-[400px] h-[400px] bg-sky-50/40 rounded-full blur-[100px] pointer-events-none" />
+    <section
+      className={`py-14 md:py-20 ${bgClass} relative overflow-hidden`}
+      id="faqs"
+    >
+      {/* Subtle Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-[10%] left-[-10%] w-[400px] h-[400px] bg-blue-100/20 rounded-full blur-[100px]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[400px] h-[400px] bg-blue-100/20 rounded-full blur-[100px]" />
+      </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-10">
-          <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold ${badgeBg}`}>
-            FAQ
-          </span>
-          <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-4">
-            Frequently Asked{" "}
-            <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
-              Questions
-            </span>
-          </h2>
-          <p className="text-slate-600 mt-4 leading-relaxed max-w-2xl mx-auto">
-            Got questions about integrations, security, or legal setups? Find answers to the most common queries below.
-          </p>
-        </div>
+      {/* Subtle Dot Pattern */}
+      <div
+        className="absolute inset-0 opacity-[0.05] pointer-events-none"
+        style={{
+          backgroundImage: `radial-gradient(circle, #64748b 1px, transparent 1px)`,
+          backgroundSize: "28px 28px",
+        }}
+      />
 
-        {/* FAQs Accordion */}
-        <div className="space-y-4">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <div
-                key={index}
-                className="bg-white border border-slate-200/60 rounded-2xl overflow-hidden shadow-sm hover:border-slate-300 transition-colors duration-200"
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* LEFT: Info Panel */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 self-start"
+          >
+            {/* Heading — aligned with first FAQ */}
+            <h2 className="font-outfit text-2xl sm:text-3xl lg:text-[2rem] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+              Frequently Asked{" "}
+              <span className="text-blue-600">Questions</span>
+            </h2>
+
+           
+
+            {/* Description */}
+            <p className="text-slate-600 mt-4 leading-relaxed text-sm">
+              Got questions about integrations, security, or legal setups?
+              We're here to help with clear, honest answers to the most common
+              queries.
+            </p>
+
+            {/* Simple contact link */}
+            <p className="text-sm text-slate-500 mt-4">
+              Can't find what you're looking for?{" "}
+              <a
+                href="#contact"
+                className="text-blue-600 font-semibold hover:text-blue-700 hover:underline transition-colors"
               >
-                <button
-                  onClick={() => toggleFAQ(index)}
-                  className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none cursor-pointer group"
-                >
-                  <span className="font-outfit font-bold text-slate-800 group-hover:text-brand-indigo transition-colors">
-                    {faq.question}
-                  </span>
-                  <motion.div
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                    className="h-9 w-9 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-500 group-hover:text-brand-indigo group-hover:bg-indigo-50/50 group-hover:border-indigo-100/50 transition-colors"
-                  >
-                    <ChevronDown className="h-4 w-4" />
-                  </motion.div>
-                </button>
+                Contact us →
+              </a>
+            </p>
+          </motion.div>
 
-                <AnimatePresence initial={false}>
+          {/* RIGHT: FAQ Accordion */}
+          <div className="lg:col-span-7 space-y-2 self-start">
+            {faqs.map((faq, index) => {
+              const isOpen = openIndex === index;
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: index * 0.04 }}
+                  className={`group relative bg-white border rounded-xl overflow-hidden transition-all duration-300 ${
+                    isOpen
+                      ? "border-blue-200 shadow-sm shadow-blue-100/50"
+                      : "border-slate-200/80 hover:border-blue-200/70"
+                  }`}
+                >
+                  {/* Left accent line */}
                   {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: "easeInOut" }}
-                    >
-                      <div className="px-6 pb-6 text-sm text-slate-600 border-t border-slate-50 pt-4 leading-relaxed">
-                        {faq.answer}
-                      </div>
-                    </motion.div>
+                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-blue-600" />
                   )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+
+                  <button
+                    onClick={() => toggleFAQ(index)}
+                    className="w-full px-4 py-3.5 flex items-center justify-between text-left focus:outline-none cursor-pointer gap-3"
+                  >
+                    <div className="flex items-center gap-3 flex-1 min-w-0">
+                      <span
+                        className={`flex-shrink-0 h-7 w-7 rounded-md flex items-center justify-center text-[10px] font-bold transition-all duration-300 ${
+                          isOpen
+                            ? "bg-blue-600 text-white"
+                            : "bg-slate-100 text-slate-500 group-hover:bg-blue-50 group-hover:text-blue-600"
+                        }`}
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className={`font-outfit font-semibold text-sm transition-colors ${
+                          isOpen
+                            ? "text-slate-900"
+                            : "text-slate-700 group-hover:text-slate-900"
+                        }`}
+                      >
+                        {faq.question}
+                      </span>
+                    </div>
+                    <motion.div
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 200,
+                        damping: 20,
+                      }}
+                      className={`flex-shrink-0 h-6 w-6 rounded-full flex items-center justify-center transition-all duration-300 ${
+                        isOpen
+                          ? "bg-blue-600 text-white"
+                          : "bg-slate-50 text-slate-400 border border-slate-100 group-hover:bg-blue-50 group-hover:text-blue-500 group-hover:border-blue-100"
+                      }`}
+                    >
+                      <ChevronDown className="h-3 w-3" />
+                    </motion.div>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                      >
+                        <div className="px-4 pb-3.5 pl-[3.25rem]">
+                          <div className="border-t border-slate-100 pt-2.5">
+                            <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                              {faq.answer}
+                            </p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

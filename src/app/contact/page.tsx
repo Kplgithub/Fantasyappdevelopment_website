@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
+import ContactPageFooter from "@/components/contact/ContactPageFooter";
 
 export const metadata: Metadata = {
   title: "Contact Our Fantasy Sports Scoping Engineers | FantasyApp Solutions",
@@ -10,6 +11,7 @@ export default function ContactPage() {
   return (
     <div className="bg-white min-h-screen">
       <ContactForm />
+       <ContactPageFooter />
     </div>
   );
 }
