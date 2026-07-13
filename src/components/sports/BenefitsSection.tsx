@@ -71,7 +71,7 @@ export default function BenefitsSection({
   ];
 
   return (
-    <section className="py-16 md:py-20 bg-slate-50/40 relative overflow-hidden border-b border-slate-100">
+    <section className="py-16 md:py-20 bg-gradient-to-br from-indigo-50/30 via-white to-blue-50/20 relative overflow-hidden border-b border-slate-100">
       {/* Decorative blurs */}
       <div className="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] bg-brand-indigo/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-brand-indigo/5 rounded-full blur-[100px] pointer-events-none" />
