@@ -13,9 +13,62 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://fantasyappdevelopment.com/",
   },
+  openGraph: {
+    title: "Fantasy Sports App Development Company | Fantasy App Developer",
+    description: "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
+    url: "https://fantasyappdevelopment.com/",
+    type: "website",
+    images: [
+      {
+        url: "/fantasy-logo.webp",
+        width: 800,
+        height: 600,
+        alt: "Fantasy App Development Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Fantasy Sports App Development Company | Fantasy App Developer",
+    description: "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
+    images: ["/fantasy-logo.webp"],
+  },
 };
 
 export default function Home() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://fantasyappdevelopment.com/#organization",
+        "name": "Fantasy App Development",
+        "url": "https://fantasyappdevelopment.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://fantasyappdevelopment.com/fantasy-logo.webp",
+          "caption": "Fantasy App Development Logo"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-9571999427",
+          "contactType": "sales",
+          "areaServed": "Worldwide",
+          "availableLanguage": ["en", "Hindi"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://fantasyappdevelopment.com/#website",
+        "url": "https://fantasyappdevelopment.com",
+        "name": "Fantasy App Development",
+        "publisher": {
+          "@id": "https://fantasyappdevelopment.com/#organization"
+        }
+      }
+    ]
+  };
+
   const processSteps = [
     {
       title: "Business Analysis",
@@ -76,6 +129,10 @@ export default function Home() {
 
   return (
     <div className="flex flex-col bg-brand-dark min-h-screen text-zinc-100 overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Hero />
       <SportsSelector />
       <DevProcess
