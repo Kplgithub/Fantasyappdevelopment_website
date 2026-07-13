@@ -20,11 +20,11 @@ export default function ContactForm() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 100, damping: 18 }}
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-xs font-bold text-brand-indigo uppercase tracking-wider mb-4">
+          {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-xs font-bold text-brand-indigo uppercase tracking-wider mb-4">
             <Sparkles className="h-3.5 w-3.5" /> Get in Touch
-          </div>
+          </div> */}
           <h1 className="font-outfit text-4xl sm:text-5xl font-extrabold text-slate-900 mb-4">
-            Let's build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-indigo to-brand-violet">epic</span> together
+            Let's build something <span className="text-brand-indigo">epic</span> together
           </h1>
           <p className="text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Have an idea for a fantasy sports platform or need a custom white-label solution? Reach out and our team will guide you through the process.

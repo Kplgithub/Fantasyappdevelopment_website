@@ -4,10 +4,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Mail, MapPin, Phone, Briefcase, HeadphonesIcon } from "lucide-react";
 import ContactFormContent from "@/components/contact/ContactFormContent";
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isContactPage = pathname === "/contact";
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
@@ -83,86 +86,88 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Contact Section: colored form panel (left) + office/enquiry info panel (right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[32px] overflow-hidden shadow-[0_25px_50px_-20px_rgba(79,70,229,0.35)] mb-16">
+        {!isContactPage && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[32px] overflow-hidden shadow-[0_25px_50px_-20px_rgba(79,70,229,0.35)] mb-16">
 
-          {/* Left: Lead form using reusable component */}
-          <div className="lg:col-span-7 bg-gradient-to-br from-brand-indigo to-indigo-800 p-8 md:p-10">
-            <div className="space-y-1 mb-5">
-              <h3 className="font-outfit text-xl md:text-2xl font-black text-white">
-                Launch Your Custom Platform
-              </h3>
-              <p className="text-xs text-indigo-100/90 font-normal">
-                Submit your scoping parameters below for custom blueprints and pricing plans.
-              </p>
-            </div>
-            
-            {/* Use the reusable contact form component with footer variant */}
-            <ContactFormContent variant="footer" />
-          </div>
-
-          {/* Right: Office + Enquiry info panel */}
-          <div className="lg:col-span-5 bg-white/50 backdrop-blur-sm p-8 md:p-10 flex flex-col gap-6 border-l border-indigo-200/30">
-
-            {/* Office card */}
-            <div className="border border-indigo-200/40 rounded-2xl p-6 text-center space-y-3 bg-white/70 backdrop-blur-sm shadow-sm">
-              <div className="h-12 w-12 rounded-xl bg-indigo-100 flex items-center justify-center mx-auto text-brand-indigo">
-                <MapPin className="h-6 w-6" />
+            {/* Left: Lead form using reusable component */}
+            <div className="lg:col-span-7 bg-gradient-to-br from-brand-indigo to-indigo-800 p-8 md:p-10">
+              <div className="space-y-1 mb-5">
+                <h3 className="font-outfit text-xl md:text-2xl font-black text-white">
+                  Launch Your Custom Platform
+                </h3>
+                <p className="text-xs text-indigo-100/90 font-normal">
+                  Submit your scoping parameters below for custom blueprints and pricing plans.
+                </p>
               </div>
-              <h4 className="font-outfit text-sm font-black text-slate-800 uppercase tracking-wide">Office</h4>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">
-                RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura, Jaipur, Rajasthan 302021
-              </p>
-              <a href="https://api.whatsapp.com/send?phone=919571999427" className="flex items-center justify-center gap-2 text-xs font-bold text-slate-700 hover:text-brand-indigo transition-colors">
-                <Phone className="h-3.5 w-3.5" /> +91 95719 99427
-              </a>
+              
+              {/* Use the reusable contact form component with footer variant */}
+              <ContactFormContent variant="footer" />
             </div>
 
-            {/* Sales / Support enquiry cards */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="border border-indigo-200/40 rounded-2xl p-4 text-center space-y-2 bg-white/70 backdrop-blur-sm shadow-sm">
-                <div className="h-9 w-9 rounded-lg bg-indigo-100 flex items-center justify-center mx-auto text-brand-indigo">
-                  <Briefcase className="h-4.5 w-4.5" />
+            {/* Right: Office + Enquiry info panel */}
+            <div className="lg:col-span-5 bg-white/50 backdrop-blur-sm p-8 md:p-10 flex flex-col gap-6 border-l border-indigo-200/30">
+
+              {/* Office card */}
+              <div className="border border-indigo-200/40 rounded-2xl p-6 text-center space-y-3 bg-white/70 backdrop-blur-sm shadow-sm">
+                <div className="h-12 w-12 rounded-xl bg-indigo-100 flex items-center justify-center mx-auto text-brand-indigo">
+                  <MapPin className="h-6 w-6" />
                 </div>
-                <h5 className="text-[11px] font-black text-slate-800 uppercase tracking-wide">Sales Enquiry</h5>
-                <a href="mailto:info@fantasyappdevelopment.com" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo break-all transition-colors">
-                  info@fantasyappdevelopment.com
-                </a>
-                <a href="https://api.whatsapp.com/send?phone=919571999427" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo transition-colors">
-                  +91 95719 99427
+                <h4 className="font-outfit text-sm font-black text-slate-800 uppercase tracking-wide">Office</h4>
+                <p className="text-xs text-slate-600 leading-relaxed font-medium">
+                  RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura, Jaipur, Rajasthan 302021
+                </p>
+                <a href="https://api.whatsapp.com/send?phone=919571999427" className="flex items-center justify-center gap-2 text-xs font-bold text-slate-700 hover:text-brand-indigo transition-colors">
+                  <Phone className="h-3.5 w-3.5" /> +91 95719 99427
                 </a>
               </div>
 
-              <div className="border border-indigo-200/40 rounded-2xl p-4 text-center space-y-2 bg-white/70 backdrop-blur-sm shadow-sm">
-                <div className="h-9 w-9 rounded-lg bg-indigo-100 flex items-center justify-center mx-auto text-brand-indigo">
-                  <HeadphonesIcon className="h-4.5 w-4.5" />
+              {/* Sales / Support enquiry cards */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="border border-indigo-200/40 rounded-2xl p-4 text-center space-y-2 bg-white/70 backdrop-blur-sm shadow-sm">
+                  <div className="h-9 w-9 rounded-lg bg-indigo-100 flex items-center justify-center mx-auto text-brand-indigo">
+                    <Briefcase className="h-4.5 w-4.5" />
+                  </div>
+                  <h5 className="text-[11px] font-black text-slate-800 uppercase tracking-wide">Sales Enquiry</h5>
+                  <a href="mailto:info@fantasyappdevelopment.com" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo break-all transition-colors">
+                    info@fantasyappdevelopment.com
+                  </a>
+                  <a href="https://api.whatsapp.com/send?phone=919571999427" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo transition-colors">
+                    +91 95719 99427
+                  </a>
                 </div>
-                <h5 className="text-[11px] font-black text-slate-800 uppercase tracking-wide">Support</h5>
-                <a href="mailto:info@fantasyappdevelopment.com" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo break-all transition-colors">
-                  info@fantasyappdevelopment.com
-                </a>
-                <a href="https://api.whatsapp.com/send?phone=919571999427" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo transition-colors">
-                  +91 95719 99427
-                </a>
-              </div>
-            </div>
 
-            {/* Social icons */}
-            <div className="flex items-center justify-center gap-2.5 pt-1">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className="h-10 w-10 flex items-center justify-center rounded-full border border-indigo-200/40 text-slate-500 hover:text-brand-indigo hover:border-indigo-300 hover:bg-indigo-100 transition-colors bg-white/70 backdrop-blur-sm shadow-sm"
-                >
-                  {social.icon}
-                </a>
-              ))}
+                <div className="border border-indigo-200/40 rounded-2xl p-4 text-center space-y-2 bg-white/70 backdrop-blur-sm shadow-sm">
+                  <div className="h-9 w-9 rounded-lg bg-indigo-100 flex items-center justify-center mx-auto text-brand-indigo">
+                    <HeadphonesIcon className="h-4.5 w-4.5" />
+                  </div>
+                  <h5 className="text-[11px] font-black text-slate-800 uppercase tracking-wide">Support</h5>
+                  <a href="mailto:info@fantasyappdevelopment.com" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo break-all transition-colors">
+                    info@fantasyappdevelopment.com
+                  </a>
+                  <a href="https://api.whatsapp.com/send?phone=919571999427" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo transition-colors">
+                    +91 95719 99427
+                  </a>
+                </div>
+              </div>
+
+              {/* Social icons */}
+              <div className="flex items-center justify-center gap-2.5 pt-1">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    className="h-10 w-10 flex items-center justify-center rounded-full border border-indigo-200/40 text-slate-500 hover:text-brand-indigo hover:border-indigo-300 hover:bg-indigo-100 transition-colors bg-white/70 backdrop-blur-sm shadow-sm"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Standard Footer Link Grid: Brand | Services | Legal | Contact */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 pb-12 border-b border-indigo-200/30">
