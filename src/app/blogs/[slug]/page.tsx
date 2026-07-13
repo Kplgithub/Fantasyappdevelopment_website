@@ -27,12 +27,12 @@ function getExcerpt(htmlContent?: string, maxLength = 160): string {
     .replace(/&rdquo;/g, "”")
     .replace(/&lsquo;/g, "‘")
     .replace(/&rsquo;/g, "’");
-  
+
   // Collapse whitespace
   cleanText = cleanText.replace(/\s+/g, " ").trim();
-  
+
   if (cleanText.length <= maxLength) return cleanText;
-  
+
   // Cut at maxLength and find last space to not break word
   const truncated = cleanText.slice(0, maxLength);
   const lastSpace = truncated.lastIndexOf(" ");
@@ -43,16 +43,40 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const resolvedParams = await params;
   const slug = resolvedParams.slug;
 
+  const defaultMeta = {
+    title: "Blog Detail",
+    alternates: {
+      canonical: `/blogs/${slug}`,
+    },
+  };
+
   // Specific override for "How to Build a Fantasy App That Users Love"
   if (
     slug === "how-to-build-a-fantasy-app-that-users-love.html" ||
     slug === "how-to-build-a-fantasy-app-that-users-love"
   ) {
+    const title = "How to Build a Fantasy App That Users Love";
+    const desc = "Learn how to build a fantasy sports app users love with expert insights from Fantasy App Development. Explore features, technology, costs, and growth tips.";
+    const ogImg = "https://fantasyappdevelopment.com/fantasy-logo.webp";
+
     return {
-      title: "How to Build a Fantasy App That Users Love",
-      description: "Learn how to build a fantasy sports app users love with expert insights from Fantasy App Development. Explore features, technology, costs, and growth tips.",
+      title,
+      description: desc,
       alternates: {
         canonical: `/blogs/${slug}`,
+      },
+      openGraph: {
+        title,
+        description: desc,
+        url: `https://fantasyappdevelopment.com/blogs/${slug}`,
+        type: "article",
+        images: [{ url: ogImg, width: 800, height: 600, alt: title }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description: desc,
+        images: [ogImg],
       },
     };
   }
@@ -64,11 +88,44 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       if (resJson.status && resJson.data) {
         const blog = resJson.data;
         const description = blog.description || getExcerpt(blog.additionalData, 160);
+
+        // Resolve dynamic image URL correctly
+        const imageUrl = blog.image
+          ? (blog.image.startsWith("http")
+            ? blog.image
+            : `${getApiBase()}/${blog.image.startsWith("/") ? blog.image.slice(1) : blog.image}`)
+          : "https://fantasyappdevelopment.com/fantasy-logo.webp";
+
+        const title = blog.titleTag || blog.title;
+
         return {
-          title: blog.titleTag || blog.title,
+          title: title,
           description: description,
           alternates: {
             canonical: `/blogs/${slug}`,
+          },
+          openGraph: {
+            title: title,
+            description: description,
+            url: `https://fantasyappdevelopment.com/blogs/${slug}`,
+            type: "article",
+            publishedTime: blog.createdAt,
+            modifiedTime: blog.updatedAt,
+            authors: [blog.author || "Charles Vincent"],
+            images: [
+              {
+                url: imageUrl,
+                width: 1200,
+                height: 630,
+                alt: blog.title,
+              },
+            ],
+          },
+          twitter: {
+            card: "summary_large_image",
+            title: title,
+            description: description,
+            images: [imageUrl],
           },
         };
       }
@@ -77,12 +134,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     console.error("Error generating metadata for blog dynamic post:", err);
   }
 
-  return {
-    title: "Blog Detail",
-    alternates: {
-      canonical: `/blogs/${slug}`,
-    },
-  };
+  return defaultMeta;
 }
 
 export async function generateStaticParams() {
@@ -96,7 +148,7 @@ export async function generateStaticParams() {
       }));
     }
   } catch (err) {
-    console.error("Error generating static params for blogs:", err);
+    console.error("Error static params generation for blogs:", err);
   }
   return [];
 }
@@ -107,5 +159,64 @@ interface PageProps {
 
 export default async function BlogDetailPage({ params }: PageProps) {
   const resolvedParams = await params;
-  return <BlogDetailClient slug={resolvedParams.slug} />;
+  const slug = resolvedParams.slug;
+
+  let jsonLd = null;
+
+  try {
+    const response = await fetch(`${getApiBase()}/blog/${slug}`);
+    if (response.ok) {
+      const resJson = await response.json();
+      if (resJson.status && resJson.data) {
+        const blog = resJson.data;
+        const description = blog.description || getExcerpt(blog.additionalData, 160);
+
+        const imageUrl = blog.image
+          ? (blog.image.startsWith("http")
+            ? blog.image
+            : `${getApiBase()}/${blog.image.startsWith("/") ? blog.image.slice(1) : blog.image}`)
+          : "https://fantasyappdevelopment.com/fantasy-logo.webp";
+
+        jsonLd = {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://fantasyappdevelopment.com/blogs/${slug}`
+          },
+          "headline": blog.title,
+          "description": description,
+          "image": imageUrl,
+          "author": {
+            "@type": "Person",
+            "name": blog.author || "Charles Vincent"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Fantasy App Development",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://fantasyappdevelopment.com/fantasy-logo.webp"
+            }
+          },
+          "datePublished": blog.createdAt ? new Date(blog.createdAt).toISOString() : new Date().toISOString(),
+          "dateModified": blog.updatedAt ? new Date(blog.updatedAt).toISOString() : new Date().toISOString()
+        };
+      }
+    }
+  } catch (err) {
+    console.error("Error pre-fetching blog schema for structured data:", err);
+  }
+
+  return (
+    <>
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
+      <BlogDetailClient slug={slug} />
+    </>
+  );
 }

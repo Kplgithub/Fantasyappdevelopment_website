@@ -28,6 +28,28 @@ export const metadata: Metadata = {
     shortcut: "/fantasy-icon.webp",
     apple: "/fantasy-icon.webp",
   },
+  openGraph: {
+    title: "FantasyApp - Premium Fantasy Sports Solutions",
+    description: "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
+    url: "https://fantasyappdevelopment.com",
+    siteName: "FantasyApp Solutions",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/fantasy-logo.webp",
+        width: 800,
+        height: 600,
+        alt: "FantasyApp Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FantasyApp - Premium Fantasy Sports Solutions",
+    description: "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
+    images: ["/fantasy-logo.webp"],
+  },
   robots: {
     index: true,
     follow: true,
