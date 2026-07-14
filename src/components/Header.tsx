@@ -79,9 +79,9 @@ export default function Header() {
               )}
             </div>
 
-            <a href="#portfolio" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
+            <Link href="/portfolio" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
               Portfolio
-            </a>
+            </Link>
             <Link href="/blogs" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
               Blog
             </Link>
@@ -175,9 +175,9 @@ export default function Header() {
             )}
           </div>
 
-          <a href="#portfolio" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+          <Link href="/portfolio" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
             Portfolio
-          </a>
+          </Link>
           <Link href="/blogs" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
             Blog
           </Link>
