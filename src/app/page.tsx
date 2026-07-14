@@ -6,6 +6,10 @@ import ServicesSection from "@/components/ServicesSection";
 import HowItWorks from "@/components/HowItWorks";
 import DevProcess from "@/components/sports/DevProcess";
 import SportFAQs from "@/components/sports/SportFAQs";
+import Testimonials from "@/components/Testimonials";
+import { getApiBase } from "@/utils/api";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Fantasy Sports App Development Company | Fantasy App Developer",
@@ -35,7 +39,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  let testimonials = [];
+  try {
+    const response = await fetch(`${getApiBase()}/testimonials`, {
+      cache: "no-store",
+    });
+    if (response.ok) {
+      const resJson = await response.json();
+      if (resJson.status && Array.isArray(resJson.data)) {
+        testimonials = resJson.data;
+      }
+    }
+  } catch (error) {
+    console.error("Error fetching testimonials on home page:", error);
+  }
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -143,6 +162,7 @@ export default function Home() {
       <Features />
       <ServicesSection />
       <HowItWorks />
+      <Testimonials initialTestimonials={testimonials} />
       <SportFAQs
         faqs={faqItems}
         accentGradient="from-brand-indigo via-brand-violet to-brand-cyan"
