@@ -3,7 +3,7 @@
 import { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { TrendingUp, Cpu, Globe, ArrowRight } from "lucide-react";
+import { TrendingUp, Cpu, Globe } from "lucide-react";
 
 interface BenefitsSectionProps {
   accentGradient: string;
@@ -17,29 +17,83 @@ export default function BenefitsSection({
   const leftColRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
+  // Smooth scroll state
+  const targetScrollRef = useRef(0);
+  const currentScrollRef = useRef(0);
+  const rafIdRef = useRef<number | null>(null);
+  const isAnimatingRef = useRef(false);
+
   useEffect(() => {
     const leftCol = leftColRef.current;
     const rightContainer = scrollContainerRef.current;
 
     if (!leftCol || !rightContainer) return;
 
-    const handleWheel = (e: WheelEvent) => {
-      if (window.innerWidth >= 1024) {
-        const canScrollDown = rightContainer.scrollTop < (rightContainer.scrollHeight - rightContainer.clientHeight - 1);
-        const canScrollUp = rightContainer.scrollTop > 1;
+    // Initialize scroll positions
+    targetScrollRef.current = rightContainer.scrollTop;
+    currentScrollRef.current = rightContainer.scrollTop;
 
-        if ((e.deltaY > 0 && canScrollDown) || (e.deltaY < 0 && canScrollUp)) {
-          e.preventDefault();
-          rightContainer.scrollTop += e.deltaY;
-        }
+    const animate = () => {
+      const diff = targetScrollRef.current - currentScrollRef.current;
+
+      // Stop when close enough
+      if (Math.abs(diff) < 0.5) {
+        currentScrollRef.current = targetScrollRef.current;
+        rightContainer.scrollTop = currentScrollRef.current;
+        isAnimatingRef.current = false;
+        rafIdRef.current = null;
+        return;
+      }
+
+      // Ease toward target (lerp) — 0.12 = smooth, higher = snappier
+      currentScrollRef.current += diff * 0.12;
+      rightContainer.scrollTop = currentScrollRef.current;
+
+      rafIdRef.current = requestAnimationFrame(animate);
+    };
+
+    const startAnimation = () => {
+      if (!isAnimatingRef.current) {
+        isAnimatingRef.current = true;
+        rafIdRef.current = requestAnimationFrame(animate);
+      }
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      if (window.innerWidth < 1024) return;
+
+      const maxScroll =
+        rightContainer.scrollHeight - rightContainer.clientHeight;
+
+      // Sync target with actual scroll if user scrolled via other means
+      if (!isAnimatingRef.current) {
+        currentScrollRef.current = rightContainer.scrollTop;
+        targetScrollRef.current = rightContainer.scrollTop;
+      }
+
+      const canScrollDown = targetScrollRef.current < maxScroll - 1;
+      const canScrollUp = targetScrollRef.current > 1;
+
+      if ((e.deltaY > 0 && canScrollDown) || (e.deltaY < 0 && canScrollUp)) {
+        e.preventDefault();
+
+        // Add wheel delta to target (clamped)
+        targetScrollRef.current = Math.max(
+          0,
+          Math.min(maxScroll, targetScrollRef.current + e.deltaY)
+        );
+
+        startAnimation();
       }
     };
 
     leftCol.addEventListener("wheel", handleWheel, { passive: false });
     rightContainer.addEventListener("wheel", handleWheel, { passive: false });
+
     return () => {
       leftCol.removeEventListener("wheel", handleWheel);
       rightContainer.removeEventListener("wheel", handleWheel);
+      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
     };
   }, []);
 
@@ -72,30 +126,23 @@ export default function BenefitsSection({
 
   return (
     <section className="py-16 md:py-20 bg-gradient-to-br from-indigo-50/30 via-white to-blue-50/20 relative overflow-hidden border-b border-slate-100">
-      {/* Decorative blurs */}
       <div className="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] bg-brand-indigo/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-brand-indigo/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
-          {/* Left Column - Section Header */}
+          {/* Left Column */}
           <div ref={leftColRef} className="lg:col-span-5 space-y-6">
-            {/* <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold ${badgeBg}`}>
-              Strategic Value
-            </span> */}
             <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
               Benefits of{" "}
-              <span className="text-brand-indigo">
-                Fantasy Cricket
-              </span>{" "}
+              <span className="text-brand-indigo">Fantasy Cricket</span>{" "}
               App Development
             </h2>
             <p className="text-slate-600 text-sm md:text-base leading-relaxed">
               Learn how leveraging the huge popularity of cricket games can create an extremely profitable business model with various monetization channels and high fan engagement.
             </p>
 
-            {/* Quick Summary Badges */}
             <div className="pt-4 space-y-3">
               {benefitCards.map((b, i) => {
                 const Icon = b.icon;
@@ -117,8 +164,12 @@ export default function BenefitsSection({
             </div>
           </div>
 
-          {/* Right Column - Text Paragraphs Structured as Cards */}
-          <div ref={scrollContainerRef} className="lg:col-span-7 lg:max-h-[650px] lg:overflow-y-auto pr-2 lg:pr-4 space-y-6">
+          {/* Right Column — smooth scroll container */}
+          <div 
+            ref={scrollContainerRef} 
+            className="lg:col-span-7 lg:max-h-[650px] lg:overflow-y-auto pr-2 lg:pr-4 space-y-6 custom-scrollbar"
+            style={{ scrollBehavior: "auto" }} // We handle smoothing manually
+          >
             {benefitCards.map((b, idx) => {
               const Icon = b.icon;
               return (
@@ -129,20 +180,13 @@ export default function BenefitsSection({
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   className="bg-white border border-slate-200/60 rounded-3xl p-8 shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300 relative group overflow-hidden"
                 >
-                  {/* Subtle Background Glow on Hover */}
                   <div className={`absolute -inset-10 bg-gradient-to-br ${b.glow} opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 pointer-events-none`} />
-
-                  {/* Left accent border that expands on hover */}
                   <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-brand-indigo opacity-60 group-hover:opacity-100 transition-opacity" />
-
-                  {/* Watermark Index Number */}
                   <span className="absolute right-6 top-4 font-outfit text-[64px] font-black leading-none text-brand-indigo opacity-[0.04] group-hover:opacity-[0.08] transition-opacity select-none" aria-hidden>
                     {b.num}
                   </span>
 
                   <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                    
-                    {/* Text content side */}
                     <div className={`md:col-span-7 space-y-4 ${idx % 2 === 1 ? "md:order-2" : ""}`}>
                       <div className="flex items-center gap-3">
                         <div className={`h-8 w-8 rounded-lg bg-indigo-50 border border-indigo-100/50 flex items-center justify-center text-brand-indigo`}>
@@ -157,7 +201,6 @@ export default function BenefitsSection({
                       </p>
                     </div>
 
-                    {/* Image content side */}
                     <div className={`md:col-span-5 relative w-full aspect-square ${idx % 2 === 1 ? "md:order-1" : ""}`}>
                       <div className="absolute inset-0 bg-gradient-to-br from-indigo-100 to-transparent rounded-2xl opacity-40 blur-lg pointer-events-none group-hover:scale-105 transition-transform duration-500" />
                       <Image
@@ -168,7 +211,6 @@ export default function BenefitsSection({
                         className="relative z-10 w-full h-full object-cover rounded-2xl border border-slate-100 shadow-sm group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     </div>
-
                   </div>
                 </motion.div>
               );
