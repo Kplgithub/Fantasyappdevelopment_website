@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Search, Calendar, User, ArrowRight, Loader2, Sparkles, BookOpen, Tag } from "lucide-react";
 import { motion } from "framer-motion";
+import { getApiBase } from "@/utils/api";
 
 interface Blog {
   _id: string;
@@ -20,18 +21,6 @@ interface Blog {
   createdAt: string;
   updatedAt: string;
 }
-
-const getApiBase = () => {
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL;
-  }
-  if (typeof window !== "undefined") {
-    if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
-      return "http://localhost:7001";
-    }
-  }
-  return "https://api.fantasyappdevelopment.com";
-};
 
 const getImageUrl = (imagePath?: string) => {
   if (!imagePath) return null;

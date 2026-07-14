@@ -1,14 +1,5 @@
 import { MetadataRoute } from "next";
-
-const getApiBase = () => {
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL;
-  }
-  if (process.env.NODE_ENV === "development") {
-    return "http://localhost:7001";
-  }
-  return "https://api.fantasyappdevelopment.com";
-};
+import { getApiBase } from "@/utils/api";
 
 export const dynamic = "force-dynamic";
 
