@@ -1,15 +1,6 @@
 import BlogDetailClient from "./BlogDetailClient";
 import { Metadata } from "next";
-
-const getApiBase = () => {
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL;
-  }
-  if (process.env.NODE_ENV === "development") {
-    return "http://localhost:7001";
-  }
-  return "https://api.fantasyappdevelopment.com";
-};
+import { getApiBase } from "@/utils/api";
 
 function getExcerpt(htmlContent?: string, maxLength = 160): string {
   if (!htmlContent) return "";
@@ -37,6 +28,31 @@ function getExcerpt(htmlContent?: string, maxLength = 160): string {
   const truncated = cleanText.slice(0, maxLength);
   const lastSpace = truncated.lastIndexOf(" ");
   return (lastSpace > 0 ? truncated.slice(0, lastSpace) : truncated) + "...";
+}
+
+function parseMetaTags(metaStr?: string): Record<string, string> {
+  if (!metaStr) return {};
+  const tags: Record<string, string> = {};
+
+  // Regex to match <meta ...> tags
+  const metaRegex = /<meta\s+([^>]+)\/?>/gi;
+  // Regexes to extract name/property and content attributes separately
+  const nameRegex = /(?:name|property|http-equiv)\s*=\s*["']([^"']+)["']/i;
+  const contentRegex = /content\s*=\s*["']([^"']+)["']/i;
+
+  let match;
+  while ((match = metaRegex.exec(metaStr)) !== null) {
+    const attrsStr = match[1];
+    const nameMatch = attrsStr.match(nameRegex);
+    const contentMatch = attrsStr.match(contentRegex);
+
+    if (nameMatch && contentMatch) {
+      const key = nameMatch[1];
+      const value = contentMatch[1];
+      tags[key] = value;
+    }
+  }
+  return tags;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -126,6 +142,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             title: title,
             description: description,
             images: [imageUrl],
+          },
+          other: {
+            ...parseMetaTags(blog.meta),
           },
         };
       }
