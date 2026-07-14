@@ -41,7 +41,7 @@ export default function Header() {
             <Link href="/" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
               Home
             </Link>
-            <a href="#about" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
+            <a href="/about-us" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
               About Us
             </a>
 
