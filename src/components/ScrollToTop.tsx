@@ -1,0 +1,20 @@
+"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+
+export default function ScrollToTop() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    // Disable browser's automatic scroll restoration
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    // Scroll to top instantly on every route change
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
+
+  return null; 
+}
