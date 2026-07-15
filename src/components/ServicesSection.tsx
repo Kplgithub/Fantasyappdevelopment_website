@@ -12,7 +12,9 @@ export default function ServicesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const leftScrollRef = useRef<HTMLDivElement>(null);
   const rightScrollRef = useRef<HTMLDivElement>(null);
-  const isSyncingRef = useRef(false); // Prevents infinite scroll loop
+  const isSyncingRef = useRef(false);
+  const targetScrollRef = useRef<number>(0);
+  const animationFrameRef = useRef<number | null>(null);
 
   const services = [
     {
@@ -73,83 +75,37 @@ export default function ServicesSection() {
 
   const activeService = services[activeIndex];
 
-  // ── Synchronized wheel scrolling ──
+  // Scroll-linked tracking to set active card as it scrolls through viewport center
   useEffect(() => {
-    const leftEl = leftScrollRef.current;
-    const rightEl = rightScrollRef.current;
-    if (!leftEl || !rightEl) return;
-
-    // When user scrolls one side, mirror to the other
-    const handleWheel = (e: WheelEvent) => {
+    const handleScroll = () => {
       if (window.innerWidth < 1024) return; // desktop only
 
-      // Determine max scrollable distance on both sides
-      const rightMax = rightEl.scrollHeight - rightEl.clientHeight;
-      const leftMax = leftEl.scrollHeight - leftEl.clientHeight;
+      const elements = services.map((s) => document.getElementById(`service-card-${s.id}`));
+      const viewportCenter = window.innerHeight / 2;
 
-      // Use RIGHT column as the "source of truth" (it has more content)
-      const canScrollDown = rightEl.scrollTop < rightMax - 1;
-      const canScrollUp = rightEl.scrollTop > 1;
+      let closestIndex = 0;
+      let closestDistance = Infinity;
 
-      if ((e.deltaY > 0 && canScrollDown) || (e.deltaY < 0 && canScrollUp)) {
-        e.preventDefault();
+      elements.forEach((el, index) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const cardCenter = rect.top + rect.height / 2;
+        const distance = Math.abs(cardCenter - viewportCenter);
 
-        // Scroll the right column
-        rightEl.scrollTop += e.deltaY;
-
-        // Mirror to left column — proportional scroll (in case they have different heights)
-        if (leftMax > 0 && rightMax > 0) {
-          const scrollRatio = rightEl.scrollTop / rightMax;
-          leftEl.scrollTop = scrollRatio * leftMax;
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
         }
-      }
-    };
-
-    // Sync via scroll event too (catches keyboard, touchpad, etc.)
-    const syncFromRight = () => {
-      if (isSyncingRef.current) return;
-      isSyncingRef.current = true;
-
-      const rightMax = rightEl.scrollHeight - rightEl.clientHeight;
-      const leftMax = leftEl.scrollHeight - leftEl.clientHeight;
-
-      if (rightMax > 0 && leftMax > 0) {
-        const scrollRatio = rightEl.scrollTop / rightMax;
-        leftEl.scrollTop = scrollRatio * leftMax;
-      }
-
-      requestAnimationFrame(() => {
-        isSyncingRef.current = false;
       });
+
+      setActiveIndex(closestIndex);
     };
 
-    const syncFromLeft = () => {
-      if (isSyncingRef.current) return;
-      isSyncingRef.current = true;
-
-      const rightMax = rightEl.scrollHeight - rightEl.clientHeight;
-      const leftMax = leftEl.scrollHeight - leftEl.clientHeight;
-
-      if (rightMax > 0 && leftMax > 0) {
-        const scrollRatio = leftEl.scrollTop / leftMax;
-        rightEl.scrollTop = scrollRatio * rightMax;
-      }
-
-      requestAnimationFrame(() => {
-        isSyncingRef.current = false;
-      });
-    };
-
-    leftEl.addEventListener("wheel", handleWheel, { passive: false });
-    rightEl.addEventListener("wheel", handleWheel, { passive: false });
-    leftEl.addEventListener("scroll", syncFromLeft);
-    rightEl.addEventListener("scroll", syncFromRight);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll(); // run once on mount
 
     return () => {
-      leftEl.removeEventListener("wheel", handleWheel);
-      rightEl.removeEventListener("wheel", handleWheel);
-      leftEl.removeEventListener("scroll", syncFromLeft);
-      rightEl.removeEventListener("scroll", syncFromRight);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -173,79 +129,57 @@ export default function ServicesSection() {
         {/* Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-          {/* Left Column (Desktop Showcase) — now scrollable & synced */}
-          <div className="hidden lg:block lg:col-span-5 relative">
-            
-            {/* Top Fade */}
-            <div className="absolute top-0 left-0 right-0 h-10 bg-gradient-to-b from-slate-50 via-slate-50/80 to-transparent pointer-events-none z-20" />
+          {/* Left Column (Desktop Showcase) — Sticky Sidebar */}
+          <div className="hidden lg:block lg:col-span-5 sticky top-32 self-start z-30">
+            <div className="bg-white/80 border border-slate-200/60 rounded-3xl p-4 shadow-[0_20px_50px_rgba(16,120,248,0.04)] backdrop-blur">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100/50">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeService.id}
+                    initial={{ opacity: 0, scale: 0.95, y: 15 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95, y: -15 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    className="absolute inset-0 w-full h-full"
+                  >
+                    <Image
+                      src={activeService.image}
+                      alt={activeService.name}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 40vw, 500px"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-transparent pointer-events-none" />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
-            {/* Bottom Fade */}
-            <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-slate-50 via-slate-50/80 to-transparent pointer-events-none z-20" />
-
-            <div
-              ref={leftScrollRef}
-              className="max-h-[570px] overflow-y-auto py-4 pr-3 scroll-smooth custom-scrollbar-thin"
-            >
-              <div className="bg-white/80 border border-slate-200/60 rounded-3xl p-4 shadow-[0_20px_50px_rgba(16,120,248,0.04)] backdrop-blur">
-                <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100/50">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeService.id}
-                      initial={{ opacity: 0, scale: 0.95, y: 15 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.95, y: -15 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="absolute inset-0 w-full h-full"
-                    >
-                      <Image
-                        src={activeService.image}
-                        alt={activeService.name}
-                        fill
-                        priority
-                        sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 40vw, 500px"
-                        className="object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-transparent pointer-events-none" />
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                <div className="mt-6 space-y-2">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeService.id}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.25 }}
-                    >
-                      <span className="text-xs font-bold text-brand-indigo uppercase tracking-wider">
-                        {activeService.shortDesc}
-                      </span>
-                      <h3 className="font-outfit text-xl font-bold text-slate-900 mt-1">
-                        {activeService.name}
-                      </h3>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
+              <div className="mt-6 space-y-2">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeService.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    <span className="text-xs font-bold text-brand-indigo uppercase tracking-wider">
+                      {activeService.shortDesc}
+                    </span>
+                    <h3 className="font-outfit text-xl font-bold text-slate-900 mt-1">
+                      {activeService.name}
+                    </h3>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
           </div>
 
           {/* Right Column */}
           <div className="lg:col-span-7 w-full relative">
-
-            {/* Top Fade overlay */}
-            <div className="absolute top-0 left-0 right-0 h-10 bg-gradient-to-b from-slate-50 via-slate-50/80 to-transparent pointer-events-none z-20 hidden lg:block" />
-
-            {/* Bottom Fade overlay */}
-            <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-slate-50 via-slate-50/80 to-transparent pointer-events-none z-20 hidden lg:block" />
-
-            {/* Desktop View Cards - Scrollable Container */}
-            <div
-              ref={rightScrollRef}
-              className="hidden lg:block max-h-[570px] overflow-y-auto py-4 pr-3 space-y-4 scroll-smooth custom-scrollbar-thin"
-            >
+            {/* Desktop View Cards - Flow naturally with page scroll */}
+            <div className="hidden lg:block space-y-6 py-4 pr-3">
               {services.map((item, index) => {
                 const Icon = item.icon;
                 const isActive = activeIndex === index;
@@ -253,6 +187,7 @@ export default function ServicesSection() {
                 return (
                   <div
                     key={item.id}
+                    id={`service-card-${item.id}`}
                     onMouseEnter={() => setActiveIndex(index)}
                     onClick={() => setActiveIndex(index)}
                     className={`flex gap-6 items-start p-6 rounded-2xl border cursor-pointer relative transition-all duration-300 group ${isActive
