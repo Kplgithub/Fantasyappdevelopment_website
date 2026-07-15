@@ -45,6 +45,7 @@ interface DevProcessProps {
   accentGradient: string;
   badgeBg: string;
   sportName?: string;
+  title?: React.ReactNode;
 }
 
 const stepIcons = [
@@ -53,75 +54,75 @@ const stepIcons = [
 
 // Default metadata - written like a real person talking
 const defaultStepMeta = [
-  { 
-    duration: "1-2 weeks", 
-    deliverables: ["Market analysis", "Competitor research", "User personas"], 
-    stat: { value: "100+", label: "Data points" }, 
-    tag: "Discovery", 
-    highlight: "Research-driven", 
+  {
+    duration: "1-2 weeks",
+    deliverables: ["Market analysis", "Competitor research", "User personas"],
+    stat: { value: "100+", label: "Data points" },
+    tag: "Discovery",
+    highlight: "Research-driven",
     tools: ["Figma", "Notion", "Miro"],
     humanNote: "We listen first. Really listen. Then we figure out what actually matters."
   },
-  { 
-    duration: "2-3 weeks", 
-    deliverables: ["Product roadmap", "Feature specs", "Tech stack"], 
-    stat: { value: "50+", label: "Features mapped" }, 
-    tag: "Strategy", 
-    highlight: "Blueprint ready", 
+  {
+    duration: "2-3 weeks",
+    deliverables: ["Product roadmap", "Feature specs", "Tech stack"],
+    stat: { value: "50+", label: "Features mapped" },
+    tag: "Strategy",
+    highlight: "Blueprint ready",
     tools: ["Jira", "Confluence", "Lucidchart"],
     humanNote: "No surprises. We map everything out so you know exactly what's coming."
   },
-  { 
-    duration: "2-4 weeks", 
-    deliverables: ["Wireframes", "UI mockups", "Design system"], 
-    stat: { value: "25+", label: "Screens designed" }, 
-    tag: "Creative", 
-    highlight: "Pixel-perfect", 
+  {
+    duration: "2-4 weeks",
+    deliverables: ["Wireframes", "UI mockups", "Design system"],
+    stat: { value: "25+", label: "Screens designed" },
+    tag: "Creative",
+    highlight: "Pixel-perfect",
     tools: ["Figma", "Adobe XD", "Framer"],
     humanNote: "Design isn't just about looks—it's about how users feel when they use your app."
   },
-  { 
-    duration: "6-10 weeks", 
-    deliverables: ["Frontend build", "API integration", "Core features"], 
-    stat: { value: "10k+", label: "Lines of code" }, 
-    tag: "Build", 
-    highlight: "Modern stack", 
+  {
+    duration: "6-10 weeks",
+    deliverables: ["Frontend build", "API integration", "Core features"],
+    stat: { value: "10k+", label: "Lines of code" },
+    tag: "Build",
+    highlight: "Modern stack",
     tools: ["React", "Next.js", "TypeScript"],
     humanNote: "This is where the magic happens. We build fast, test often, and keep you in the loop."
   },
-  { 
-    duration: "4-6 weeks", 
-    deliverables: ["Backend logic", "Database setup", "Real-time engine"], 
-    stat: { value: "99.9%", label: "Uptime target" }, 
-    tag: "Engineering", 
-    highlight: "Scalable core", 
+  {
+    duration: "4-6 weeks",
+    deliverables: ["Backend logic", "Database setup", "Real-time engine"],
+    stat: { value: "99.9%", label: "Uptime target" },
+    tag: "Engineering",
+    highlight: "Scalable core",
     tools: ["Node.js", "PostgreSQL", "Redis"],
     humanNote: "We build the engine that powers your app—reliable, fast, and built to grow."
   },
-  { 
-    duration: "2-3 weeks", 
-    deliverables: ["QA testing", "Security audit", "Performance checks"], 
-    stat: { value: "500+", label: "Test cases run" }, 
-    tag: "Quality", 
-    highlight: "Battle-tested", 
+  {
+    duration: "2-3 weeks",
+    deliverables: ["QA testing", "Security audit", "Performance checks"],
+    stat: { value: "500+", label: "Test cases run" },
+    tag: "Quality",
+    highlight: "Battle-tested",
     tools: ["Jest", "Cypress", "Sentry"],
     humanNote: "We break things so you don't have to. Every bug caught is a headache saved."
   },
-  { 
-    duration: "1 week", 
-    deliverables: ["App store deploy", "Server setup", "Go-live support"], 
-    stat: { value: "24/7", label: "Launch support" }, 
-    tag: "Deployment", 
-    highlight: "Ready to scale", 
+  {
+    duration: "1 week",
+    deliverables: ["App store deploy", "Server setup", "Go-live support"],
+    stat: { value: "24/7", label: "Launch support" },
+    tag: "Deployment",
+    highlight: "Ready to scale",
     tools: ["AWS", "Docker", "Vercel"],
     humanNote: "Launch day is a big deal. We're there with you, making sure everything goes smoothly."
   },
-  { 
-    duration: "Ongoing", 
-    deliverables: ["24/7 monitoring", "Feature updates", "Bug fixes"], 
-    stat: { value: "365", label: "Days of support" }, 
-    tag: "Growth", 
-    highlight: "Always evolving", 
+  {
+    duration: "Ongoing",
+    deliverables: ["24/7 monitoring", "Feature updates", "Bug fixes"],
+    stat: { value: "365", label: "Days of support" },
+    tag: "Growth",
+    highlight: "Always evolving",
     tools: ["Datadog", "Slack", "Linear"],
     humanNote: "Your app is alive. We keep it healthy, updated, and growing with your users."
   },
@@ -141,7 +142,7 @@ function SidePreview({
 }) {
   // const StatIcon = meta.icon || TrendingUp;
   // const progressPercent = ((idx + 1) / totalSteps) * 100;
-   const StatIcon = TrendingUp; // was: meta.icon || TrendingUp;
+  const StatIcon = TrendingUp; // was: meta.icon || TrendingUp;
   const progressPercent = ((idx + 1) / totalSteps) * 100
 
   return (
@@ -293,7 +294,7 @@ function StepCard({
   const isInView = useInView(cardRef, { once: true, margin: "-80px" });
   const isCentered = useInView(cardRef, { margin: "-40% 0px -40% 0px" });
   const Icon = stepIcons[idx % stepIcons.length];
-  
+
   const defaultMeta = defaultStepMeta[idx % defaultStepMeta.length];
   const meta = {
     ...defaultMeta,
@@ -422,8 +423,8 @@ function StepCard({
             </div>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-2 gap-y-1.5">
               {meta.deliverables.map((d, i) => (
-                <motion.li 
-                  key={i} 
+                <motion.li
+                  key={i}
                   className="flex items-center gap-1.5 text-xs text-white/70 font-medium"
                   initial={{ opacity: 0, x: -10 }}
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -465,6 +466,7 @@ function StepCard({
 export default function DevProcess({
   process,
   sportName = "Sports",
+  title,
 }: DevProcessProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -519,14 +521,16 @@ export default function DevProcess({
             transition={{ duration: 0.7, delay: 0.15 }}
             className="font-outfit text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.1]"
           >
-            We build your{" "}
-            <span className="text-[#FF6B35]">
-              {sportName} app
-            </span>
-            <br />
-            <span className="text-white/50 font-normal text-2xl sm:text-3xl lg:text-4xl">
-              like it's our own.
-            </span>
+            {title ? (
+              title
+            ) : (
+              <>
+                We build your{" "}
+                <span className="text-[#FF6B35]">
+                  {sportName} app
+                </span>
+              </>
+            )}
           </motion.h2>
 
           <motion.p
@@ -535,8 +539,7 @@ export default function DevProcess({
             transition={{ duration: 0.7, delay: 0.3 }}
             className="text-white/50 text-base md:text-lg leading-relaxed max-w-2xl mx-auto"
           >
-            We're a team of developers who actually care about what we build. 
-            No corporate nonsense—just honest work and real conversations.
+            Our fantasy sports app development process covers planning, UI/UX design, development, deployment, and ongoing support for seamless performance.
           </motion.p>
 
           {/* Human tags */}

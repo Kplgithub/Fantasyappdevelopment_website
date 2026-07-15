@@ -158,6 +158,14 @@ export default async function Home() {
         process={processSteps}
         accentGradient="from-brand-indigo via-brand-violet to-brand-cyan"
         badgeBg="bg-indigo-50 border-indigo-100/80 text-brand-indigo"
+        title={
+          <>
+            Fantasy Sports App{" "}
+            <span className="text-[#FF6B35]">
+              Development Process
+            </span>
+          </>
+        }
       />
       <Features />
       <ServicesSection />
