@@ -4,6 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Calendar, User, ArrowLeft, Loader2, Sparkles, BookOpen, Clock, AlertTriangle } from "lucide-react";
 import { getApiBase } from "@/utils/api";
+import BlogFAQs from "@/components/BlogFAQs";
+
+interface FAQ {
+  question: string;
+  answer: string;
+}
 
 interface Blog {
   _id: string;
@@ -19,6 +25,7 @@ interface Blog {
   category?: string;
   createdAt: string;
   updatedAt: string;
+  faqs?: FAQ[];
 }
 
 const getImageUrl = (imagePath?: string) => {
@@ -202,11 +209,17 @@ export default function BlogDetailClient({ slug }: { slug: string }) {
             </div>
 
             {/* Rich Text Body Content */}
-            <div className="p-8 md:p-12 pt-10">
+            <div className="p-8 md:p-12 pt-10 space-y-12">
               <div
                 className="rich-text-content max-w-none"
                 dangerouslySetInnerHTML={{ __html: blog.additionalData || "" }}
               />
+
+              {blog.faqs && blog.faqs.length > 0 && (
+                <div className="border-t border-slate-100 pt-10">
+                  <BlogFAQs faqs={blog.faqs} />
+                </div>
+              )}
             </div>
 
           </article>
