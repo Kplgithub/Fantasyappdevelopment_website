@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { FAQItem } from "@/types/sports";
 
 interface SportFAQsProps {
@@ -22,6 +22,14 @@ export default function SportFAQs({
 
   const toggleFAQ = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
+  };
+
+  const openFAQ = (index: number) => {
+    setOpenIndex(index);
+  };
+
+  const closeFAQ = () => {
+    setOpenIndex(null);
   };
 
   return (
@@ -54,22 +62,17 @@ export default function SportFAQs({
             transition={{ duration: 0.5 }}
             className="lg:col-span-5 self-start"
           >
-            {/* Heading — aligned with first FAQ */}
             <h2 className="font-outfit text-2xl sm:text-3xl lg:text-[2rem] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
               Frequently Asked{" "}
               <span className="text-blue-600">Questions</span>
             </h2>
 
-           
-
-            {/* Description */}
             <p className="text-slate-600 mt-4 leading-relaxed text-sm">
               Got questions about integrations, security, or legal setups?
               We're here to help with clear, honest answers to the most common
               queries.
             </p>
 
-            {/* Simple contact link */}
             <p className="text-sm text-slate-500 mt-4">
               Can't find what you're looking for?{" "}
               <a
@@ -82,9 +85,13 @@ export default function SportFAQs({
           </motion.div>
 
           {/* RIGHT: FAQ Accordion */}
-          <div className="lg:col-span-7 space-y-2 self-start">
+          <div
+            className="lg:col-span-7 space-y-2 self-start"
+            onMouseLeave={closeFAQ}
+          >
             {faqs.map((faq, index) => {
               const isOpen = openIndex === index;
+
               return (
                 <motion.div
                   key={index}
@@ -92,6 +99,7 @@ export default function SportFAQs({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.35, delay: index * 0.04 }}
+                  onMouseEnter={() => openFAQ(index)}
                   className={`group relative bg-white border rounded-xl overflow-hidden transition-all duration-300 ${
                     isOpen
                       ? "border-blue-200 shadow-sm shadow-blue-100/50"
@@ -127,6 +135,7 @@ export default function SportFAQs({
                         {faq.question}
                       </span>
                     </div>
+
                     <motion.div
                       animate={{ rotate: isOpen ? 180 : 0 }}
                       transition={{
