@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
     "/contact",
+    "/about-us",
     "/blogs",
     "/portfolio",
     "/services/fantasy-cricket-app-development",
