@@ -37,13 +37,25 @@ const getImageUrl = (imagePath?: string) => {
   return `${getApiBase()}/${cleanPath}`;
 };
 
-export default function BlogDetailClient({ slug }: { slug: string }) {
-  const [blog, setBlog] = useState<Blog | null>(null);
-  const [loading, setLoading] = useState(true);
+export default function BlogDetailClient({
+  slug,
+  initialBlog,
+}: {
+  slug: string;
+  initialBlog?: Blog | null;
+}) {
+  const [blog, setBlog] = useState<Blog | null>(initialBlog || null);
+  const [loading, setLoading] = useState(!initialBlog);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!slug) return;
+
+    if (initialBlog && initialBlog.pageTitle === slug) {
+      setBlog(initialBlog);
+      setLoading(false);
+      return;
+    }
 
     async function fetchBlogDetail() {
       try {
@@ -74,7 +86,7 @@ export default function BlogDetailClient({ slug }: { slug: string }) {
     }
 
     fetchBlogDetail();
-  }, [slug]);
+  }, [slug, initialBlog]);
 
   // Format Dates
   const formatDate = (dateStr?: string) => {

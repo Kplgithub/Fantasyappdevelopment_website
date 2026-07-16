@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import BlogDetailClient from "./BlogDetailClient";
 import { Metadata } from "next";
 import { getApiBase } from "@/utils/api";
@@ -181,6 +183,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
   const slug = resolvedParams.slug;
 
   let jsonLd = null;
+  let blogMeta = "";
+  let blogData = null;
 
   try {
     const response = await fetch(`${getApiBase()}/blog/${slug}`);
@@ -188,6 +192,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
       const resJson = await response.json();
       if (resJson.status && resJson.data) {
         const blog = resJson.data;
+        blogData = blog;
+        blogMeta = blog.meta || "";
         const description = blog.description || getExcerpt(blog.additionalData, 160);
 
         const imageUrl = blog.image
@@ -235,7 +241,13 @@ export default async function BlogDetailPage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <BlogDetailClient slug={slug} />
+      {blogMeta && (
+        <div
+          dangerouslySetInnerHTML={{ __html: blogMeta }}
+          style={{ display: "none" }}
+        />
+      )}
+      <BlogDetailClient slug={slug} initialBlog={blogData} />
     </>
   );
 }
