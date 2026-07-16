@@ -4,6 +4,8 @@
 import { useState, useRef, ChangeEvent, FormEvent } from "react";
 import { Loader2 } from "lucide-react";
 import ReCAPTCHA from "react-google-recaptcha";
+import PhoneInput from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
 
 interface ContactFormFieldsProps {
   recaptchaBadge?: "bottomleft" | "bottomright";
@@ -19,11 +21,11 @@ export function ContactFormFields({
   variant = "default"
 }: ContactFormFieldsProps) {
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
+  name: "",
+  email: "",
+  phone: "",
+  message: "",
+});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
@@ -44,17 +46,26 @@ export function ContactFormFields({
     return Object.keys(tempErrors).length === 0;
   };
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { id, value } = e.target;
-    setFormData(prev => ({ ...prev, [id]: value }));
-    if (errors[id]) {
-      setErrors(prev => {
-        const newErrors = { ...prev };
-        delete newErrors[id];
-        return newErrors;
-      });
-    }
-  };
+ const handleChange = (
+  e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+) => {
+  const { id, name, value } = e.target;
+
+  const field = id || name;
+
+  setFormData((prev) => ({
+    ...prev,
+    [field]: value,
+  }));
+
+  if (errors[field]) {
+    setErrors((prev) => {
+      const newErrors = { ...prev };
+      delete newErrors[field];
+      return newErrors;
+    });
+  }
+};
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -74,7 +85,7 @@ export function ContactFormFields({
     const formDataToSend = new FormData();
     formDataToSend.append("name", formData.name);
     formDataToSend.append("email", formData.email);
-    formDataToSend.append("phone", formData.phone);
+   formDataToSend.append("phone", `+${formData.phone}`);
     formDataToSend.append("message", formData.message);
     formDataToSend.append("g-recaptcha-response", token);
     formDataToSend.append("pagefrom", typeof window !== "undefined" ? window.location.href : "");
@@ -152,23 +163,32 @@ export function ContactFormFields({
         </div>
       </div>
       
-      <div>
-        <label className={`block font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'} mb-1.5`}>
-          Phone Number
-        </label>
-        <input
-          id="phone"
-          type="tel"
-          value={formData.phone}
-          onChange={handleChange}
-          placeholder="+91 98765 43210"
-          className={`w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/20 transition-all duration-200 outline-none ${isFooter ? 'text-sm py-2' : ''}`}
-        />
-        {errors.phone && (
-          <p className="text-xs text-red-500 mt-1">{errors.phone}</p>
-        )}
-      </div>
-      
+  <div>
+  <label
+    className={`block font-medium text-slate-700 ${
+      isFooter ? "text-xs" : "text-sm"
+    } mb-1.5`}
+  >
+    Phone Number
+  </label>
+
+  <PhoneInput
+    country={"in"}
+    enableSearch
+    value={formData.phone}
+    onChange={(phone) =>
+      setFormData((prev) => ({
+        ...prev,
+        phone,
+      }))
+    }
+    inputClass="!w-full !h-[46px] !pl-14 !rounded-lg !border !border-slate-200 focus:!border-brand-indigo"
+    buttonClass="!border-slate-200 !rounded-l-lg"
+    dropdownClass="!z-50"
+    searchClass="!w-full"
+    placeholder="Enter phone number"
+  />
+</div>
       <div>
         <label className={`block font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'} mb-1.5`}>
           Message *

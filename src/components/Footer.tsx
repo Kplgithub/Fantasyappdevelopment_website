@@ -90,7 +90,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[32px] overflow-hidden shadow-[0_25px_50px_-20px_rgba(79,70,229,0.35)] mb-16">
 
             {/* Left: Lead form using reusable component */}
-            <div className="lg:col-span-7 bg-gradient-to-br from-brand-indigo to-indigo-800 p-8 md:p-10">
+            <div className="lg:col-span-6 bg-gradient-to-br from-brand-indigo to-indigo-800 p-8 md:p-10">
               <div className="space-y-1 mb-5">
                 <h3 className="font-outfit text-xl md:text-2xl font-black text-white">
                   Launch Your Custom Platform
@@ -105,7 +105,7 @@ export default function Footer() {
             </div>
 
             {/* Right: Office + Enquiry info panel */}
-            <div className="lg:col-span-5 bg-white/50 backdrop-blur-sm p-8 md:p-10 flex flex-col gap-6 border-l border-indigo-200/30">
+            <div className="lg:col-span-6 bg-white/50 backdrop-blur-sm p-8 md:p-10 flex flex-col gap-6 border-l border-indigo-200/30">
 
               {/* Office card */}
               <div className="border border-indigo-200/40 rounded-2xl p-6 text-center space-y-3 bg-white/70 backdrop-blur-sm shadow-sm">
@@ -122,13 +122,13 @@ export default function Footer() {
               </div>
 
               {/* Sales / Support enquiry cards */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
                 <div className="border border-indigo-200/40 rounded-2xl p-4 text-center space-y-2 bg-white/70 backdrop-blur-sm shadow-sm">
                   <div className="h-9 w-9 rounded-lg bg-indigo-100 flex items-center justify-center mx-auto text-brand-indigo">
                     <Briefcase className="h-4.5 w-4.5" />
                   </div>
                   <h5 className="text-[11px] font-black text-slate-800 uppercase tracking-wide">Sales Enquiry</h5>
-                  <a href="mailto:info@fantasyappdevelopment.com" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo break-all transition-colors">
+                  <a href="mailto:info@fantasyappdevelopment.com" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo whitespace-nowrap transition-colors">
                     info@fantasyappdevelopment.com
                   </a>
                   <a href="https://api.whatsapp.com/send?phone=919571999427" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo transition-colors">
@@ -141,7 +141,7 @@ export default function Footer() {
                     <HeadphonesIcon className="h-4.5 w-4.5" />
                   </div>
                   <h5 className="text-[11px] font-black text-slate-800 uppercase tracking-wide">Support</h5>
-                  <a href="mailto:info@fantasyappdevelopment.com" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo break-all transition-colors">
+                  <a href="mailto:info@fantasyappdevelopment.com" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo whitespace-nowrap transition-colors">
                     info@fantasyappdevelopment.com
                   </a>
                   <a href="https://api.whatsapp.com/send?phone=919571999427" className="block text-[11px] font-semibold text-slate-600 hover:text-brand-indigo transition-colors">
