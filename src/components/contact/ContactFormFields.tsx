@@ -24,6 +24,7 @@ export function ContactFormFields({
   name: "",
   email: "",
   phone: "",
+  subject: "",
   message: "",
 });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -32,19 +33,35 @@ export function ContactFormFields({
 
   const isFooter = variant === "footer";
 
-  const validateForm = () => {
-    const tempErrors: Record<string, string> = {};
-    if (!formData.name.trim()) tempErrors.name = "Name is required";
-    if (!formData.email.trim()) {
-      tempErrors.email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      tempErrors.email = "Invalid email address";
-    }
-    if (!formData.message.trim()) tempErrors.message = "Message is required";
-    
-    setErrors(tempErrors);
-    return Object.keys(tempErrors).length === 0;
-  };
+ const validateForm = () => {
+  const tempErrors: Record<string, string> = {};
+
+  if (!formData.name.trim()) {
+    tempErrors.name = "Name is required";
+  }
+
+  if (!formData.email.trim()) {
+    tempErrors.email = "Email is required";
+  } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+    tempErrors.email = "Invalid email address";
+  }
+
+  if (!formData.phone.trim()) {
+    tempErrors.phone = "Phone number is required";
+  }
+
+  if (!formData.subject.trim()) {
+    tempErrors.subject = "Subject is required";
+  }
+
+  if (!formData.message.trim()) {
+    tempErrors.message = "Message is required";
+  }
+
+  setErrors(tempErrors);
+
+  return Object.keys(tempErrors).length === 0;
+};
 
  const handleChange = (
   e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -67,15 +84,19 @@ export function ContactFormFields({
   }
 };
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!validateForm()) return;
-    try {
-      await recaptchaRef.current?.execute();
-    } catch (error) {
-      console.error("reCAPTCHA execution failed:", error);
-    }
-  };
+ const handleSubmit = async (e: FormEvent) => {
+  e.preventDefault();
+
+  setErrors({});
+
+  if (!validateForm()) return;
+
+  try {
+    await recaptchaRef.current?.execute();
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   const onRecaptchaChange = async (token: string | null) => {
     if (!token) return;
@@ -86,19 +107,20 @@ export function ContactFormFields({
     formDataToSend.append("name", formData.name);
     formDataToSend.append("email", formData.email);
    formDataToSend.append("phone", `+${formData.phone}`);
+   formDataToSend.append("subject", formData.subject);
     formDataToSend.append("message", formData.message);
     formDataToSend.append("g-recaptcha-response", token);
     formDataToSend.append("pagefrom", typeof window !== "undefined" ? window.location.href : "");
 
     try {
-      const response = await fetch("https://api.fantasyappdevelopment.com/get-form-data", {
+      const response = await fetch("http://localhost:7001/get-form-data", {
         method: "POST",
         body: formDataToSend,
       });
 
       if (response.ok) {
         const name = formData.name;
-        setFormData({ name: "", email: "", phone: "", message: "" });
+        setFormData({ name: "", email: "", phone: "",  subject: "",message: "" });
         recaptchaRef.current?.reset();
         if (onSuccess) {
           onSuccess(name);
@@ -188,6 +210,76 @@ export function ContactFormFields({
     searchClass="!w-full"
     placeholder="Enter phone number"
   />
+</div>
+
+<div>
+  <label
+    className={`block font-medium text-slate-700 ${
+      isFooter ? "text-xs" : "text-sm"
+    } mb-1.5`}
+  >
+    Select Service *
+  </label>
+
+  <select
+    id="subject"
+    value={formData.subject}
+    onChange={handleChange}
+    className={`w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white
+      focus:border-brand-indigo
+      focus:ring-2
+      focus:ring-brand-indigo/20
+      transition-all duration-200
+      outline-none
+      ${
+        isFooter ? "text-sm py-2" : ""
+      }
+      ${
+        errors.subject
+          ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+          : ""
+      }`}
+  >
+    <option value="">Select a Service</option>
+
+    <option value="Cricket App Development">
+      Cricket App Development
+    </option>
+
+    <option value="Football App Development">
+      Football App Development
+    </option>
+
+    <option value="Basketball App Development">
+      Basketball App Development
+    </option>
+
+    <option value="Kabaddi App Development">
+      Kabaddi App Development
+    </option>
+
+    <option value="Fantasy Sports App Development">
+      Fantasy Sports App Development
+    </option>
+
+    {/* <option value="Dream11 Clone App Development">
+      Dream11 Clone App Development
+    </option> */}
+
+    <option value="Custom Sports App Development">
+      Custom Sports App Development
+    </option>
+
+    <option value="Other">
+      Other
+    </option>
+  </select>
+
+  {errors.subject && (
+    <p className="text-xs text-red-500 mt-1">
+      {errors.subject}
+    </p>
+  )}
 </div>
       <div>
         <label className={`block font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'} mb-1.5`}>
