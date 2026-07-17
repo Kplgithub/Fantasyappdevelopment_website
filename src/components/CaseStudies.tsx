@@ -1,13 +1,13 @@
 "use client";
 
 import { motion, AnimatePresence, useMotionValue, useTransform, useInView } from "framer-motion";
-import { ChevronLeft, ChevronRight, Globe, Smartphone, Palette, Zap, ExternalLink, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Globe, Smartphone, Palette, Zap, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { useState, useEffect, useRef, useCallback } from "react";
 
 // API Base URL
 const API_BASE = "https://api.fantasyappdevelopment.com";
-const AUTO_PLAY_DURATION = 6000; // 6 seconds per slide
+const AUTO_PLAY_DURATION = 6000;
 
 interface Category {
   id: string;
@@ -53,12 +53,10 @@ const getCategoryColor = (categoryName: string) => {
   return "purple";
 };
 
-// Card Component with 3D Tilt Effect
+// Card Component
 function CaseStudyCard({
   study,
   isActive,
-  totalItems,
-  index,
   direction,
 }: {
   study: PortfolioItem;
@@ -270,19 +268,6 @@ function CaseStudyCard({
             </div>
           </motion.div>
         </div>
-
-        {/* Index indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isActive ? { opacity: 1 } : { opacity: 0 }}
-          className="absolute top-4 right-4 z-20"
-        >
-          <div className="px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
-            <span className="font-mono text-xs text-white/60 tracking-widest">
-              {String(index + 1).padStart(2, "0")} / {String(totalItems).padStart(2, "0")}
-            </span>
-          </div>
-        </motion.div>
       </motion.div>
     </motion.div>
   );
@@ -291,7 +276,7 @@ function CaseStudyCard({
 // Main Component
 export default function CaseStudiesGallery() {
   const [current, setCurrent] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
+  const [autoPlay] = useState(true);
   const [caseStudies, setCaseStudies] = useState<PortfolioItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -381,17 +366,13 @@ export default function CaseStudiesGallery() {
       if (!isInView || caseStudies.length === 0) return;
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
-      if (e.key === " ") {
-        e.preventDefault();
-        setAutoPlay((p) => !p);
-      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isInView, caseStudies.length, next, prev]);
 
-  // ✨ Scroll wheel navigation on card
+  // Scroll wheel navigation on card
   useEffect(() => {
     const gallery = galleryRef.current;
     if (!gallery || caseStudies.length === 0) return;
@@ -399,18 +380,15 @@ export default function CaseStudiesGallery() {
     const handleWheel = (e: WheelEvent) => {
       if (!isHoveringCard) return;
 
-      // Throttle - prevent too fast scrolling (800ms cooldown)
       const now = Date.now();
       if (now - lastScrollTime.current < 800) {
         e.preventDefault();
         return;
       }
 
-      // Prevent page scroll while cursor is on card
       e.preventDefault();
       lastScrollTime.current = now;
 
-      // Scroll down → next, scroll up → previous
       if (e.deltaY > 0) {
         next();
       } else if (e.deltaY < 0) {
@@ -533,17 +511,13 @@ export default function CaseStudiesGallery() {
             Navigate
           </span>
           <span className="flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">Space</kbd>
-            Pause
-          </span>
-          <span className="flex items-center gap-1">
             <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">Scroll</kbd>
             On card
           </span>
         </div>
       </motion.div>
 
-      {/* Gallery Container with scroll wheel + touch + hover */}
+      {/* Gallery Container */}
       <div
         ref={galleryRef}
         className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-[420px] sm:h-[460px]"
@@ -608,27 +582,17 @@ export default function CaseStudiesGallery() {
         </div>
       )}
 
-      {/* Navigation Controls */}
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6 flex items-center justify-between">
-        {/* Arrows */}
-        <div className="flex items-center gap-2">
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={prev}
-            className="p-2 rounded-full bg-white/10 border border-white/20 hover:bg-white/20 transition-all duration-300 backdrop-blur-sm"
-          >
-            <ChevronLeft className="h-3.5 w-3.5 text-white" />
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={next}
-            className="p-2 rounded-full bg-white/10 border border-white/20 hover:bg-white/20 transition-all duration-300 backdrop-blur-sm"
-          >
-            <ChevronRight className="h-3.5 w-3.5 text-white" />
-          </motion.button>
-        </div>
+      {/* Navigation Controls - Centered */}
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6 flex items-center justify-center gap-6">
+        {/* Prev Arrow */}
+        <motion.button
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          onClick={prev}
+          className="p-2 rounded-full bg-white/10 border border-white/20 hover:bg-white/20 transition-all duration-300 backdrop-blur-sm"
+        >
+          <ChevronLeft className="h-3.5 w-3.5 text-white" />
+        </motion.button>
 
         {/* Dots */}
         <div className="flex items-center gap-1.5">
@@ -645,19 +609,14 @@ export default function CaseStudiesGallery() {
           ))}
         </div>
 
-        {/* Play/Pause */}
+        {/* Next Arrow */}
         <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={() => setAutoPlay(!autoPlay)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium text-[10px] transition-all duration-300 ${
-            autoPlay
-              ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/30"
-              : "bg-white/10 text-white/70 border border-white/20"
-          }`}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          onClick={next}
+          className="p-2 rounded-full bg-white/10 border border-white/20 hover:bg-white/20 transition-all duration-300 backdrop-blur-sm"
         >
-          {autoPlay ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-          {autoPlay ? "Pause" : "Play"}
+          <ChevronRight className="h-3.5 w-3.5 text-white" />
         </motion.button>
       </div>
     </section>
