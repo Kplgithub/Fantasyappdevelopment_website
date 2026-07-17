@@ -7,6 +7,7 @@ import HowItWorks from "@/components/HowItWorks";
 import DevProcess from "@/components/sports/DevProcess";
 import SportFAQs from "@/components/sports/SportFAQs";
 import Testimonials from "@/components/Testimonials";
+import CaseStudies from "@/components/CaseStudies";
 import { getApiBase } from "@/utils/api";
 
 export const dynamic = "force-dynamic";
@@ -177,6 +178,7 @@ export default async function Home() {
         badgeBg="bg-indigo-50 border-indigo-100/80 text-brand-indigo"
         bgClass="bg-brand-light border-y border-slate-200/50"
       />
+      <CaseStudies />
     </div>
   );
 }
