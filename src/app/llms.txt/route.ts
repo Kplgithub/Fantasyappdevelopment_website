@@ -41,6 +41,10 @@ export async function GET() {
 
 ## Services
 - [Fantasy Cricket App Development](${baseUrl}/services/fantasy-cricket-app-development)
+- [Fantasy Football App Development](${baseUrl}/services/fantasy-football-app-development)
+- [Fantasy Basketball App Development](${baseUrl}/services/fantasy-basketball-app-development)
+- [Fantasy Hockey App Development](${baseUrl}/services/fantasy-hockey-app-development)
+- [Fantasy Baseball App Development](${baseUrl}/services/fantasy-baseball-app-development)
 ${blogSection}`;
 
   return new NextResponse(content, {

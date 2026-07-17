@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/services/fantasy-cricket-app-development",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    // Modern SEO standard: Use a fixed deployment date for static files, not the current request date.
+    // Modern SEO standard: Use a fixed deployment date for static files, not the renovated request date.
     lastModified: new Date("2026-07-10"),
     changeFrequency: "weekly",
     priority: route === "" ? 1.0 : 0.8,

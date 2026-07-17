@@ -193,9 +193,10 @@ export default function PortfolioClient({ initialProjects }: PortfolioClientProp
                         src={imageUrl}
                         alt={project.title}
                         fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover object-top transition-all duration-[4s] ease-in-out group-hover:object-bottom"
                         sizes="(max-w-768px) 100vw, 33vw"
                         unoptimized
+                        priority={idx < 3}
                       />
                     ) : (
                       // Dynamic gradient if card image is missing

@@ -2,6 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /_next/
 Disallow: /api/
+Disallow: /services/fantasy-football-app-development
+Disallow: /services/fantasy-basketball-app-development
+Disallow: /services/fantasy-hockey-app-development
+Disallow: /services/fantasy-baseball-app-development
 
 User-agent: GPTBot
 Disallow: /

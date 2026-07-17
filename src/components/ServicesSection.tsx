@@ -6,7 +6,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { GiCricketBat, GiHockey } from "react-icons/gi";
-import { FaFutbol, FaBasketball, FaBaseballBatBall, FaHockeyPuck } from "react-icons/fa6";
+import {
+  FaFutbol,
+  FaBasketball,
+  FaBaseballBatBall,
+  FaHockeyPuck,
+} from "react-icons/fa6";
 
 export default function ServicesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -96,6 +101,36 @@ export default function ServicesSection() {
     return () => window.removeEventListener("resize", setHeight);
   }, []);
 
+  // Synchronize activeIndex when scrolling past the section boundaries
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.innerWidth < 1024) return;
+
+      const section = sectionRef.current;
+      const sticky = stickyRef.current;
+      if (!section || !sticky) return;
+
+      const rect = section.getBoundingClientRect();
+      const stickyHeight = sticky.offsetHeight;
+
+      // Scrolled past the section to the bottom
+      if (rect.bottom < stickyHeight + 96) {
+        if (activeIndex !== services.length - 1) {
+          setActiveIndex(services.length - 1);
+        }
+      }
+      // Scrolled before the section to the top
+      else if (rect.top > 96) {
+        if (activeIndex !== 0) {
+          setActiveIndex(0);
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [activeIndex, services.length]);
+
   useEffect(() => {
     const section = sectionRef.current;
     const sticky = stickyRef.current;
@@ -107,9 +142,9 @@ export default function ServicesSection() {
       const rect = section.getBoundingClientRect();
       const stickyHeight = sticky.offsetHeight;
 
-      // Pin trigger: only start when heading is AT or ABOVE the top of viewport
+      // Pin trigger: only start when heading of the section reaches viewport (below the 96px sticky main navigation header)
       // AND we still have runway left
-      const isPinned = rect.top <= 0 && rect.bottom >= stickyHeight;
+      const isPinned = rect.top <= 96 && rect.bottom >= stickyHeight + 96;
       if (!isPinned) return;
 
       const scrollingDown = e.deltaY > 0;
@@ -126,7 +161,8 @@ export default function ServicesSection() {
       e.preventDefault();
 
       const now = Date.now();
-      if (isAnimatingRef.current || now - lastScrollTimeRef.current < 500) return;
+      if (isAnimatingRef.current || now - lastScrollTimeRef.current < 500)
+        return;
       if (Math.abs(e.deltaY) < 5) return;
 
       isAnimatingRef.current = true;
@@ -192,10 +228,10 @@ export default function ServicesSection() {
     >
       {/* Outer wrapper - runway for scroll transitions (height set via JS above) */}
       <div ref={sectionRef} className="relative">
-        {/* Sticky container - pins at top:0 so heading sticks to viewport top */}
+        {/* Sticky container - pins exactly below the 96px sticky main navigation header (top-24) */}
         <div
           ref={stickyRef}
-          className="sticky top-0 w-full overflow-hidden py-10 lg:py-12"
+          className="sticky top-24 w-full overflow-hidden py-10 lg:py-12"
         >
           {/* Background Glow */}
           <div
@@ -214,7 +250,8 @@ export default function ServicesSection() {
                 Fantasy Sports App Development Services
               </h2>
               <p className="text-slate-600 text-base leading-relaxed font-normal">
-                We make the best fantasy sports apps that help businesses grow, keep users interested, and make money.
+                We make the best fantasy sports apps that help businesses grow,
+                keep users interested, and make money.
               </p>
             </div>
 
@@ -300,8 +337,12 @@ export default function ServicesSection() {
                           }}
                           initial={false}
                           animate={{
-                            backgroundColor: isActive ? "#ffffff" : "transparent",
-                            borderColor: isActive ? "#4f46e5" : "rgba(226, 232, 240, 0.6)",
+                            backgroundColor: isActive
+                              ? "#ffffff"
+                              : "rgba(255, 255, 255, 0)",
+                            borderColor: isActive
+                              ? "#4f46e5"
+                              : "rgba(226, 232, 240, 0.6)",
                           }}
                           transition={{ duration: 0.3 }}
                           className={`w-full rounded-2xl border-2 cursor-pointer overflow-hidden ${
@@ -325,7 +366,9 @@ export default function ServicesSection() {
                             <div className="flex-grow min-w-0 flex items-center justify-between gap-3">
                               <h3
                                 className={`font-outfit font-bold text-base leading-tight transition-colors ${
-                                  isActive ? "text-brand-indigo" : "text-slate-900"
+                                  isActive
+                                    ? "text-brand-indigo"
+                                    : "text-slate-900"
                                 }`}
                               >
                                 {service.name}
@@ -347,7 +390,10 @@ export default function ServicesSection() {
                                 initial={{ height: 0, opacity: 0 }}
                                 animate={{ height: "auto", opacity: 1 }}
                                 exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.35, ease: "easeInOut" }}
+                                transition={{
+                                  duration: 0.35,
+                                  ease: "easeInOut",
+                                }}
                                 className="overflow-hidden"
                               >
                                 <div className="px-4 pb-4 pl-[76px]">
@@ -360,7 +406,8 @@ export default function ServicesSection() {
                                       onClick={(e) => e.stopPropagation()}
                                       className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-indigo hover:text-indigo-700 transition-colors"
                                     >
-                                      Learn More <ArrowRight className="h-4 w-4" />
+                                      Learn More{" "}
+                                      <ArrowRight className="h-4 w-4" />
                                     </Link>
                                   </div>
                                 </div>
@@ -411,7 +458,9 @@ export default function ServicesSection() {
                             <div>
                               <h3
                                 className={`font-outfit font-bold text-base ${
-                                  isActive ? "text-brand-indigo" : "text-slate-900"
+                                  isActive
+                                    ? "text-brand-indigo"
+                                    : "text-slate-900"
                                 }`}
                               >
                                 {item.name}
@@ -467,7 +516,8 @@ export default function ServicesSection() {
                                     href={item.href}
                                     className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-indigo"
                                   >
-                                    Learn More <ArrowRight className="h-4 w-4" />
+                                    Learn More{" "}
+                                    <ArrowRight className="h-4 w-4" />
                                   </Link>
                                 </div>
                               </div>
