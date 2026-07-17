@@ -77,7 +77,7 @@ export default function ServicesSection() {
 
   // Measure sticky content height and set the scroll "runway" to just enough
   // buffer to keep it pinned while the wheel handler steps through cards.
-  // IMPORTANT: this height must NOT scale with services.length — none of the
+  // IMPORTANT: this height must NOT scale with services.length â€” none of the
   // card-to-card transitions consume real scroll distance (they're blocked
   // via preventDefault), so a per-card height multiplier just creates dead
   // blank space at the end once the last card is reached.
@@ -374,8 +374,8 @@ export default function ServicesSection() {
 
                   <p className="text-center text-xs text-slate-400 mt-4">
                     {activeIndex < services.length - 1
-                      ? "Scroll to see next service ↓"
-                      : "Scroll to continue ↓"}
+                      ? "Scroll to see next service â†“"
+                      : "Scroll to continue â†“"}
                   </p>
                 </div>
 
