@@ -6,7 +6,8 @@ import {
   useMotionValue,
   useTransform,
   useReducedMotion,
-   useInView,
+  useInView,
+  type Variants,
 } from "framer-motion";
 import {
   ChevronLeft,
@@ -26,14 +27,13 @@ import {
   useCallback,
   useMemo,
   memo,
-  // useInView,
 } from "react";
 
 // ─── Constants ───────────────────────────────────────────────
 const API_BASE = "https://api.fantasyappdevelopment.com";
 const SWIPE_THRESHOLD = 50;
 const SCROLL_DEBOUNCE = 800;
-const MAX_VISIBLE_DOTS = 7; // Virtualized dot threshold
+const MAX_VISIBLE_DOTS = 7;
 
 // ─── Types ───────────────────────────────────────────────────
 interface Category {
@@ -107,7 +107,7 @@ function getCategoryConfig(categoryName: string) {
 }
 
 // ─── Animation Variants ──────────────────────────────────────
-const cardVariants = {
+const cardVariants: Variants = {
   enter: (direction: number) => ({
     opacity: 0,
     x: direction > 0 ? 120 : -120,
@@ -118,19 +118,26 @@ const cardVariants = {
     x: 0,
     scale: 1,
     zIndex: 10,
-    transition: { type: "spring", stiffness: 260, damping: 30 },
+    transition: {
+      type: "spring" as const,
+      stiffness: 260,
+      damping: 30,
+    },
   },
   exit: (direction: number) => ({
     opacity: 0,
     x: direction > 0 ? -120 : 120,
     scale: 0.95,
     zIndex: 0,
-    transition: { type: "spring", stiffness: 260, damping: 30 },
+    transition: {
+      type: "spring" as const,
+      stiffness: 260,
+      damping: 30,
+    },
   }),
 };
 
-// Reduced motion variants — simple fade only
-const cardVariantsReduced = {
+const cardVariantsReduced: Variants = {
   enter: { opacity: 0 },
   center: {
     opacity: 1,
@@ -148,8 +155,16 @@ const cardVariantsReduced = {
 
 const fadeInUp = (delay: number, reduced: boolean) =>
   reduced
-    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { delay, duration: 0.3 } }
-    : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 0.4 } };
+    ? {
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        transition: { delay, duration: 0.3 },
+      }
+    : {
+        initial: { opacity: 0, y: 12 },
+        animate: { opacity: 1, y: 0 },
+        transition: { delay, duration: 0.4 },
+      };
 
 // ─── JSON-LD Structured Data ─────────────────────────────────
 function PortfolioStructuredData({ items }: { items: PortfolioItem[] }) {
@@ -201,11 +216,8 @@ function useAnalytics() {
   const currentIndexRef = useRef<number>(0);
 
   const trackView = useCallback((item: PortfolioItem, index: number) => {
-    // Record time spent on previous slide
     const timeSpent = Date.now() - viewStartRef.current;
     if (currentIndexRef.current !== index && timeSpent > 500) {
-      // Push to your analytics provider here
-      // e.g. window.gtag?.("event", "portfolio_slide_view", { ... })
       if (process.env.NODE_ENV === "development") {
         console.info(
           `[Analytics] Slide viewed — index: ${currentIndexRef.current}, duration: ${timeSpent}ms`
@@ -215,7 +227,6 @@ function useAnalytics() {
     viewStartRef.current = Date.now();
     currentIndexRef.current = index;
 
-    // Track current slide impression
     if (typeof window !== "undefined" && (window as any).gtag) {
       (window as any).gtag("event", "portfolio_impression", {
         event_category: "Portfolio",
@@ -237,7 +248,9 @@ function useAnalytics() {
       });
     }
     if (process.env.NODE_ENV === "development") {
-      console.info(`[Analytics] CTA clicked — ${item.title} → ${item.domain}`);
+      console.info(
+        `[Analytics] CTA clicked — ${item.title} → ${item.domain}`
+      );
     }
   }, []);
 
@@ -258,7 +271,6 @@ function GallerySkeleton() {
         <div className="h-[520px] sm:h-[460px] rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-black border border-white/10 overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2 h-full">
             <div className="p-8 space-y-4 flex flex-col justify-center">
-              {/* Mobile image skeleton */}
               <div className="block md:hidden w-full h-48 bg-white/5 rounded-xl animate-pulse mb-4" />
               <div className="h-6 w-28 bg-white/10 rounded-full animate-pulse" />
               <div className="h-10 w-3/4 bg-white/10 rounded-lg animate-pulse" />
@@ -269,7 +281,10 @@ function GallerySkeleton() {
               </div>
               <div className="flex gap-2 pt-2">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="h-7 w-20 bg-white/10 rounded-full animate-pulse" />
+                  <div
+                    key={i}
+                    className="h-7 w-20 bg-white/10 rounded-full animate-pulse"
+                  />
                 ))}
               </div>
               <div className="h-10 w-36 bg-indigo-500/20 rounded-full animate-pulse mt-4" />
@@ -284,7 +299,10 @@ function GallerySkeleton() {
           <div className="w-8 h-8 rounded-full bg-white/10 animate-pulse" />
           <div className="flex gap-1.5">
             {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="w-1.5 h-1.5 rounded-full bg-white/10 animate-pulse" />
+              <div
+                key={i}
+                className="w-1.5 h-1.5 rounded-full bg-white/10 animate-pulse"
+              />
             ))}
           </div>
           <div className="w-8 h-8 rounded-full bg-white/10 animate-pulse" />
@@ -295,7 +313,13 @@ function GallerySkeleton() {
 }
 
 // ─── Error State ─────────────────────────────────────────────
-function GalleryError({ error, onRetry }: { error: string; onRetry: () => void }) {
+function GalleryError({
+  error,
+  onRetry,
+}: {
+  error: string;
+  onRetry: () => void;
+}) {
   return (
     <section className="relative bg-black overflow-hidden py-20 flex items-center justify-center min-h-[500px]">
       <motion.div
@@ -352,7 +376,6 @@ function ProjectImage({
 }) {
   const [imgError, setImgError] = useState(false);
 
-  // Reset error when src changes
   useEffect(() => {
     setImgError(false);
   }, [src]);
@@ -418,7 +441,6 @@ function NavigationDots({
   current: number;
   onSelect: (index: number) => void;
 }) {
-  // For large sets show a sliding window of dots + edge indicators
   const isVirtualized = total > MAX_VISIBLE_DOTS;
 
   const visibleDots = useMemo(() => {
@@ -439,7 +461,11 @@ function NavigationDots({
   }, [total, current, isVirtualized]);
 
   return (
-    <div className="flex items-center gap-1.5" role="tablist" aria-label="Portfolio slides">
+    <div
+      className="flex items-center gap-1.5"
+      role="tablist"
+      aria-label="Portfolio slides"
+    >
       {/* Left overflow indicator */}
       {isVirtualized && visibleDots[0] > 0 && (
         <button
@@ -479,7 +505,10 @@ function NavigationDots({
             }`}
             style={
               current === index
-                ? { background: "linear-gradient(to right, #6366f1, #a855f7)" }
+                ? {
+                    background:
+                      "linear-gradient(to right, #6366f1, #a855f7)",
+                  }
                 : {}
             }
           />
@@ -532,7 +561,7 @@ const CaseStudyCard = memo(function CaseStudyCard({
 
   const Icon = config.icon;
 
-  // 3D Tilt — disabled when reduced motion is preferred
+  // 3D Tilt
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const rotateX = useTransform(mouseY, [-0.5, 0.5], ["7deg", "-7deg"]);
@@ -593,17 +622,25 @@ const CaseStudyCard = memo(function CaseStudyCard({
           <div className="absolute inset-0 opacity-5 bg-[linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[length:4rem_4rem]" />
         </div>
 
-        {/* Glowing Orbs — skip if reduced motion */}
+        {/* Glowing Orbs */}
         {!prefersReducedMotion && (
           <>
             <motion.div
               animate={{ x: [0, 30, 0], y: [0, -30, 0] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+              transition={{
+                duration: 10,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
               className="absolute top-10 left-10 w-32 h-32 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"
             />
             <motion.div
               animate={{ x: [0, -30, 0], y: [0, 30, 0] }}
-              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+              transition={{
+                duration: 12,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
               className="absolute bottom-10 right-10 w-40 h-40 bg-purple-500/15 rounded-full blur-3xl pointer-events-none"
             />
           </>
@@ -612,12 +649,14 @@ const CaseStudyCard = memo(function CaseStudyCard({
         {/* Content Grid */}
         <div
           className="relative h-full grid grid-cols-1 md:grid-cols-2 gap-4"
-          style={prefersReducedMotion ? {} : { transform: "translateZ(50px)" }}
+          style={
+            prefersReducedMotion ? {} : { transform: "translateZ(50px)" }
+          }
         >
           {/* LEFT - Content */}
           <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-10 z-10 overflow-y-auto">
             <div className="flex-1 flex flex-col justify-center space-y-4">
-              {/* Mobile Image — only on small screens */}
+              {/* Mobile Image */}
               <MobileImageBanner
                 src={imageUrl}
                 alt={study.title}
@@ -676,7 +715,10 @@ const CaseStudyCard = memo(function CaseStudyCard({
                 {techList.slice(0, 4).map((tech, idx) => (
                   <motion.span
                     key={tech}
-                    initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.8 }}
+                    initial={{
+                      opacity: 0,
+                      scale: prefersReducedMotion ? 1 : 0.8,
+                    }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.3 + idx * 0.05 }}
                     role="listitem"
@@ -707,7 +749,8 @@ const CaseStudyCard = memo(function CaseStudyCard({
                     ? {}
                     : {
                         scale: 1.05,
-                        boxShadow: "0 20px 40px -10px rgba(99,102,241,0.5)",
+                        boxShadow:
+                          "0 20px 40px -10px rgba(99,102,241,0.5)",
                       }
                 }
                 whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
@@ -723,8 +766,16 @@ const CaseStudyCard = memo(function CaseStudyCard({
 
           {/* RIGHT - Desktop Image */}
           <motion.div
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 30, rotateY: 15 }}
-            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0, rotateY: 0 }}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, x: 30, rotateY: 15 }
+            }
+            animate={
+              prefersReducedMotion
+                ? { opacity: 1 }
+                : { opacity: 1, x: 0, rotateY: 0 }
+            }
             transition={{ delay: 0.2, duration: 0.5 }}
             className="relative hidden md:block p-4 lg:p-6"
           >
@@ -832,7 +883,9 @@ export default function CaseStudiesGallery() {
   const isInView = useInView(sectionRef, { amount: 0.3 });
 
   const { caseStudies, loading, error, retry } = usePortfolioData();
-  const { current, direction, next, prev, goTo } = useCarousel(caseStudies.length);
+  const { current, direction, next, prev, goTo } = useCarousel(
+    caseStudies.length
+  );
   const { trackView, trackClick } = useAnalytics();
 
   const currentStudy = caseStudies[current];
@@ -849,8 +902,14 @@ export default function CaseStudiesGallery() {
     if (!isInView || caseStudies.length === 0) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
-      if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prev();
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        next();
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -914,7 +973,10 @@ export default function CaseStudiesGallery() {
         role="region"
       >
         {/* Background Orbs */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div
+          className="absolute inset-0 overflow-hidden pointer-events-none"
+          aria-hidden="true"
+        >
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
             transition={{ duration: 8, repeat: Infinity }}
@@ -966,7 +1028,11 @@ export default function CaseStudiesGallery() {
           aria-label="Portfolio projects"
         >
           {/* Screen reader live region */}
-          <div className="sr-only" aria-live="polite" aria-atomic="true">
+          <div
+            className="sr-only"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             Showing project {current + 1} of {caseStudies.length}:{" "}
             {currentStudy?.title}
           </div>
