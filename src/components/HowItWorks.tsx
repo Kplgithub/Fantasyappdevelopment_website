@@ -20,7 +20,7 @@ export default function HowItWorks() {
       step: "03",
       title: "Join & Win",
       description:
-        "Enter massive public pools or private contests, track live points, and win real rewards.",
+        "Enter massive public pools, private contests, track live points, and win real rewards.",
     },
   ];
 
@@ -48,7 +48,7 @@ export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-hidden border-y border-slate-200/50 bg-brand-light py-24"
+      className="relative overflow-hidden border-y border-slate-200/50 bg-brand-light pt-12 pb-24"
     >
       {/* Background glow */}
       <div className="pointer-events-none absolute inset-0">
@@ -69,8 +69,8 @@ export default function HowItWorks() {
           </h2>
 
           <p className="mt-4 text-lg leading-relaxed text-slate-600">
-            A quick and seamless process for users to create lineups, join contests,
-            and compete with confidence.
+            A quick and seamless process for users to create lineups, join
+            contests, and compete with confidence.
           </p>
         </div>
 

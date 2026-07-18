@@ -73,6 +73,14 @@ export default function FantasyCricketDevelopmentPage() {
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
         sportName={cfg.name}
+        title={
+          <>
+            Fantasy Cricket App{" "}
+            <span className="text-[#FF6B35]">
+              Development Process
+            </span>
+          </>
+        }
       />
 
       <TechStack

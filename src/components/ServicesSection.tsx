@@ -92,7 +92,7 @@ export default function ServicesSection() {
     if (!section || !sticky) return;
 
     const setHeight = () => {
-      const buffer = window.innerHeight * 0.2; // small runway for the pin trigger
+      const buffer = 40; // small runway for the pin trigger
       section.style.height = `${sticky.offsetHeight + buffer}px`;
     };
 
@@ -418,12 +418,6 @@ export default function ServicesSection() {
                       );
                     })}
                   </div>
-
-                  <p className="text-center text-xs text-slate-400 mt-4">
-                    {activeIndex < services.length - 1
-                      ? "Scroll to see next service â†“"
-                      : "Scroll to continue â†“"}
-                  </p>
                 </div>
 
                 {/* Mobile Accordions */}

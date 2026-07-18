@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop"; 
+import LeadPopup from "@/components/LeadPopup";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -79,7 +80,8 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-white text-slate-900 font-inter">
         <Header />
         <main className="flex-grow pt-24">
-            <ScrollToTop />
+          <ScrollToTop />
+          <LeadPopup />
           {children}
         </main>
         <Footer />
