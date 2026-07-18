@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useRef } from "react";
+import { motion, useMotionValue, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles, TrendingUp, Users, Trophy, Zap } from "lucide-react";
 import { GiCricketBat, GiHockey } from "react-icons/gi";
 import {
   FaFutbol,
@@ -14,12 +14,7 @@ import {
 } from "react-icons/fa6";
 
 export default function ServicesSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const isAnimatingRef = useRef(false);
-  const lastScrollTimeRef = useRef(0);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const services = [
     {
@@ -30,6 +25,14 @@ export default function ServicesSection() {
       desc: "We help businesses create fun fantasy cricket apps for IPL, T20, ODI, Test, and local leagues. Our apps have live scores, team creation, player stats, contest management, secure wallets, and real-time point calculations.",
       href: "/services/fantasy-cricket-app-development",
       image: "/cricket-showcase.webp",
+      color: "from-emerald-500 to-teal-600",
+      bgColor: "bg-emerald-50",
+      accentColor: "text-emerald-600",
+      borderColor: "border-emerald-200",
+      shadowColor: "shadow-emerald-500/20",
+      stats: { users: "10M+", leagues: "500+", contests: "1M+" },
+      emoji: "🏏",
+      featured: true,
     },
     {
       id: "football",
@@ -39,6 +42,13 @@ export default function ServicesSection() {
       desc: "We create advanced fantasy football apps for global leagues and tournaments like EPL, UEFA, and FIFA. Our apps include player drafting, live scoring, contest creation, team management, analytics, and secure payments.",
       href: "/services/fantasy-football-app-development",
       image: "/hero-sports.png",
+      color: "from-blue-500 to-indigo-600",
+      bgColor: "bg-blue-50",
+      accentColor: "text-blue-600",
+      borderColor: "border-blue-200",
+      shadowColor: "shadow-blue-500/20",
+      stats: { users: "15M+", leagues: "800+", contests: "2M+" },
+      emoji: "⚽",
     },
     {
       id: "basketball",
@@ -48,6 +58,13 @@ export default function ServicesSection() {
       desc: "We offer fantasy basketball app development for businesses wanting to take advantage of popular basketball competitions. Our platforms include live match tracking, player performance stats, custom scoring, draft leagues, leaderboards, and contest management.",
       href: "/services/fantasy-basketball-app-development",
       image: "/hero_section_img.png",
+      color: "from-orange-500 to-red-600",
+      bgColor: "bg-orange-50",
+      accentColor: "text-orange-600",
+      borderColor: "border-orange-200",
+      shadowColor: "shadow-orange-500/20",
+      stats: { users: "8M+", leagues: "300+", contests: "500K+" },
+      emoji: "🏀",
     },
     {
       id: "hockey",
@@ -57,6 +74,13 @@ export default function ServicesSection() {
       desc: "Build immersive fantasy hockey apps for NHL and international tournaments. Provide real-time player transfer markets, customizable point rules, and advanced user dashboards.",
       href: "/services/fantasy-hockey-app-development",
       image: "/cricket-showcase.webp",
+      color: "from-cyan-500 to-blue-600",
+      bgColor: "bg-cyan-50",
+      accentColor: "text-cyan-600",
+      borderColor: "border-cyan-200",
+      shadowColor: "shadow-cyan-500/20",
+      stats: { users: "5M+", leagues: "200+", contests: "300K+" },
+      emoji: "🏒",
     },
     {
       id: "baseball",
@@ -66,6 +90,13 @@ export default function ServicesSection() {
       desc: "We create custom fantasy baseball apps. Users can build teams, join leagues, check player stats, and compete in live contests. Our apps are accurate, fast, and fun to use.",
       href: "/services/fantasy-baseball-app-development",
       image: "/hero-sports.png",
+      color: "from-rose-500 to-pink-600",
+      bgColor: "bg-rose-50",
+      accentColor: "text-rose-600",
+      borderColor: "border-rose-200",
+      shadowColor: "shadow-rose-500/20",
+      stats: { users: "6M+", leagues: "250+", contests: "400K+" },
+      emoji: "⚾",
     },
     {
       id: "kabaddi",
@@ -75,464 +106,365 @@ export default function ServicesSection() {
       desc: "We create custom fantasy kabaddi apps with live scoring, team creation, contest management, secure payments, and easy-to-use designs for local and professional kabaddi leagues.",
       href: "/services/fantasy-kabaddi-app-development",
       image: "/hero-sports.png",
+      color: "from-violet-500 to-purple-600",
+      bgColor: "bg-violet-50",
+      accentColor: "text-violet-600",
+      borderColor: "border-violet-200",
+      shadowColor: "shadow-violet-500/20",
+      stats: { users: "4M+", leagues: "150+", contests: "200K+" },
+      emoji: "🤼",
     },
   ];
 
-  const activeService = services[activeIndex];
-
-  // Measure sticky content height and set the scroll "runway" to just enough
-  // buffer to keep it pinned while the wheel handler steps through cards.
-  // IMPORTANT: this height must NOT scale with services.length â€” none of the
-  // card-to-card transitions consume real scroll distance (they're blocked
-  // via preventDefault), so a per-card height multiplier just creates dead
-  // blank space at the end once the last card is reached.
-  useEffect(() => {
-    const section = sectionRef.current;
-    const sticky = stickyRef.current;
-    if (!section || !sticky) return;
-
-    const setHeight = () => {
-      const buffer = window.innerHeight * 0.2; // small runway for the pin trigger
-      section.style.height = `${sticky.offsetHeight + buffer}px`;
-    };
-
-    setHeight();
-    window.addEventListener("resize", setHeight);
-    return () => window.removeEventListener("resize", setHeight);
-  }, []);
-
-  // Synchronize activeIndex when scrolling past the section boundaries
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.innerWidth < 1024) return;
-
-      const section = sectionRef.current;
-      const sticky = stickyRef.current;
-      if (!section || !sticky) return;
-
-      const rect = section.getBoundingClientRect();
-      const stickyHeight = sticky.offsetHeight;
-
-      // Scrolled past the section to the bottom
-      if (rect.bottom < stickyHeight + 96) {
-        if (activeIndex !== services.length - 1) {
-          setActiveIndex(services.length - 1);
-        }
-      }
-      // Scrolled before the section to the top
-      else if (rect.top > 96) {
-        if (activeIndex !== 0) {
-          setActiveIndex(0);
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [activeIndex, services.length]);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const sticky = stickyRef.current;
-    if (!section || !sticky) return;
-
-    const handleWheel = (e: WheelEvent) => {
-      if (window.innerWidth < 1024) return;
-
-      const rect = section.getBoundingClientRect();
-      const stickyHeight = sticky.offsetHeight;
-
-      // Pin trigger: only start when heading of the section reaches viewport (below the 96px sticky main navigation header)
-      // AND we still have runway left
-      const isPinned = rect.top <= 96 && rect.bottom >= stickyHeight + 96;
-      if (!isPinned) return;
-
-      const scrollingDown = e.deltaY > 0;
-      const scrollingUp = e.deltaY < 0;
-
-      const isFirstCard = activeIndex === 0;
-      const isLastCard = activeIndex === services.length - 1;
-
-      // On the boundary cards, let native scroll take over immediately so
-      // the page can move past/before the section without any blank gap.
-      if (scrollingDown && isLastCard) return;
-      if (scrollingUp && isFirstCard) return;
-
-      e.preventDefault();
-
-      const now = Date.now();
-      if (isAnimatingRef.current || now - lastScrollTimeRef.current < 500)
-        return;
-      if (Math.abs(e.deltaY) < 5) return;
-
-      isAnimatingRef.current = true;
-      lastScrollTimeRef.current = now;
-
-      if (scrollingDown) {
-        setDirection(1);
-        setActiveIndex((prev) => Math.min(prev + 1, services.length - 1));
-      } else if (scrollingUp) {
-        setDirection(-1);
-        setActiveIndex((prev) => Math.max(prev - 1, 0));
-      }
-
-      setTimeout(() => {
-        isAnimatingRef.current = false;
-      }, 500);
-    };
-
-    window.addEventListener("wheel", handleWheel, { passive: false });
-
-    return () => {
-      window.removeEventListener("wheel", handleWheel);
-    };
-  }, [activeIndex, services.length]);
-
-  const imageVariants = {
-    enter: (dir: number) => ({
-      x: dir > 0 ? 40 : -40,
-      opacity: 0,
-      scale: 0.95,
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-      scale: 1,
-    },
-    exit: (dir: number) => ({
-      x: dir > 0 ? -40 : 40,
-      opacity: 0,
-      scale: 0.95,
-    }),
-  };
-
-  const textSlideVariants = {
-    enter: (dir: number) => ({
-      x: dir > 0 ? 30 : -30,
-      opacity: 0,
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-    },
-    exit: (dir: number) => ({
-      x: dir > 0 ? -30 : 30,
-      opacity: 0,
-    }),
-  };
-
   return (
     <section
-      id="services"
-      className="bg-slate-50 border-y border-slate-200/40 relative"
-    >
-      {/* Outer wrapper - runway for scroll transitions (height set via JS above) */}
-      <div ref={sectionRef} className="relative">
-        {/* Sticky container - pins exactly below the 96px sticky main navigation header (top-24) */}
+  id="services"
+  className="relative py-10 lg:py-14 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50"
+>
+      {/* Background decorations */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
-          ref={stickyRef}
-          className="sticky top-24 w-full overflow-hidden py-10 lg:py-12"
-        >
-          {/* Background Glow */}
-          <div
-            className="absolute top-[-10%] left-[-5%] w-[400px] h-[400px] bg-gradient-to-tr from-brand-indigo/10 to-transparent rounded-full blur-[120px] pointer-events-none animate-pulse"
-            style={{ animationDuration: "8s" }}
-          />
-          <div
-            className="absolute bottom-[-10%] right-[-5%] w-[400px] h-[400px] bg-gradient-to-bl from-brand-violet/10 to-transparent rounded-full blur-[120px] pointer-events-none animate-pulse"
-            style={{ animationDuration: "12s" }}
-          />
+          className="absolute top-20 -left-20 w-96 h-96 bg-gradient-to-tr from-brand-indigo/10 to-transparent rounded-full blur-3xl animate-pulse"
+          style={{ animationDuration: "8s" }}
+        />
+        <div
+          className="absolute bottom-20 -right-20 w-96 h-96 bg-gradient-to-bl from-violet-500/10 to-transparent rounded-full blur-3xl animate-pulse"
+          style={{ animationDuration: "12s" }}
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.04)_1px,transparent_1px)] bg-[size:50px_50px]" />
+      </div>
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-            {/* Heading - this is the first thing to hit the top */}
-            <div className="text-center max-w-3xl mx-auto mb-8 space-y-2">
-              <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Fantasy Sports App Development Services
-              </h2>
-              <p className="text-slate-600 text-base leading-relaxed font-normal">
-                We make the best fantasy sports apps that help businesses grow,
-                keep users interested, and make money.
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Header */}
+       <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-brand-indigo/20 text-brand-indigo text-xs font-bold uppercase tracking-wider mb-5 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5" />
+              Our Services
+              <Sparkles className="w-3.5 h-3.5" />
+            </div>
+            <h2 className="font-outfit text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-tight">
+              Fantasy Sports App{" "}
+              <span className="relative inline-block">
+                <span className="relative z-10 bg-gradient-to-r from-brand-indigo via-violet-600 to-pink-500 bg-clip-text text-transparent">
+                  Development Services
+                </span>
+                <motion.span
+                  className="absolute -bottom-2 left-0 right-0 h-3 bg-gradient-to-r from-brand-indigo/20 via-violet-500/20 to-pink-500/20 rounded-full -z-0"
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: 0.3 }}
+                />
+              </span>
+            </h2>
+            <p className="mt-5 text-slate-600 text-base lg:text-lg leading-relaxed">
+              We make the best fantasy sports apps that help businesses grow,
+              keep users interested, and make money.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          {services.map((service, index) => (
+            <SportCard
+              key={service.id}
+              service={service}
+              index={index}
+              isHovered={hoveredIndex === index}
+              onHover={() => setHoveredIndex(index)}
+              onLeave={() => setHoveredIndex(null)}
+            />
+          ))}
+        </div>
+
+        {/* Bottom CTA banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-10 lg:mt-12 relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-indigo via-violet-600 to-pink-500 p-8 lg:p-12 shadow-2xl shadow-brand-indigo/20"
+        >
+          <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-white/10 blur-2xl" />
+          <div className="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-pink-300/20 blur-2xl" />
+          <div
+            className="absolute top-4 right-4 text-6xl opacity-20 animate-bounce"
+            style={{ animationDuration: "3s" }}
+          >
+            🏆
+          </div>
+
+          <div className="relative flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div className="text-center lg:text-left">
+              <h3 className="font-outfit text-2xl lg:text-3xl font-extrabold text-white leading-tight">
+                Don&apos;t see your sport?
+              </h3>
+              <p className="mt-2 text-white/80 text-base lg:text-lg">
+                We build custom fantasy apps for{" "}
+                <span className="font-bold">any sport</span> you can imagine.
               </p>
             </div>
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-white text-brand-indigo font-bold shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 whitespace-nowrap"
+            >
+              <Zap className="h-5 w-5 fill-brand-indigo" />
+              Contact Us
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
 
-            {/* Layout Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Left Showcase Card */}
-              <div className="hidden lg:block lg:col-span-5">
-                <div className="bg-white border border-slate-200/70 rounded-3xl p-4 shadow-[0_20px_50px_rgba(16,120,248,0.06)]">
-                  <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-white">
-                    <AnimatePresence mode="wait" custom={direction}>
-                      <motion.div
-                        key={activeService.id}
-                        custom={direction}
-                        variants={imageVariants}
-                        initial="enter"
-                        animate="center"
-                        exit="exit"
-                        transition={{ duration: 0.4, ease: "easeInOut" }}
-                        className="absolute inset-0 w-full h-full"
-                      >
-                        <Image
-                          src={activeService.image}
-                          alt={activeService.name}
-                          fill
-                          priority
-                          sizes="(max-width: 1024px) 100vw, 500px"
-                          className="object-contain p-4"
-                        />
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
+// ==================== Interactive Sport Card ====================
+type Service = {
+  id: string;
+  name: string;
+  icon: any;
+  shortDesc: string;
+  desc: string;
+  href: string;
+  image: string;
+  color: string;
+  bgColor: string;
+  accentColor: string;
+  borderColor: string;
+  shadowColor: string;
+  stats: { users: string; leagues: string; contests: string };
+  emoji: string;
+  featured?: boolean;
+};
 
-                  <div className="mt-4 px-2 pb-1 space-y-1 overflow-hidden min-h-[70px]">
-                    <AnimatePresence mode="wait" custom={direction}>
-                      <motion.div
-                        key={activeService.id}
-                        custom={direction}
-                        variants={textSlideVariants}
-                        initial="enter"
-                        animate="center"
-                        exit="exit"
-                        transition={{ duration: 0.4, ease: "easeInOut" }}
-                      >
-                        <span className="text-xs font-bold text-brand-indigo uppercase tracking-wider">
-                          {activeService.shortDesc}
-                        </span>
-                        <h3 className="font-outfit text-xl font-bold text-slate-900 mt-1">
-                          {activeService.name}
-                        </h3>
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
+function SportCard({
+  service,
+  index,
+  isHovered,
+  onHover,
+  onLeave,
+}: {
+  service: Service;
+  index: number;
+  isHovered: boolean;
+  onHover: () => void;
+  onLeave: () => void;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const rotateX = useTransform(mouseY, [-100, 100], [8, -8]);
+  const rotateY = useTransform(mouseX, [-100, 100], [-8, 8]);
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left - rect.width / 2);
+    mouseY.set(e.clientY - rect.top - rect.height / 2);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+    onLeave();
+  };
+
+  const Icon = service.icon;
+
+  return (
+    <motion.div
+      ref={cardRef}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.5, delay: index * 0.08 }}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={onHover}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        rotateX,
+        rotateY,
+        transformStyle: "preserve-3d",
+        transformPerspective: 1000,
+      }}
+      className="group relative"
+    >
+      <Link href={service.href}>
+        <div
+          className={`relative h-full bg-white rounded-3xl border-2 ${service.borderColor} overflow-hidden transition-all duration-500 ${
+            isHovered
+              ? `shadow-2xl ${service.shadowColor} -translate-y-1`
+              : "shadow-md shadow-slate-200/50"
+          }`}
+        >
+          {/* Gradient overlay top */}
+          <div
+            className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${service.color}`}
+          />
+
+          {/* Floating emoji badge */}
+          <motion.div
+            className="absolute top-4 right-4 z-20"
+            animate={
+              isHovered ? { rotate: [0, -15, 15, 0], scale: 1.2 } : { rotate: 0, scale: 1 }
+            }
+            transition={{ duration: 0.5 }}
+          >
+            <div className="text-3xl drop-shadow-lg">{service.emoji}</div>
+          </motion.div>
+
+          {/* Image area */}
+          <div
+            className={`relative w-full aspect-[16/10] ${service.bgColor} overflow-hidden`}
+          >
+            <div className="absolute inset-0 opacity-30">
+              <div
+                className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-gradient-to-br ${service.color} blur-3xl transition-transform duration-700 ${
+                  isHovered ? "scale-125" : "scale-100"
+                }`}
+              />
+            </div>
+
+            <div
+              className={`absolute -bottom-6 -right-6 ${service.accentColor} opacity-10 transition-all duration-500 ${
+                isHovered ? "scale-110 rotate-12 opacity-20" : ""
+              }`}
+            >
+              <Icon className="w-40 h-40" />
+            </div>
+
+            <motion.div
+              className="absolute inset-0 flex items-center justify-center p-6"
+              animate={isHovered ? { scale: 1.08, y: -4 } : { scale: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              style={{ transform: "translateZ(40px)" }}
+            >
+              <div className="relative w-full h-full">
+                <Image
+                  src={service.image}
+                  alt={service.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="object-contain drop-shadow-xl"
+                />
+              </div>
+            </motion.div>
+
+            {service.featured && (
+              <div className="absolute top-4 left-4 z-20">
+                <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-yellow-400 text-yellow-900 text-[10px] font-black uppercase tracking-wider shadow-lg">
+                  <Trophy className="w-3 h-3" />
+                  Popular
                 </div>
               </div>
+            )}
+          </div>
 
-              {/* Right Column - Vertical Accordion List */}
-              <div className="lg:col-span-7 w-full">
-                {/* Desktop */}
-                <div className="hidden lg:block">
-                  {/* Counter */}
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                      Our Services
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">
-                      {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                      {String(services.length).padStart(2, "0")}
-                    </span>
-                  </div>
+          {/* Content */}
+          <div className="p-5 space-y-4">
+            <div className="flex items-start gap-3">
+              <div
+                className={`h-11 w-11 shrink-0 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center text-white shadow-lg transition-transform duration-300 ${
+                  isHovered ? "scale-110 -rotate-6" : ""
+                }`}
+              >
+                <Icon className="h-5 w-5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-outfit font-extrabold text-base text-slate-900 leading-tight">
+                  {service.name}
+                </h3>
+                <p
+                  className={`text-xs font-bold ${service.accentColor} mt-0.5`}
+                >
+                  {service.shortDesc}
+                </p>
+              </div>
+            </div>
 
-                  {/* Vertical Accordion List */}
-                  <div className="space-y-2">
-                    {services.map((service, index) => {
-                      const Icon = service.icon;
-                      const isActive = activeIndex === index;
+            <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
+              {service.desc}
+            </p>
 
-                      return (
-                        <motion.div
-                          key={service.id}
-                          onClick={() => {
-                            setDirection(index > activeIndex ? 1 : -1);
-                            setActiveIndex(index);
-                          }}
-                          initial={false}
-                          animate={{
-                            backgroundColor: isActive
-                              ? "#ffffff"
-                              : "rgba(255, 255, 255, 0)",
-                            borderColor: isActive
-                              ? "#4f46e5"
-                              : "rgba(226, 232, 240, 0.6)",
-                          }}
-                          transition={{ duration: 0.3 }}
-                          className={`w-full rounded-2xl border-2 cursor-pointer overflow-hidden ${
-                            isActive
-                              ? "shadow-[0_10px_25px_-8px_rgba(79,70,229,0.15)]"
-                              : "hover:bg-white/40"
-                          }`}
-                        >
-                          {/* Header row */}
-                          <div className="flex items-center gap-4 p-4">
-                            <div
-                              className={`h-11 w-11 rounded-xl border flex items-center justify-center shrink-0 transition-all ${
-                                isActive
-                                  ? "bg-indigo-50 border-indigo-100 text-brand-indigo"
-                                  : "bg-slate-100 border-slate-200 text-slate-500"
-                              }`}
-                            >
-                              <Icon className="h-5 w-5" />
-                            </div>
-
-                            <div className="flex-grow min-w-0 flex items-center justify-between gap-3">
-                              <h3
-                                className={`font-outfit font-bold text-base leading-tight transition-colors ${
-                                  isActive
-                                    ? "text-brand-indigo"
-                                    : "text-slate-900"
-                                }`}
-                              >
-                                {service.name}
-                              </h3>
-                              <span
-                                className={`text-xs font-medium whitespace-nowrap transition-colors ${
-                                  isActive ? "text-slate-500" : "text-slate-400"
-                                }`}
-                              >
-                                {service.shortDesc}
-                              </span>
-                            </div>
-                          </div>
-
-                          {/* Expanded content */}
-                          <AnimatePresence initial={false}>
-                            {isActive && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{
-                                  duration: 0.35,
-                                  ease: "easeInOut",
-                                }}
-                                className="overflow-hidden"
-                              >
-                                <div className="px-4 pb-4 pl-[76px]">
-                                  <p className="text-sm text-slate-600 leading-relaxed">
-                                    {service.desc}
-                                  </p>
-                                  <div className="pt-3">
-                                    <Link
-                                      href={service.href}
-                                      onClick={(e) => e.stopPropagation()}
-                                      className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-indigo hover:text-indigo-700 transition-colors"
-                                    >
-                                      Learn More{" "}
-                                      <ArrowRight className="h-4 w-4" />
-                                    </Link>
-                                  </div>
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-
-                  <p className="text-center text-xs text-slate-400 mt-4">
-                    {activeIndex < services.length - 1
-                      ? "Scroll to see next service â†“"
-                      : "Scroll to continue â†“"}
-                  </p>
+            {/* Stats row */}
+            <div
+              className={`grid grid-cols-3 gap-2 p-3 rounded-xl ${service.bgColor} border ${service.borderColor}`}
+            >
+              <div className="text-center">
+                <div
+                  className={`flex items-center justify-center gap-1 text-sm font-black ${service.accentColor}`}
+                >
+                  <Users className="w-3 h-3" />
+                  {service.stats.users}
                 </div>
-
-                {/* Mobile Accordions */}
-                <div className="block lg:hidden space-y-4">
-                  {services.map((item, index) => {
-                    const Icon = item.icon;
-                    const isActive = activeIndex === index;
-
-                    return (
-                      <div
-                        key={item.id}
-                        className={`bg-white border rounded-2xl overflow-hidden transition-all duration-300 ${
-                          isActive
-                            ? "border-brand-indigo/50 shadow-md"
-                            : "border-slate-200/60"
-                        }`}
-                      >
-                        <button
-                          onClick={() => setActiveIndex(isActive ? -1 : index)}
-                          className="w-full flex items-center justify-between p-5 text-left focus:outline-none"
-                        >
-                          <div className="flex items-center gap-4">
-                            <div
-                              className={`h-10 w-10 rounded-lg border flex items-center justify-center shrink-0 ${
-                                isActive
-                                  ? "bg-indigo-50 border-indigo-100 text-brand-indigo"
-                                  : "bg-slate-50 border-slate-200 text-slate-500"
-                              }`}
-                            >
-                              <Icon className="h-5 w-5" />
-                            </div>
-                            <div>
-                              <h3
-                                className={`font-outfit font-bold text-base ${
-                                  isActive
-                                    ? "text-brand-indigo"
-                                    : "text-slate-900"
-                                }`}
-                              >
-                                {item.name}
-                              </h3>
-                              <span className="text-[10px] text-slate-400 font-medium block mt-0.5">
-                                {item.shortDesc}
-                              </span>
-                            </div>
-                          </div>
-
-                          <svg
-                            className={`h-5 w-5 text-slate-400 transform transition-transform duration-300 ${
-                              isActive ? "rotate-180" : ""
-                            }`}
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M19 9l-7 7-7-7"
-                            />
-                          </svg>
-                        </button>
-
-                        <AnimatePresence initial={false}>
-                          {isActive && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              <div className="px-5 pb-6 border-t border-slate-100 pt-5 space-y-4">
-                                <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-50">
-                                  <Image
-                                    src={item.image}
-                                    alt={item.name}
-                                    fill
-                                    sizes="(max-width: 1024px) 100vw, 500px"
-                                    className="object-contain p-3"
-                                  />
-                                </div>
-
-                                <p className="text-sm text-slate-600 leading-relaxed">
-                                  {item.desc}
-                                </p>
-
-                                <div className="pt-2">
-                                  <Link
-                                    href={item.href}
-                                    className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-indigo"
-                                  >
-                                    Learn More{" "}
-                                    <ArrowRight className="h-4 w-4" />
-                                  </Link>
-                                </div>
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    );
-                  })}
+                <div className="text-[10px] text-slate-500 font-semibold mt-0.5">
+                  Users
                 </div>
+              </div>
+              <div className="text-center border-x border-slate-200/50">
+                <div
+                  className={`flex items-center justify-center gap-1 text-sm font-black ${service.accentColor}`}
+                >
+                  <Trophy className="w-3 h-3" />
+                  {service.stats.leagues}
+                </div>
+                <div className="text-[10px] text-slate-500 font-semibold mt-0.5">
+                  Leagues
+                </div>
+              </div>
+              <div className="text-center">
+                <div
+                  className={`flex items-center justify-center gap-1 text-sm font-black ${service.accentColor}`}
+                >
+                  <TrendingUp className="w-3 h-3" />
+                  {service.stats.contests}
+                </div>
+                <div className="text-[10px] text-slate-500 font-semibold mt-0.5">
+                  Contests
+                </div>
+              </div>
+            </div>
+
+            {/* CTA */}
+            <div className="flex items-center justify-between pt-1">
+              <span
+                className={`inline-flex items-center gap-1.5 text-sm font-bold ${service.accentColor} group-hover:gap-2.5 transition-all`}
+              >
+                Learn More
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+              <div
+                className={`h-8 w-8 rounded-full bg-gradient-to-br ${service.color} flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-lg ${
+                  isHovered ? "scale-100" : "scale-50"
+                }`}
+              >
+                <ArrowRight className="h-4 w-4 text-white" />
               </div>
             </div>
           </div>
+
+          {/* Shine effect */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl">
+            <div
+              className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/30 to-transparent transition-transform duration-1000"
+              style={{
+                transform: isHovered
+                  ? "translate(100%, 100%) rotate(45deg)"
+                  : "translate(-100%, -100%) rotate(45deg)",
+              }}
+            />
+          </div>
         </div>
-      </div>
-    </section>
+      </Link>
+    </motion.div>
   );
 }
