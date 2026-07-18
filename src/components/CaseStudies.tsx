@@ -506,13 +506,13 @@ export default function CaseStudiesGallery() {
         {/* Keyboard hint */}
         <div className="hidden md:flex items-center gap-3 mt-3 text-[10px] text-white/30">
           <span className="flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">←</kbd>
-            <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">→</kbd>
-            Navigate
+            {/* <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">←</kbd> */}
+            {/* <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">→</kbd> */}
+            {/* Navigate */}
           </span>
           <span className="flex items-center gap-1">
-            <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">Scroll</kbd>
-            On card
+            {/* <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">Scroll</kbd> */}
+            {/* On card */}
           </span>
         </div>
       </motion.div>
@@ -550,24 +550,24 @@ export default function CaseStudiesGallery() {
         </AnimatePresence>
 
         {/* Scroll indicator hint */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: isHoveringCard ? 0 : 1 }}
           transition={{ delay: 2 }}
           className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 pointer-events-none z-30"
-        >
-          <motion.svg
+        > */}
+          {/* <motion.svg
             animate={{ y: [0, 4, 0] }}
             transition={{ duration: 1.5, repeat: Infinity }}
             className="w-3 h-3 text-white/60"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </motion.svg>
-          <span className="text-[10px] text-white/60 font-medium">Scroll to explore</span>
-        </motion.div>
+          > */}
+            {/* <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" /> */}
+          {/* </motion.svg> */}
+          {/* <span className="text-[10px] text-white/60 font-medium">Scroll to explore</span> */}
+        {/* </motion.div> */}
       </div>
 
       {/* Progress bar */}
