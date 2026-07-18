@@ -171,6 +171,9 @@ export default async function Home() {
       <Features />
       <ServicesSection />
       <HowItWorks />
+      
+      
+      <CaseStudies />
       <Testimonials initialTestimonials={testimonials} />
       <SportFAQs
         faqs={faqItems}
@@ -178,7 +181,6 @@ export default async function Home() {
         badgeBg="bg-indigo-50 border-indigo-100/80 text-brand-indigo"
         bgClass="bg-brand-light border-y border-slate-200/50"
       />
-      <CaseStudies />
     </div>
   );
 }

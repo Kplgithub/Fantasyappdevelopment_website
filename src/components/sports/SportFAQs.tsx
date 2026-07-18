@@ -16,7 +16,7 @@ export default function SportFAQs({
   faqs,
   accentGradient,
   badgeBg,
-  bgClass = "bg-gradient-to-b from-slate-50/60 via-white to-slate-50/60"
+  bgClass = "bg-white"
 }: SportFAQsProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
