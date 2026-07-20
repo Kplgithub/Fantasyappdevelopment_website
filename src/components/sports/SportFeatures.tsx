@@ -39,8 +39,8 @@ export default function SportFeatures({
     displayedTab === "user"
       ? userFeatures
       : displayedTab === "admin"
-      ? adminFeatures
-      : advancedFeatures;
+        ? adminFeatures
+        : advancedFeatures;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -67,15 +67,14 @@ export default function SportFeatures({
 
   return (
     <section
-  className="pt-6 pb-10 md:pt-8 md:pb-12 bg-gradient-to-b from-white via-slate-50/40 to-white relative overflow-hidden border-b border-slate-200"
-  id="features"
->
+      className="pt-6 pb-10 md:pt-8 md:pb-12 bg-gradient-to-b from-white via-slate-50/40 to-white relative overflow-hidden border-b border-slate-200"
+      id="features"
+    >
       {/* Ambient blobs */}
       <div className="absolute top-[15%] left-[-10%] w-[450px] h-[450px] bg-brand-indigo/[0.06] rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-[15%] right-[-10%] w-[450px] h-[450px] bg-brand-cyan/[0.05] rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* ── Centered Header ── */}
         <div className="text-center max-w-4xl mx-auto mb-12">
           <span
@@ -94,7 +93,14 @@ export default function SportFeatures({
           </h2>
 
           <p className="text-slate-600 mt-5 leading-relaxed text-sm md:text-base max-w-3xl mx-auto">
-            A good fantasy cricket platform is one that is built around a combination of engaging user experience, along with administration and technological prowess. Fantasy cricket app development by us encompasses features such as those for users, administrators, and other advanced functions, which make gaming easier, facilitate management of the platform, ensure safety, and provide a smooth user experience on both web and mobile platforms.
+            A good fantasy cricket platform is one that is built on a
+            combination of engaging user experience, AI-driven player insights,
+            and administration and technological expertise. Our AI-powered
+            fantasy cricket app development services offer user, admin, and
+            other advanced features like AI-based analytics, personalized
+            recommendations, fraud detection, smart automation for easy gaming,
+            platform management, enhanced security, and a smooth user experience
+            across web and mobile platforms.
           </p>
         </div>
 
@@ -193,7 +199,6 @@ export default function SportFeatures({
           </div>
           <div className="flex-1 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
         </div>
-
       </div>
     </section>
   );

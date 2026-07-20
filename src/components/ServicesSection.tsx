@@ -4,7 +4,14 @@ import React, { useState, useRef } from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Sparkles, TrendingUp, Users, Trophy, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  Sparkles,
+  TrendingUp,
+  Users,
+  Trophy,
+  Zap,
+} from "lucide-react";
 import { GiCricketBat, GiHockey } from "react-icons/gi";
 import {
   FaFutbol,
@@ -118,9 +125,9 @@ export default function ServicesSection() {
 
   return (
     <section
-  id="services"
-  className="relative py-10 lg:py-14 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50"
->
+      id="services"
+      className="relative py-10 lg:py-14 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50"
+    >
       {/* Background decorations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
@@ -136,7 +143,7 @@ export default function ServicesSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
-       <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -164,8 +171,8 @@ export default function ServicesSection() {
               </span>
             </h2>
             <p className="mt-5 text-slate-600 text-base lg:text-lg leading-relaxed">
-              We make the best fantasy sports apps that help businesses grow,
-              keep users interested, and make money.
+              We make the AI-driven fantasy sports apps that help businesses
+              grow, keep users interested, and make money.
             </p>
           </motion.div>
         </div>
@@ -315,7 +322,9 @@ function SportCard({
           <motion.div
             className="absolute top-4 right-4 z-20"
             animate={
-              isHovered ? { rotate: [0, -15, 15, 0], scale: 1.2 } : { rotate: 0, scale: 1 }
+              isHovered
+                ? { rotate: [0, -15, 15, 0], scale: 1.2 }
+                : { rotate: 0, scale: 1 }
             }
             transition={{ duration: 0.5 }}
           >
