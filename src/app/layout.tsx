@@ -3,7 +3,7 @@ import { Outfit, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import ScrollToTop from "@/components/ScrollToTop"; 
+import ScrollToTop from "@/components/ScrollToTop";
 import LeadPopup from "@/components/LeadPopup";
 
 const outfit = Outfit({
@@ -24,7 +24,8 @@ export const metadata: Metadata = {
     canonical: "./",
   },
   title: "FantasyApp - Premium Fantasy Sports Solutions",
-  description: "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
+  description:
+    "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
   icons: {
     icon: "/fantasy-icon.webp",
     shortcut: "/fantasy-icon.webp",
@@ -32,7 +33,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "FantasyApp - Premium Fantasy Sports Solutions",
-    description: "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
+    description:
+      "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
     url: "https://fantasyappdevelopment.com",
     siteName: "FantasyApp Solutions",
     locale: "en_US",
@@ -49,7 +51,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "FantasyApp - Premium Fantasy Sports Solutions",
-    description: "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
+    description:
+      "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
     images: ["/fantasy-logo.webp"],
   },
   robots: {
@@ -63,6 +66,11 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
+    },
+  },
+  verification: {
+    other: {
+      "msvalidate.01": "EFF75432DC8C9540B8ED40391E7A7F73",
     },
   },
 };

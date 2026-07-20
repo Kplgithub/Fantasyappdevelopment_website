@@ -1,0 +1,17 @@
+# Fantasy App Development
+
+> We design and develop premium, enterprise-grade custom fantasy sports applications for cricket, football, basketball, and more. Helping startups and enterprises launch fully scalable fantasy platforms.
+
+## Core Pages
+- [Homepage](https://fantasyappdevelopment.com/) - Overview of our custom fantasy sports app development services, key features, and platforms.
+- [Contact & Inquiry](https://fantasyappdevelopment.com/contact) - Get a free quote, request a demo, or contact our sales team.
+- [All Blogs](https://fantasyappdevelopment.com/blogs) - Industry insights, development guides, and trends in fantasy sports app development.
+- [About Us](https://fantasyappdevelopment.com/about-us) - Learn about our mission, team of fantasy sports developers, and expertise.
+- [Portfolio](https://fantasyappdevelopment.com/portfolio) - Case studies and details of successfully delivered fantasy app projects.
+
+## Services
+- [Fantasy Cricket App Development](https://fantasyappdevelopment.com/services/fantasy-cricket-app-development) - Features and customization for season-long and daily fantasy cricket platforms.
+- [Fantasy Football App Development](https://fantasyappdevelopment.com/services/fantasy-football-app-development) - Robust fantasy soccer/football platforms with real-time stats integration.
+- [Fantasy Basketball App Development](https://fantasyappdevelopment.com/services/fantasy-basketball-app-development) - Engage fans with season-long, daily draft, and interactive basketball fantasy apps.
+- [Fantasy Hockey App Development](https://fantasyappdevelopment.com/services/fantasy-hockey-app-development) - Scalable and feature-rich fantasy hockey applications.
+- [Fantasy Baseball App Development](https://fantasyappdevelopment.com/services/fantasy-baseball-app-development) - Dynamic MLB/Baseball fantasy app platforms.

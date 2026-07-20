@@ -1,34 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: "spring" as const,
-        stiffness: 100,
-        damping: 15,
-      },
-    },
-  };
 
   return (
     <section className="relative pt-6 pb-10 md:pt-16 md:pb-12 bg-gradient-to-b from-slate-100/90 via-slate-50/60 to-white overflow-hidden border-b border-slate-100">
@@ -41,42 +18,21 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           {/* Left Content */}
-          <motion.div
-            className="lg:col-span-6 space-y-8 text-center lg:text-left"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            {/* <motion.div
-              variants={itemVariants}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50/80 border border-indigo-100/80 text-xs font-semibold text-brand-indigo"
-            >
-              <Sparkles className="h-3.5 w-3.5" /> Next-Level Fantasy Sports Platform
-            </motion.div> */}
-
-            <motion.h1
-              variants={itemVariants}
-              className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-slate-900"
-            >
+          <div className="lg:col-span-6 space-y-8 text-center lg:text-left">
+            <h1 className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-slate-900">
               Fantasy Sports App Development Company
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              variants={itemVariants}
-              className="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal"
-            >
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
               We create a top-quality AI-based fantasy sports app with great
               features, live sports updates, safe payment options, and a
               flexible design. At Fantasy App Development, we focus on
               developing custom fantasy sports platforms for new businesses,
               sports companies, game developers, and large organizations to join
               the growing fantasy sports market with ease.
-            </motion.p>
+            </p>
 
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4"
-            >
+            <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
               <Link
                 href="/contact"
                 className="px-8 py-4 rounded-full text-base font-semibold text-white bg-brand-indigo hover:bg-indigo-700 hover:scale-[1.02] shadow-[0_10px_25px_rgba(16,120,248,0.2)] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
@@ -97,13 +53,10 @@ export default function Hero() {
                 </svg>
                 Chat on WhatsApp
               </a>
-            </motion.div>
+            </div>
 
             {/* Stats Counters */}
-            <motion.div
-              variants={itemVariants}
-              className="grid grid-cols-3 gap-8 pt-8 border-t border-slate-200/80 max-w-md mx-auto lg:mx-0"
-            >
+            <div className="grid grid-cols-3 gap-8 pt-8 border-t border-slate-200/80 max-w-md mx-auto lg:mx-0">
               <div>
                 <div className="font-outfit text-3xl font-extrabold text-slate-900">
                   200+
@@ -128,8 +81,8 @@ export default function Hero() {
                   Core Experts
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right Premium Sports Image */}
           <motion.div
