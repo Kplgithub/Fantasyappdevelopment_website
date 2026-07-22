@@ -5,14 +5,22 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { TrendingUp, Cpu, Globe } from "lucide-react";
 
+import { BenefitItem } from "@/types/sports";
+
 interface BenefitsSectionProps {
   accentGradient: string;
   badgeBg: string;
+  benefits?: {
+    title: string | React.ReactNode;
+    subtitle: string;
+    items: BenefitItem[];
+  };
 }
 
 export default function BenefitsSection({
   accentGradient,
   badgeBg,
+  benefits,
 }: BenefitsSectionProps) {
   const leftColRef = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -97,7 +105,7 @@ export default function BenefitsSection({
     };
   }, []);
 
-  const benefitCards = [
+  const defaultBenefitCards = [
     {
       num: "01",
       title: "Profitable Market Entry",
@@ -124,6 +132,34 @@ export default function BenefitsSection({
     },
   ];
 
+  const hasCustomBenefits = benefits && benefits.items && benefits.items.length > 0;
+
+  const benefitCards = hasCustomBenefits
+    ? benefits.items.map((item, idx) => {
+        const icons = [TrendingUp, Cpu, Globe];
+        return {
+          num: item.num,
+          title: item.title,
+          desc: item.desc,
+          icon: icons[idx] || TrendingUp,
+          glow: "from-brand-indigo/10 to-transparent",
+          image: item.image,
+        };
+      })
+    : defaultBenefitCards;
+
+  const sectionTitle = hasCustomBenefits ? (
+    benefits.title
+  ) : (
+    <>
+      Benefits of <span className="text-brand-indigo">Fantasy Cricket</span> App Development
+    </>
+  );
+
+  const sectionSubtitle = hasCustomBenefits
+    ? benefits.subtitle
+    : "Learn how leveraging the huge popularity of cricket games can create an extremely profitable business model with various monetization channels and high fan engagement.";
+
   return (
     <section className="py-16 md:py-20 bg-gradient-to-br from-indigo-50/30 via-white to-blue-50/20 relative overflow-hidden border-b border-slate-100">
       <div className="absolute top-[-10%] right-[-5%] w-[400px] h-[400px] bg-brand-indigo/5 rounded-full blur-[100px] pointer-events-none" />
@@ -135,12 +171,10 @@ export default function BenefitsSection({
           {/* Left Column */}
           <div ref={leftColRef} className="lg:col-span-5 space-y-6">
             <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Benefits of{" "}
-              <span className="text-brand-indigo">Fantasy Cricket</span>{" "}
-              App Development
+              {sectionTitle}
             </h2>
             <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-              Learn how leveraging the huge popularity of cricket games can create an extremely profitable business model with various monetization channels and high fan engagement.
+              {sectionSubtitle}
             </p>
 
             <div className="pt-4 space-y-3">
@@ -156,7 +190,7 @@ export default function BenefitsSection({
                     </div>
                     <div>
                       <h4 className="font-outfit text-sm font-bold text-slate-900">{b.title}</h4>
-                      <p className="text-xs text-slate-500">Phase {b.num} Advantage</p>
+                      {/* <p className="text-xs text-slate-500">Phase {b.num} Advantage</p> */}
                     </div>
                   </div>
                 );

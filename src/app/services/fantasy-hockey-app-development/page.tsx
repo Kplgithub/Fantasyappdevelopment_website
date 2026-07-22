@@ -58,6 +58,8 @@ export default function FantasyHockeyDevelopmentPage() {
       <SolutionsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        config={cfg.solutions}
       />
 
       <GameFormats

@@ -42,9 +42,10 @@ export default function FantasyFootballDevelopmentPage() {
       <BenefitsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        benefits={cfg.benefits}
       />
 
-      <CloneAppSection />
+      <CloneAppSection config={cfg.cloneApp} />
 
       <SportFeatures
         sportName={cfg.name}
@@ -53,11 +54,16 @@ export default function FantasyFootballDevelopmentPage() {
         advancedFeatures={cfg.features.advanced}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        title={cfg.features.title}
+        description={cfg.features.description}
+        advancedTabLabel={cfg.features.advancedTabLabel}
       />
 
       <SolutionsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        config={cfg.solutions}
       />
 
       <GameFormats
