@@ -75,6 +75,7 @@ export default function FantasyCricketDevelopmentPage() {
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
         sportName={cfg.name}
+        description={cfg.processDescription}
         title={
           <>
             Fantasy Cricket App{" "}
@@ -99,6 +100,8 @@ export default function FantasyCricketDevelopmentPage() {
       <WhyChooseSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        config={cfg.whyChoose}
       />
 
       <SportFAQs

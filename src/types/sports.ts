@@ -57,6 +57,15 @@ export interface SolutionsConfig {
   items?: SolutionItem[];
 }
 
+export interface WhyChooseConfig {
+  badgeText?: string;
+  title?: string | React.ReactNode;
+  description?: string | React.ReactNode;
+  paragraphs?: string[];
+  pillars?: { title: string; desc: string }[];
+  metrics?: { value: string; label: string; desc: string; iconName?: string }[];
+}
+
 export interface SportConfig {
   id: string;
   name: string;
@@ -80,6 +89,8 @@ export interface SportConfig {
   formats: GameFormat[];
   monetization: Feature[];
   process: { title: string; description: string }[];
+  processTitle?: string | React.ReactNode;
+  processDescription?: string | React.ReactNode;
   techStack: { category: string; items: string[] }[];
   faqs: FAQItem[];
   benefits?: {
@@ -89,4 +100,5 @@ export interface SportConfig {
   };
   cloneApp?: CloneAppConfig;
   solutions?: SolutionsConfig;
+  whyChoose?: WhyChooseConfig;
 }

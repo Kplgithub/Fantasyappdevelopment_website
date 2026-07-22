@@ -52,6 +52,7 @@ interface DevProcessProps {
   badgeBg: string;
   sportName?: string;
   title?: React.ReactNode;
+  description?: React.ReactNode;
 }
 
 const stepIcons = [
@@ -572,6 +573,7 @@ export default function DevProcess({
   process,
   sportName = "Sports",
   title,
+  description,
 }: DevProcessProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -636,8 +638,10 @@ export default function DevProcess({
               title
             ) : (
               <>
-                We build your{" "}
-                <span className="text-[#FF6B35]">{sportName} app</span>
+                Fantasy {sportName} App{" "}
+                <span className="text-[#FF6B35]">
+                  Development Process
+                </span>
               </>
             )}
           </motion.h2>
@@ -648,9 +652,11 @@ export default function DevProcess({
             transition={{ duration: 0.7, delay: 0.3 }}
             className="text-white/50 text-base md:text-lg leading-relaxed max-w-2xl mx-auto"
           >
-            Our AI-based fantasy sports app development process covers planning,
-            UI/UX design, development, deployment, and ongoing support for
-            seamless performance.
+            {description ? (
+              description
+            ) : (
+              `Our AI-based fantasy ${sportName ? sportName.toLowerCase() : "sports"} app development process covers planning, UI/UX design, development, deployment, and ongoing support for seamless performance.`
+            )}
           </motion.p>
 
           {/* Human tags */}

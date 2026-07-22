@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/blogs",
     "/portfolio",
     "/services/fantasy-cricket-app-development",
+    "/services/fantasy-football-app-development",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     // Modern SEO standard: Use a fixed deployment date for static files, not the renovated request date.
@@ -31,12 +32,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       if (resJson.status && Array.isArray(resJson.data)) {
         // Filter out drafts (status != 'checked') and entries without a valid pageTitle to prevent 404s
         const activeBlogs = resJson.data.filter(
-          (blog: any) => blog && blog.pageTitle && blog.status === "checked"
+          (blog: any) => blog && blog.pageTitle && blog.status === "checked",
         );
 
         blogRoutes = activeBlogs.map((blog: any) => ({
           url: `${baseUrl}/blogs/${blog.pageTitle}`,
-          lastModified: new Date(blog.updatedAt || blog.createdAt || new Date()),
+          lastModified: new Date(
+            blog.updatedAt || blog.createdAt || new Date(),
+          ),
           changeFrequency: "weekly",
           priority: 0.6,
         }));

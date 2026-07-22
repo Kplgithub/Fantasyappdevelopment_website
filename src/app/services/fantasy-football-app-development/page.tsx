@@ -83,6 +83,15 @@ export default function FantasyFootballDevelopmentPage() {
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
         sportName={cfg.name}
+        description={cfg.processDescription}
+        title={
+          <>
+            Fantasy Football App{" "}
+            <span className="text-[#FF6B35]">
+              Development Process
+            </span>
+          </>
+        }
       />
 
       <TechStack
@@ -91,14 +100,16 @@ export default function FantasyFootballDevelopmentPage() {
         badgeBg={cfg.badgeBg}
       />
 
-      <TournamentsSection
+      {/* <TournamentsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
-      />
+      /> */}
 
       <WhyChooseSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        config={cfg.whyChoose}
       />
 
       <SportFAQs

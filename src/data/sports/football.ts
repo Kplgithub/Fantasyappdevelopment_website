@@ -184,41 +184,49 @@ export const footballConfig: SportConfig = {
   ],
   process: [
     {
-      title: "Requirement Scoping",
+      title: "Discovery & Requirement Analysis",
       description:
-        "Establish project parameters, analyze target audiences, decide on features list, and draft development timelines.",
+        "We start by learning your business goals, who you want to reach, how you'll make money, your rivals, and what you need technically. This step helps decide the project plan, features, and tools before building starts.",
     },
     {
-      title: "Stunning UI/UX Wireframing",
+      title: "UI/UX Design",
       description:
-        "Formulate user journeys, screen wireframes, custom visual styles, and responsive layouts for draft rooms.",
+        "Our designers make easy-to-follow paths for users, basic layouts, and interactive screens that make it simple to form teams, join games, handle money, and watch football live, giving a good user feeling on all devices.",
     },
     {
-      title: "Robust Core Development",
+      title: "App Development",
       description:
-        "Design modular code logic, reliable database tables, robust transaction engines, and secure login modules.",
+        "Our skilled developers create safe, adaptable, and fast fantasy football apps using new tools. Main parts include logging in, managing contests, handling payments, showing rankings, sending alerts, reviewing data, and updating football information right away.",
     },
     {
-      title: "Sports Feed Integration",
+      title: "Football API Integration",
       description:
-        "Embed live statistics API webhooks, dynamic SMS services, secure payment processors, and push notification modules.",
+        "We integrate trusted football APIs to provide live scores, player stats, game schedules, team standings, team details, and fantasy score figures. Other connections are for payment systems, text message services, email alerts, and outside data analysis tools.",
     },
     {
-      title: "Exhaustive Quality Checks",
+      title: "AI Model Integration",
       description:
-        "Execute unit tests, vulnerability checks, load testing, and edge case simulations for flawless execution.",
+        "Our smart technology experts add smart functions like an AI Team Creator, an AI Game Forecaster, predicting how well players will do, suggesting suitable contests, spotting fake activity, help from a chat robot, and using data to guess future events to make fantasy football platforms more clever and interesting.",
     },
     {
-      title: "Launch & Store Submission",
+      title: "Quality Assurance & Testing",
       description:
-        "Publish your customized, responsive fantasy football platform on the Google Play Store, iOS App Store, and web hosting.",
+        "Before we release it, every module is thoroughly tested for how well it works, its safety, if it works with other things, how easy it is to use, and how fast it runs. We make sure your app works well when many people are using it and gives a good game experience on Android, iOS, and web.",
     },
     {
-      title: "Continuous Support & Upgrades",
+      title: "Deployment & Launch",
       description:
-        "Deliver system patches, database optimizations, visual adjustments, and security standard updates.",
+        "After we finish testing, we deploy your fantasy football app on cloud computers, web places, the Google Play Store, and the Apple App Store. Our process of putting it live focuses on safety, making it run the best, and releasing it without problems.",
+    },
+    {
+      title: "Ongoing Support & Maintenance",
+      description:
+        "We keep working with you after we release it by watching it all the time, adding new features, updating its safety, fixing problems, making AI better, and giving technical help. We help your fantasy football app grow as users expect and as the business changes.",
     },
   ],
+  processTitle: "Fantasy Football App Development Process",
+  processDescription:
+    "Our tested Fantasy Football App Development Process uses expert knowledge, flexible methods, and smart new ideas to build safe, growing, and full-featured fantasy sports platforms. From the start to after launch help, every step is done carefully to make sure your app achieves business aims and what users expect.",
   techStack: [
     {
       category: "Frontend Mobile Client",
@@ -244,29 +252,49 @@ export const footballConfig: SportConfig = {
   ],
   faqs: [
     {
-      question: "What is the cost of developing a Fantasy Football app?",
+      question: "How much does it cost to develop a Fantasy Football App?",
       answer:
-        "The development cost typically ranges between $15,000 and $55,000 depending on features (like live draft rooms, AI assistants, and coverage of global leagues). Contact our sales specialists for a detailed cost breakdown.",
+        "The cost of developing a Fantasy Football App usually falls between $10,000 and $50,000. The price varies based on the features you want, the complexity of the platform, whether you need AI, third-party API integrations, support for different devices, and how much customization you need. Please contact us for a specific project estimate.",
     },
     {
-      question: "Which football leagues can be covered in the app?",
+      question: "How long does it take to develop a Fantasy Football App?",
       answer:
-        "We support integrations for any professional football tournament worldwide, including the English Premier League (EPL), UEFA Champions League, La Liga, Serie A, Major League Soccer (MLS), Indian Super League (ISL), and FIFA tournaments.",
+        "Developing a typical fantasy football app usually takes about 8 to 20 weeks. The exact time depends on how complex the project is, the custom features you want, the AI capabilities needed, the integrations required, and the testing involved.",
     },
     {
-      question: "How do you handle real-time soccer stats and scoring?",
+      question: "Can you create an app like Fantasy Premier League?",
       answer:
-        "We integrate professional sports API feeds like Opta, Sportradar, or EntitySport. These APIs feed raw match details directly into our point calculation module to update manager scores within seconds.",
+        "Yes, we can create fully customized fantasy football platforms inspired by popular apps like Fantasy Premier League, Sorare, Sleeper, and FanTeam. We will also include your branding, features, scoring system, and business model.",
     },
     {
-      question: "Can we configure custom scoring matrices?",
+      question: "Can AI be used in a fantasy football app?",
       answer:
-        "Absolutely. You can customize points assigned for goals, assists, clean sheets, yellow cards, shots on target, key passes, blocks, or penalty saves from the admin panel.",
+        "Yes, we can create AI-powered fantasy football apps that offer team recommendations, predict player performance, suggest contests, detect fraud, provide AI chat assistants, and offer personalized user experiences.",
     },
     {
-      question: "Is the application scalable during high-traffic matchdays?",
+      question: "Do you offer White Label Fantasy Football Software?",
       answer:
-        "Yes. Our platforms utilize containerized AWS microservices and Redis caching. This structure allows the database to easily support millions of concurrent connections at match kick-off.",
+        "Yes. We provide customizable White Label Fantasy Football Software that helps businesses start quickly with their own branding, scoring system, contest formats, and ways to make money.",
+    },
+    {
+      question: "Which payment gateways do you support?",
+      answer:
+        "We support safe payment gateway options like Razorpay, Stripe, PayPal, PayU, Cashfree, PhonePe, Google Pay, UPI, and other local payment providers based on what your business needs.",
+    },
+    {
+      question: "Do you provide post-launch maintenance and support?",
+      answer:
+        "Yes. Our maintenance services include improving performance, updating security, fixing bugs, adding features, enhancing AI models, monitoring servers, and providing ongoing technical support.",
+    },
+    {
+      question: "Can you create fantasy football apps for Android and iOS?",
+      answer:
+        "Yes. We develop native and cross-platform fantasy football apps for Android, iOS, and web platforms, ensuring a smooth user experience on all devices.",
+    },
+    {
+      question: "Can I customize the fantasy scoring system?",
+      answer:
+        "Yes. We create fully customizable fantasy football platforms where you can set scoring rules, player points, contest formats, league structures, bonus points, and reward systems based on your business model.",
     },
   ],
   benefits: {
@@ -420,6 +448,15 @@ export const footballConfig: SportConfig = {
           "Business Intelligence",
         ],
       },
+    ],
+  },
+  whyChoose: {
+    badgeText: "Why Choose Us",
+    title: "Why Choose Fantasy App Development?",
+    paragraphs: [
+      "Choosing the right company to develop your fantasy football app is important for creating a secure, scalable, and profitable fantasy sports platform. At Fantasy App Development, we use our industry knowledge, modern technology, and AI innovation to create effective fantasy football solutions that meet your business needs. Whether you are a new startup or a large business expanding your digital sports offerings, our team offers complete Fantasy Football App Development Services that help you grow and engage your users.",
+      "Our skilled developers focus on Custom Fantasy Football App Development, White Label Fantasy Football Software, and high-quality Fantasy Football Software Development. We create platforms with many features, including real-time football data, AI suggestions for teams, smart contest management, secure payment systems, and cloud infrastructure that can handle millions of users during big football events.",
+      "We take care of every part of the development process, from analyzing your business and designing the user experience to development, testing, launching, and ongoing maintenance. We prioritize quality, security, and performance. By using AI analytics, scalable designs, and flexible development methods, we help businesses create advanced fantasy football platforms that improve user retention, increase recurring revenue, and remain competitive in the fast-changing fantasy sports market.",
     ],
   },
 };
