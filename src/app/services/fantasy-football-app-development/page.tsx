@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Fantasy Football App Development | Fantasy Football App Developer",
   description: "Develop a scalable fantasy football application with Fantasy App Development. We provide custom and ESPN-like fantasy football app development services.",
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
 };
@@ -66,17 +66,17 @@ export default function FantasyFootballDevelopmentPage() {
         config={cfg.solutions}
       />
 
-      <GameFormats
+      {/* <GameFormats
         formats={cfg.formats}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
-      />
+      /> */}
 
-      <MonetizationModels
+      {/* <MonetizationModels
         monetization={cfg.monetization}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
-      />
+      /> */}
 
       <DevProcess
         process={cfg.process}

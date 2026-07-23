@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default function Hero() {
-
   return (
     <section className="relative pt-6 pb-10 md:pt-16 md:pb-12 bg-gradient-to-b from-slate-100/90 via-slate-50/60 to-white overflow-hidden border-b border-slate-100">
       {/* Stripe-like subtle background grid layout and mesh gradients */}
@@ -67,7 +66,7 @@ export default function Hero() {
               </div>
               <div>
                 <div className="font-outfit text-3xl font-extrabold text-slate-900">
-                  130+
+                  190+
                 </div>
                 <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1.5">
                   Successful Projects
