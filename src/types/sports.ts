@@ -15,6 +15,57 @@ export interface FAQItem {
   answer: string;
 }
 
+export interface BenefitItem {
+  num: string;
+  title: string;
+  desc: string;
+  image: string;
+}
+
+export interface CloneItem {
+  title: string;
+  brand: string;
+  desc: string;
+  icon?: any;
+  iconName?: string;
+  glowColor?: string;
+  accentBorder?: string;
+  accentBg?: string;
+  bulletColor?: string;
+  badgeText?: string;
+  features: string[];
+}
+
+export interface CloneAppConfig {
+  badgeText?: string;
+  title?: string | React.ReactNode;
+  description?: string | React.ReactNode;
+  clones?: CloneItem[];
+}
+
+export interface SolutionItem {
+  title: string;
+  desc: string;
+  iconName: string;
+  highlights: string[];
+}
+
+export interface SolutionsConfig {
+  badgeText?: string;
+  title?: string | React.ReactNode;
+  description?: string | React.ReactNode;
+  items?: SolutionItem[];
+}
+
+export interface WhyChooseConfig {
+  badgeText?: string;
+  title?: string | React.ReactNode;
+  description?: string | React.ReactNode;
+  paragraphs?: string[];
+  pillars?: { title: string; desc: string }[];
+  metrics?: { value: string; label: string; desc: string; iconName?: string }[];
+}
+
 export interface SportConfig {
   id: string;
   name: string;
@@ -31,10 +82,23 @@ export interface SportConfig {
     user: Feature[];
     admin: Feature[];
     advanced?: Feature[];
+    title?: string | React.ReactNode;
+    description?: string | React.ReactNode;
+    advancedTabLabel?: string;
   };
   formats: GameFormat[];
   monetization: Feature[];
   process: { title: string; description: string }[];
+  processTitle?: string | React.ReactNode;
+  processDescription?: string | React.ReactNode;
   techStack: { category: string; items: string[] }[];
   faqs: FAQItem[];
+  benefits?: {
+    title: string | React.ReactNode;
+    subtitle: string;
+    items: BenefitItem[];
+  };
+  cloneApp?: CloneAppConfig;
+  solutions?: SolutionsConfig;
+  whyChoose?: WhyChooseConfig;
 }

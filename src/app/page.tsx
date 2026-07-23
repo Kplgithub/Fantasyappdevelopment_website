@@ -14,13 +14,15 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Fantasy Sports App Development Company | Fantasy App Developer",
-  description: "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
+  description:
+    "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
   alternates: {
     canonical: "https://fantasyappdevelopment.com/",
   },
   openGraph: {
     title: "Fantasy Sports App Development Company | Fantasy App Developer",
-    description: "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
+    description:
+      "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
     url: "https://fantasyappdevelopment.com/",
     type: "website",
     images: [
@@ -35,7 +37,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Fantasy Sports App Development Company | Fantasy App Developer",
-    description: "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
+    description:
+      "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
     images: ["/fantasy-logo.webp"],
   },
 };
@@ -60,91 +63,160 @@ export default async function Home() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": "https://fantasyappdevelopment.com/#organization",
-        "name": "Fantasy App Development",
-        "url": "https://fantasyappdevelopment.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://fantasyappdevelopment.com/fantasy-logo.webp",
-          "caption": "Fantasy App Development Logo"
+        "@type": "LocalBusiness",
+        "@id": "https://fantasyappdevelopment.com/#localbusiness",
+        name: "Fantasy App Development",
+        image: "https://fantasyappdevelopment.com/hero_section_img.png",
+        url: "https://fantasyappdevelopment.com/",
+        telephone: "+91-9571999427",
+        areaServed: "Worldwide",
+        availableLanguage: ["en", "hi"],
+        priceRange: "0",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura",
+          addressLocality: "Jaipur",
+          postalCode: "302021",
+          addressCountry: "IN",
         },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+91-9571999427",
-          "contactType": "sales",
-          "areaServed": "Worldwide",
-          "availableLanguage": ["en", "Hindi"]
-        }
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 26.902983,
+          longitude: 75.752905,
+        },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "00:00",
+          closes: "23:59",
+        },
       },
       {
-        "@type": "WebSite",
-        "@id": "https://fantasyappdevelopment.com/#website",
-        "url": "https://fantasyappdevelopment.com",
-        "name": "Fantasy App Development",
-        "publisher": {
-          "@id": "https://fantasyappdevelopment.com/#organization"
-        }
-      }
-    ]
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "How much does fantasy sports app development cost?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "The cost depends on the features, the sports it supports, how complicated the platform is, any integrations needed, and how much customization is required. Projects can vary from simple MVP solutions to complex fantasy sports systems for large businesses.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How long does development take?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Most fantasy sports applications require between 8 and 20 weeks, depending on the project scope.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Do you provide white label fantasy sports solutions?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. We offer ready-to-launch white label solutions that can be customized according to your brand requirements.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can you build a platform similar to leading fantasy sports apps?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. We develop custom fantasy sports apps with unique branding, advanced functionality, and scalable architecture tailored to your business goals.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Do you provide post-launch support?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. We offer maintenance, updates, security monitoring, and technical support after launch.",
+            },
+          },
+        ],
+      },
+    ],
   };
 
   const processSteps = [
     {
       title: "Business Analysis",
-      description: "We understand your target audience, sports categories, monetization strategy, and project goals."
+      description:
+        "We understand your target audience, sports categories, monetization strategy, and project goals.",
     },
     {
       title: "Product Planning",
-      description: "Our team creates a detailed roadmap including features, user journeys, and platform architecture."
+      description:
+        "Our team creates a detailed roadmap including features, user journeys, and platform architecture.",
     },
     {
       title: "UI/UX Design",
-      description: "We design intuitive user experiences that encourage participation and improve retention."
+      description:
+        "We design intuitive user experiences that encourage participation and improve retention.",
     },
     {
       title: "Development",
-      description: "Our developers build secure, scalable, and high-performance applications for web and mobile platforms."
+      description:
+        "Our developers build secure, scalable, and high-performance applications for web and mobile platforms.",
     },
     {
       title: "API Integration",
-      description: "We integrate reliable sports data providers for real-time match updates and scoring."
+      description:
+        "We integrate reliable sports data providers for real-time match updates and scoring.",
     },
     {
       title: "Testing",
-      description: "Every feature undergoes extensive testing to ensure smooth performance and security."
+      description:
+        "Every feature undergoes extensive testing to ensure smooth performance and security.",
     },
     {
       title: "Launch",
-      description: "We deploy your platform and ensure everything runs seamlessly."
+      description:
+        "We deploy your platform and ensure everything runs seamlessly.",
     },
     {
       title: "Ongoing Support",
-      description: "Our team provides maintenance, updates, and feature enhancements after launch."
-    }
+      description:
+        "Our team provides maintenance, updates, and feature enhancements after launch.",
+    },
   ];
 
   const faqItems = [
     {
       question: "How much does fantasy sports app development cost?",
-      answer: "The cost depends on the features, the sports it supports, how complicated the platform is, any integrations needed, and how much customization is required. Projects can vary from simple MVP solutions to complex fantasy sports systems for large businesses."
+      answer:
+        "The cost depends on the features, the sports it supports, how complicated the platform is, any integrations needed, and how much customization is required. Projects can vary from simple MVP solutions to complex fantasy sports systems for large businesses.",
     },
     {
       question: "How long does development take?",
-      answer: "Most fantasy sports applications require between 8 and 20 weeks, depending on the project scope."
+      answer:
+        "Most fantasy sports applications require between 8 and 20 weeks, depending on the project scope.",
     },
     {
       question: "Do you provide white label fantasy sports solutions?",
-      answer: "Yes. We offer ready-to-launch white label solutions that can be customized according to your brand requirements."
+      answer:
+        "Yes. We offer ready-to-launch white label solutions that can be customized according to your brand requirements.",
     },
     {
-      question: "Can you build a platform similar to leading fantasy sports apps?",
-      answer: "Yes. We develop custom fantasy sports apps with unique branding, advanced functionality, and scalable architecture tailored to your business goals."
+      question:
+        "Can you build a platform similar to leading fantasy sports apps?",
+      answer:
+        "Yes. We develop custom fantasy sports apps with unique branding, advanced functionality, and scalable architecture tailored to your business goals.",
     },
     {
       question: "Do you provide post-launch support?",
-      answer: "Yes. We offer maintenance, updates, security monitoring, and technical support after launch."
-    }
+      answer:
+        "Yes. We offer maintenance, updates, security monitoring, and technical support after launch.",
+    },
   ];
 
   return (
@@ -162,17 +234,14 @@ export default async function Home() {
         title={
           <>
             Fantasy Sports App{" "}
-            <span className="text-[#FF6B35]">
-              Development Process
-            </span>
+            <span className="text-[#FF6B35]">Development Process</span>
           </>
         }
       />
       <Features />
       <ServicesSection />
       <HowItWorks />
-      
-      
+
       <CaseStudies />
       <Testimonials initialTestimonials={testimonials} />
       <SportFAQs

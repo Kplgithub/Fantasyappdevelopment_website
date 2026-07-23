@@ -29,6 +29,7 @@ export function ContactFormFields({
 });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
+  const [interacted, setInteracted] = useState(false);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const isFooter = variant === "footer";
@@ -91,6 +92,29 @@ export function ContactFormFields({
 
   if (!validateForm()) return;
 
+  if (!interacted) {
+    setInteracted(true);
+    setIsLoading(true);
+    let attempts = 0;
+    const interval = setInterval(async () => {
+      attempts++;
+      if (recaptchaRef.current) {
+        clearInterval(interval);
+        try {
+          await recaptchaRef.current.execute();
+        } catch (error) {
+          console.error(error);
+          setIsLoading(false);
+        }
+      } else if (attempts > 30) { // 3 seconds timeout
+        clearInterval(interval);
+        setIsLoading(false);
+        setErrors({ submit: "Verification service failed to load. Please try again." });
+      }
+    }, 100);
+    return;
+  }
+
   try {
     await recaptchaRef.current?.execute();
   } catch (error) {
@@ -143,7 +167,13 @@ export function ContactFormFields({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form
+      onSubmit={handleSubmit}
+      onFocus={() => setInteracted(true)}
+      onMouseEnter={() => setInteracted(true)}
+      onTouchStart={() => setInteracted(true)}
+      className="space-y-4"
+    >
       {errors.submit && (
         <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-300/30 text-xs font-semibold text-rose-600">
           {errors.submit}
@@ -214,6 +244,7 @@ export function ContactFormFields({
 
 <div>
   <label
+    htmlFor="subject"
     className={`block font-medium text-slate-700 ${
       isFooter ? "text-xs" : "text-sm"
     } mb-1.5`}
@@ -305,14 +336,16 @@ export function ContactFormFields({
         </div>
       )}
       
-      <ReCAPTCHA
-        ref={recaptchaRef}
-        sitekey="6LfFkkwtAAAAAOz1Xf7colWKlRDUHqqSe16bZtdQ"
-        onChange={onRecaptchaChange}
-        onExpired={onRecaptchaExpired}
-        size="invisible"
-        badge={recaptchaBadge}
-      />
+      {interacted && (
+        <ReCAPTCHA
+          ref={recaptchaRef}
+          sitekey="6LfFkkwtAAAAAOz1Xf7colWKlRDUHqqSe16bZtdQ"
+          onChange={onRecaptchaChange}
+          onExpired={onRecaptchaExpired}
+          size="invisible"
+          badge={recaptchaBadge}
+        />
+      )}
       
       <button
         type="submit"

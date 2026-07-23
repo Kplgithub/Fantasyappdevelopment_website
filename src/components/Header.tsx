@@ -10,11 +10,31 @@ export default function Header() {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
 
   const services = [
-    { name: "Cricket App Development", desc: "IPL, BBL, and international matches", href: "/services/fantasy-cricket-app-development" },
-    { name: "Football App Development", desc: "EPL, La Liga, and World Cup leagues", href: "/services/fantasy-football-app-development" },
-    { name: "Basketball App Development", desc: "NBA and EuroLeague integration", href: "/services/fantasy-basketball-app-development" },
-    { name: "Hockey App Development", desc: "NHL and international league setups", href: "/services/fantasy-hockey-app-development" },
-    { name: "Baseball App Development", desc: "MLB and local league configurations", href: "/services/fantasy-baseball-app-development" },
+    {
+      name: "Cricket App Development",
+      desc: "IPL, BBL, and international matches",
+      href: "/services/fantasy-cricket-app-development",
+    },
+    {
+      name: "Football App Development",
+      desc: "EPL, La Liga, and World Cup leagues",
+      href: "/services/fantasy-football-app-development",
+    },
+    {
+      name: "Basketball App Development",
+      desc: "NBA and EuroLeague integration",
+      href: "/services/fantasy-basketball-app-development",
+    },
+    {
+      name: "Hockey App Development",
+      desc: "NHL and international league setups",
+      href: "/services/fantasy-hockey-app-development",
+    },
+    {
+      name: "Baseball App Development",
+      desc: "MLB and local league configurations",
+      href: "/services/fantasy-baseball-app-development",
+    },
   ];
 
   return (
@@ -31,17 +51,22 @@ export default function Header() {
                 height={408}
                 className="h-24 w-auto object-contain"
                 priority
-                loading="eager"
               />
             </Link>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            <Link href="/" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
+            <Link
+              href="/"
+              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200"
+            >
               Home
             </Link>
-            <a href="/about-us" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
+            <a
+              href="/about-us"
+              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200"
+            >
               About Us
             </a>
 
@@ -51,9 +76,7 @@ export default function Header() {
               onMouseEnter={() => setIsServicesOpen(true)}
               onMouseLeave={() => setIsServicesOpen(false)}
             >
-              <button
-                className="flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200 focus:outline-none py-2 cursor-pointer"
-              >
+              <button className="flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200 focus:outline-none py-2 cursor-pointer">
                 Fantasy Sports <ChevronDown className="h-4 w-4" />
               </button>
 
@@ -79,13 +102,22 @@ export default function Header() {
               )}
             </div>
 
-            <Link href="/portfolio" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
+            <Link
+              href="/portfolio"
+              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200"
+            >
               Portfolio
             </Link>
-            <Link href="/blogs" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
+            <Link
+              href="/blogs"
+              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200"
+            >
               Blog
             </Link>
-            <Link href="/contact" className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200">
+            <Link
+              href="/contact"
+              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200"
+            >
               Contact Us
             </Link>
           </nav>
@@ -104,6 +136,7 @@ export default function Header() {
           <div className="flex md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? "Close main menu" : "Open main menu"}
               className="inline-flex items-center justify-center p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none transition-colors"
             >
               <svg
@@ -134,7 +167,9 @@ export default function Header() {
       </div>
 
       {/* Mobile Menu */}
-      <div className={`md:hidden overflow-hidden transition-all duration-300 ${isOpen ? "max-h-[500px] border-b border-slate-200/50 bg-white" : "max-h-0"}`}>
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ${isOpen ? "max-h-[500px] border-b border-slate-200/50 bg-white" : "max-h-0"}`}
+      >
         <div className="px-4 pt-2 pb-6 space-y-1">
           <Link
             href="/"
@@ -143,7 +178,11 @@ export default function Header() {
           >
             Home
           </Link>
-          <a href="#about" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+          <a
+            href="#about"
+            onClick={() => setIsOpen(false)}
+            className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+          >
             About Us
           </a>
 
@@ -154,7 +193,9 @@ export default function Header() {
               className="w-full flex items-center justify-between px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 focus:outline-none"
             >
               <span>Fantasy Sports</span>
-              <ChevronDown className={`h-4 w-4 transform transition-transform ${isServicesOpen ? "rotate-180" : ""}`} />
+              <ChevronDown
+                className={`h-4 w-4 transform transition-transform ${isServicesOpen ? "rotate-180" : ""}`}
+              />
             </button>
             {isServicesOpen && (
               <div className="pl-6 space-y-1">
@@ -175,13 +216,25 @@ export default function Header() {
             )}
           </div>
 
-          <Link href="/portfolio" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+          <Link
+            href="/portfolio"
+            onClick={() => setIsOpen(false)}
+            className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+          >
             Portfolio
           </Link>
-          <Link href="/blogs" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+          <Link
+            href="/blogs"
+            onClick={() => setIsOpen(false)}
+            className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+          >
             Blog
           </Link>
-          <Link href="/contact" onClick={() => setIsOpen(false)} className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+          <Link
+            href="/contact"
+            onClick={() => setIsOpen(false)}
+            className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+          >
             Contact Us
           </Link>
 

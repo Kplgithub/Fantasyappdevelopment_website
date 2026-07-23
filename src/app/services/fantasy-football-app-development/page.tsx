@@ -15,9 +15,10 @@ import SportFAQs from "@/components/sports/SportFAQs";
 
 export const metadata: Metadata = {
   title: "Fantasy Football App Development | Fantasy Football App Developer",
-  description: "Develop a scalable fantasy football application with Fantasy App Development. We provide custom and ESPN-like fantasy football app development services.",
+  description:
+    "Develop a scalable fantasy football application with Fantasy App Development. We provide custom and ESPN-like fantasy football app development services.",
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
 };
@@ -25,8 +26,56 @@ export const metadata: Metadata = {
 export default function FantasyFootballDevelopmentPage() {
   const cfg = footballConfig;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id":
+          "https://fantasyappdevelopment.com/services/fantasy-football-app-development/#localbusiness",
+        name: "Fantasy App Development",
+        image: "https://fantasyappdevelopment.com/hero-sports.png",
+        url: "https://fantasyappdevelopment.com/services/fantasy-football-app-development",
+        telephone: "+91-9571999427",
+        areaServed: "Worldwide",
+        availableLanguage: ["en", "hi"],
+        priceRange: "0",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura",
+          addressLocality: "Jaipur",
+          postalCode: "302021",
+          addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 26.902983,
+          longitude: 75.752905,
+        },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "00:00",
+          closes: "23:59",
+        },
+      },
+    ],
+  };
+
   return (
     <div className="bg-white min-h-screen overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SportHero
         title={cfg.title}
         subtitle={cfg.subtitle}
@@ -42,9 +91,10 @@ export default function FantasyFootballDevelopmentPage() {
       <BenefitsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        benefits={cfg.benefits}
       />
 
-      <CloneAppSection />
+      <CloneAppSection config={cfg.cloneApp} />
 
       <SportFeatures
         sportName={cfg.name}
@@ -53,30 +103,42 @@ export default function FantasyFootballDevelopmentPage() {
         advancedFeatures={cfg.features.advanced}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        title={cfg.features.title}
+        description={cfg.features.description}
+        advancedTabLabel={cfg.features.advancedTabLabel}
       />
 
       <SolutionsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        config={cfg.solutions}
       />
 
-      <GameFormats
+      {/* <GameFormats
         formats={cfg.formats}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
-      />
+      /> */}
 
-      <MonetizationModels
+      {/* <MonetizationModels
         monetization={cfg.monetization}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
-      />
+      /> */}
 
       <DevProcess
         process={cfg.process}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
         sportName={cfg.name}
+        description={cfg.processDescription}
+        title={
+          <>
+            Fantasy Football App{" "}
+            <span className="text-[#FF6B35]">Development Process</span>
+          </>
+        }
       />
 
       <TechStack
@@ -85,14 +147,16 @@ export default function FantasyFootballDevelopmentPage() {
         badgeBg={cfg.badgeBg}
       />
 
-      <TournamentsSection
+      {/* <TournamentsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
-      />
+      /> */}
 
       <WhyChooseSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        config={cfg.whyChoose}
       />
 
       <SportFAQs

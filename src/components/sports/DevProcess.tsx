@@ -1,7 +1,13 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform, useInView, useMotionValueEvent } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useInView,
+  useMotionValueEvent,
+} from "framer-motion";
 import {
   BarChart3,
   Map,
@@ -46,10 +52,18 @@ interface DevProcessProps {
   badgeBg: string;
   sportName?: string;
   title?: React.ReactNode;
+  description?: React.ReactNode;
 }
 
 const stepIcons = [
-  BarChart3, Map, Palette, Code2, Cpu, ShieldCheck, Rocket, HeartHandshake,
+  BarChart3,
+  Map,
+  Palette,
+  Code2,
+  Cpu,
+  ShieldCheck,
+  Rocket,
+  HeartHandshake,
 ];
 
 // Default metadata - written like a real person talking
@@ -61,7 +75,8 @@ const defaultStepMeta = [
     tag: "Discovery",
     highlight: "Research-driven",
     tools: ["Figma", "Notion", "Miro"],
-    humanNote: "We listen first. Really listen. Then we figure out what actually matters."
+    humanNote:
+      "We listen first. Really listen. Then we figure out what actually matters.",
   },
   {
     duration: "2-3 weeks",
@@ -70,7 +85,8 @@ const defaultStepMeta = [
     tag: "Strategy",
     highlight: "Blueprint ready",
     tools: ["Jira", "Confluence", "Lucidchart"],
-    humanNote: "No surprises. We map everything out so you know exactly what's coming."
+    humanNote:
+      "No surprises. We map everything out so you know exactly what's coming.",
   },
   {
     duration: "2-4 weeks",
@@ -79,16 +95,24 @@ const defaultStepMeta = [
     tag: "Creative",
     highlight: "Pixel-perfect",
     tools: ["Figma", "Adobe XD", "Framer"],
-    humanNote: "Design isn't just about looks—it's about how users feel when they use your app."
+    humanNote:
+      "Design isn't just about looks—it's about how users feel when they use your app.",
   },
   {
     duration: "6-10 weeks",
-    deliverables: ["Frontend build", "API integration", "Core features"],
+    deliverables: [
+      "Frontend build",
+      "API integration",
+      "AI integration",
+      "Core features",
+      ,
+    ],
     stat: { value: "10k+", label: "Lines of code" },
     tag: "Build",
     highlight: "Modern stack",
     tools: ["React", "Next.js", "TypeScript"],
-    humanNote: "This is where the magic happens. We build fast, test often, and keep you in the loop."
+    humanNote:
+      "This is where the magic happens. We build fast, test often, and keep you in the loop.",
   },
   {
     duration: "4-6 weeks",
@@ -97,7 +121,8 @@ const defaultStepMeta = [
     tag: "Engineering",
     highlight: "Scalable core",
     tools: ["Node.js", "PostgreSQL", "Redis"],
-    humanNote: "We build the engine that powers your app—reliable, fast, and built to grow."
+    humanNote:
+      "We build the engine that powers your app—reliable, fast, and built to grow.",
   },
   {
     duration: "2-3 weeks",
@@ -106,7 +131,8 @@ const defaultStepMeta = [
     tag: "Quality",
     highlight: "Battle-tested",
     tools: ["Jest", "Cypress", "Sentry"],
-    humanNote: "We break things so you don't have to. Every bug caught is a headache saved."
+    humanNote:
+      "We break things so you don't have to. Every bug caught is a headache saved.",
   },
   {
     duration: "1 week",
@@ -115,7 +141,8 @@ const defaultStepMeta = [
     tag: "Deployment",
     highlight: "Ready to scale",
     tools: ["AWS", "Docker", "Vercel"],
-    humanNote: "Launch day is a big deal. We're there with you, making sure everything goes smoothly."
+    humanNote:
+      "Launch day is a big deal. We're there with you, making sure everything goes smoothly.",
   },
   {
     duration: "Ongoing",
@@ -124,7 +151,8 @@ const defaultStepMeta = [
     tag: "Growth",
     highlight: "Always evolving",
     tools: ["Datadog", "Slack", "Linear"],
-    humanNote: "Your app is alive. We keep it healthy, updated, and growing with your users."
+    humanNote:
+      "Your app is alive. We keep it healthy, updated, and growing with your users.",
   },
 ];
 
@@ -135,7 +163,7 @@ function SidePreview({
   totalSteps,
 }: {
   idx: number;
-  meta: typeof defaultStepMeta[number];
+  meta: (typeof defaultStepMeta)[number];
   isInView: boolean;
   accentGradient: string;
   totalSteps: number;
@@ -143,7 +171,7 @@ function SidePreview({
   // const StatIcon = meta.icon || TrendingUp;
   // const progressPercent = ((idx + 1) / totalSteps) * 100;
   const StatIcon = TrendingUp; // was: meta.icon || TrendingUp;
-  const progressPercent = ((idx + 1) / totalSteps) * 100
+  const progressPercent = ((idx + 1) / totalSteps) * 100;
 
   return (
     <motion.div
@@ -176,15 +204,24 @@ function SidePreview({
               className="flex flex-col items-center gap-2"
             >
               <div className="relative">
-                <svg width="100" height="100" viewBox="0 0 100 100" className="-rotate-90">
+                <svg
+                  width="100"
+                  height="100"
+                  viewBox="0 0 100 100"
+                  className="-rotate-90"
+                >
                   <circle
-                    cx="50" cy="50" r="40"
+                    cx="50"
+                    cy="50"
+                    r="40"
                     fill="none"
                     stroke="rgba(255,255,255,0.2)"
                     strokeWidth="4"
                   />
                   <motion.circle
-                    cx="50" cy="50" r="40"
+                    cx="50"
+                    cy="50"
+                    r="40"
                     fill="none"
                     stroke="#ffffff"
                     strokeWidth="4"
@@ -193,7 +230,10 @@ function SidePreview({
                     initial={{ strokeDashoffset: 2 * Math.PI * 40 }}
                     animate={
                       isInView
-                        ? { strokeDashoffset: 2 * Math.PI * 40 * (1 - progressPercent / 100) }
+                        ? {
+                            strokeDashoffset:
+                              2 * Math.PI * 40 * (1 - progressPercent / 100),
+                          }
                         : {}
                     }
                     transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }}
@@ -202,7 +242,10 @@ function SidePreview({
 
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
                   <div className="p-1 rounded-lg bg-white/20 mb-0.5">
-                    <StatIcon className="h-3 w-3 text-white" strokeWidth={2.5} />
+                    <StatIcon
+                      className="h-3 w-3 text-white"
+                      strokeWidth={2.5}
+                    />
                   </div>
                   <span className="font-outfit text-xl font-black text-white leading-none tracking-tight">
                     {meta.stat.value}
@@ -223,7 +266,10 @@ function SidePreview({
               className="flex justify-center"
             >
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 max-w-[200px]">
-                <MessageCircle className="h-3 w-3 text-white/70" strokeWidth={2} />
+                <MessageCircle
+                  className="h-3 w-3 text-white/70"
+                  strokeWidth={2}
+                />
                 <span className="text-[10px] font-medium text-white/80 italic leading-tight">
                   "{meta.humanNote}"
                 </span>
@@ -313,14 +359,54 @@ function StepCard({
   }, [isCentered, idx, onInView]);
 
   const colors = [
-    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
-    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
-    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
-    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
-    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
-    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
-    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
-    { border: "border-white/10", bg: "bg-white/5", text: "text-white", iconBg: "bg-white/10" },
+    {
+      border: "border-white/10",
+      bg: "bg-white/5",
+      text: "text-white",
+      iconBg: "bg-white/10",
+    },
+    {
+      border: "border-white/10",
+      bg: "bg-white/5",
+      text: "text-white",
+      iconBg: "bg-white/10",
+    },
+    {
+      border: "border-white/10",
+      bg: "bg-white/5",
+      text: "text-white",
+      iconBg: "bg-white/10",
+    },
+    {
+      border: "border-white/10",
+      bg: "bg-white/5",
+      text: "text-white",
+      iconBg: "bg-white/10",
+    },
+    {
+      border: "border-white/10",
+      bg: "bg-white/5",
+      text: "text-white",
+      iconBg: "bg-white/10",
+    },
+    {
+      border: "border-white/10",
+      bg: "bg-white/5",
+      text: "text-white",
+      iconBg: "bg-white/10",
+    },
+    {
+      border: "border-white/10",
+      bg: "bg-white/5",
+      text: "text-white",
+      iconBg: "bg-white/10",
+    },
+    {
+      border: "border-white/10",
+      bg: "bg-white/5",
+      text: "text-white",
+      iconBg: "bg-white/10",
+    },
   ];
 
   const color = colors[idx % colors.length];
@@ -328,13 +414,15 @@ function StepCard({
   return (
     <div
       ref={cardRef}
-      className={`flex flex-col md:flex-row relative items-start md:items-center justify-between ${isEven ? "md:flex-row-reverse" : ""
-        } group`}
+      className={`flex flex-col md:flex-row relative items-start md:items-center justify-between ${
+        isEven ? "md:flex-row-reverse" : ""
+      } group`}
     >
       {/* Connector line */}
       <div
-        className={`hidden md:block absolute top-1/2 h-[2px] w-[calc(50%-56px)] ${isEven ? "right-1/2 mr-[28px]" : "left-1/2 ml-[28px]"
-          } -translate-y-1/2 z-0`}
+        className={`hidden md:block absolute top-1/2 h-[2px] w-[calc(50%-56px)] ${
+          isEven ? "right-1/2 mr-[28px]" : "left-1/2 ml-[28px]"
+        } -translate-y-1/2 z-0`}
       >
         <motion.div
           initial={{ scaleX: 0 }}
@@ -376,12 +464,16 @@ function StepCard({
         <div className="relative bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 p-5 shadow-lg hover:shadow-xl transition-shadow duration-300">
           {/* Header */}
           <div className="flex items-start gap-3.5 mb-3">
-            <div className={`shrink-0 h-10 w-10 rounded-xl ${color.iconBg} flex items-center justify-center ${color.text}`}>
+            <div
+              className={`shrink-0 h-10 w-10 rounded-xl ${color.iconBg} flex items-center justify-center ${color.text}`}
+            >
               <Icon className="h-4.5 w-4.5" strokeWidth={2.5} />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                <span className={`text-[8px] font-bold px-2 py-0.5 rounded ${color.bg} ${color.text} uppercase tracking-wider border border-white/10`}>
+                <span
+                  className={`text-[8px] font-bold px-2 py-0.5 rounded ${color.bg} ${color.text} uppercase tracking-wider border border-white/10`}
+                >
                   Phase {idx + 1}
                 </span>
                 <span className="inline-flex items-center gap-0.5 text-[8px] font-bold text-white/60 uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/5 border border-white/10">
@@ -404,7 +496,10 @@ function StepCard({
             <div className="flex items-start gap-2.5">
               <div className="shrink-0 mt-0.5">
                 <div className="h-6 w-6 rounded-full bg-white/10 flex items-center justify-center">
-                  <Smile className="h-3.5 w-3.5 text-white/70" strokeWidth={2} />
+                  <Smile
+                    className="h-3.5 w-3.5 text-white/70"
+                    strokeWidth={2}
+                  />
                 </div>
               </div>
               <p className="text-[12px] text-white/80 leading-relaxed font-medium">
@@ -430,8 +525,13 @@ function StepCard({
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
                   transition={{ delay: 0.3 + i * 0.05 }}
                 >
-                  <div className={`shrink-0 h-4 w-4 rounded ${color.bg} flex items-center justify-center border border-white/20`}>
-                    <CheckCircle2 className={`h-2.5 w-2.5 ${color.text}`} strokeWidth={3} />
+                  <div
+                    className={`shrink-0 h-4 w-4 rounded ${color.bg} flex items-center justify-center border border-white/20`}
+                  >
+                    <CheckCircle2
+                      className={`h-2.5 w-2.5 ${color.text}`}
+                      strokeWidth={3}
+                    />
                   </div>
                   <span>{d}</span>
                 </motion.li>
@@ -458,7 +558,13 @@ function StepCard({
         </div>
       </motion.div>
 
-      <SidePreview idx={idx} meta={meta} isInView={isInView} accentGradient="from-indigo-500 to-cyan-500" totalSteps={totalSteps} />
+      <SidePreview
+        idx={idx}
+        meta={meta}
+        isInView={isInView}
+        accentGradient="from-indigo-500 to-cyan-500"
+        totalSteps={totalSteps}
+      />
     </div>
   );
 }
@@ -467,6 +573,7 @@ export default function DevProcess({
   process,
   sportName = "Sports",
   title,
+  description,
 }: DevProcessProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -500,7 +607,10 @@ export default function DevProcess({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* ===== HEADER ===== */}
-        <div ref={headerRef} className="text-center max-w-4xl mx-auto mb-16 md:mb-20 space-y-5">
+        <div
+          ref={headerRef}
+          className="text-center max-w-4xl mx-auto mb-16 md:mb-20 space-y-5"
+        >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
@@ -508,7 +618,10 @@ export default function DevProcess({
             className="flex justify-center"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
-              <HeartHandshake className="h-3.5 w-3.5 text-white/70" strokeWidth={2.5} />
+              <HeartHandshake
+                className="h-3.5 w-3.5 text-white/70"
+                strokeWidth={2.5}
+              />
               <span className="text-[10px] font-bold text-white/60 uppercase tracking-widest">
                 How we work
               </span>
@@ -525,13 +638,14 @@ export default function DevProcess({
               title
             ) : (
               <>
-                We build your{" "}
+                Fantasy {sportName} App{" "}
                 <span className="text-[#FF6B35]">
-                  {sportName} app
+                  Development Process
                 </span>
               </>
             )}
           </motion.h2>
+          
 
           <motion.p
             initial={{ opacity: 0, y: 30 }}
@@ -539,7 +653,11 @@ export default function DevProcess({
             transition={{ duration: 0.7, delay: 0.3 }}
             className="text-white/50 text-base md:text-lg leading-relaxed max-w-2xl mx-auto"
           >
-            Our fantasy sports app development process covers planning, UI/UX design, development, deployment, and ongoing support for seamless performance.
+            {description ? (
+              description
+            ) : (
+              `Our AI-based fantasy ${sportName ? sportName.toLowerCase() : "sports"} app development process covers planning, UI/UX design, development, deployment, and ongoing support for seamless performance.`
+            )}
           </motion.p>
 
           {/* Human tags */}
@@ -552,7 +670,10 @@ export default function DevProcess({
             {humanTags.map((item, i) => {
               const IconComp = item.icon;
               return (
-                <div key={i} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/50 text-[11px] font-medium">
+                <div
+                  key={i}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/50 text-[11px] font-medium"
+                >
                   <IconComp className="h-3 w-3 text-white/40" strokeWidth={2} />
                   <span>{item.label}</span>
                 </div>
@@ -581,7 +702,10 @@ export default function DevProcess({
             className="absolute left-6 md:left-1/2 -top-2 -translate-x-1/2 z-10"
           >
             <div className="h-6 w-6 rounded-full bg-white shadow-md shadow-white/20 flex items-center justify-center ring-2 ring-white/20">
-              <HeartHandshake className="h-3 w-3 text-slate-900" strokeWidth={3} />
+              <HeartHandshake
+                className="h-3 w-3 text-slate-900"
+                strokeWidth={3}
+              />
             </div>
           </motion.div>
 
@@ -606,7 +730,10 @@ export default function DevProcess({
             className="absolute left-6 md:left-1/2 -bottom-3 -translate-x-1/2 z-10"
           >
             <div className="h-8 w-8 rounded-full bg-white shadow-md shadow-white/20 flex items-center justify-center ring-2 ring-white/20">
-              <Rocket className="h-3.5 w-3.5 text-slate-900" strokeWidth={2.5} />
+              <Rocket
+                className="h-3.5 w-3.5 text-slate-900"
+                strokeWidth={2.5}
+              />
             </div>
           </motion.div>
         </div>

@@ -58,6 +58,8 @@ export default function FantasyBaseballDevelopmentPage() {
       <SolutionsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        config={cfg.solutions}
       />
 
       <GameFormats
@@ -77,6 +79,7 @@ export default function FantasyBaseballDevelopmentPage() {
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
         sportName={cfg.name}
+        description={cfg.processDescription}
       />
 
       <TechStack
@@ -93,6 +96,8 @@ export default function FantasyBaseballDevelopmentPage() {
       <WhyChooseSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        config={cfg.whyChoose}
       />
 
       <SportFAQs

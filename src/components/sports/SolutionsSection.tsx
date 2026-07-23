@@ -1,56 +1,87 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Cpu, Layers, Trophy, Globe, Smartphone, Shuffle, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import LucideIcon from "./LucideIcon";
+import { SolutionItem, SolutionsConfig } from "@/types/sports";
 
 interface SolutionsSectionProps {
   accentGradient: string;
   badgeBg: string;
+  sportName?: string;
+  badgeText?: string;
+  title?: string | React.ReactNode;
+  description?: string | React.ReactNode;
+  solutions?: SolutionItem[];
+  config?: SolutionsConfig;
 }
+
+const defaultCricketSolutions: SolutionItem[] = [
+  {
+    title: "Custom Fantasy Cricket App Development",
+    desc: "With our custom fantasy cricket app development services, we offer customized solutions for launching secure, scalable, and rich-featuring platforms suited to your business requirements and objectives. Our custom fantasy cricket app development services are developed keeping in mind the needs of businesses that need a unique platform to be built. As one of the reliable fantasy cricket app development companies, we provide custom features, intuitive design, real-time scores integration, secure wallets, and contest management. All our applications are designed with scalability in mind to cater to any future growth or increased user traffic.",
+    iconName: "Cpu",
+    highlights: ["Custom Features", "Intuitive UX Design", "Real-Time Stats API", "Unlimited Scaling"],
+  },
+  {
+    title: "White Label Fantasy Cricket Software",
+    desc: "Get a fast start to your fantasy gaming app through the use of our White Label fantasy cricket software. Some of the features included in this plug-and-play solution include user registration, team creation, managing contests, adding a wallet, getting live scores, and a sophisticated admin panel. The white-label software we provide is fully customizable according to your branding, including your logo, colors, and more. With our solution, you get to save on both development time and money while setting up a good foundation for future business success.",
+    iconName: "Layers",
+    highlights: ["Plug-and-Play Launch", "Branded Logo & Colors", "Pre-Integrated API", "Cost-Efficient Setup"],
+  },
+  {
+    title: "Dream11 Clone App Development",
+    desc: "Our services related to Dream11 clone app development enable businesses to create highly innovative and feature-loaded fantasy cricket apps based on top-of-the-line fantasy sports apps. Our solutions come with all the features such as security, scalability, and customizability along with real-time updates, player stats, private tournaments, referral program, wallet system, and leaderboards. Rather than developing a clone app, we add some extra features to make it a better solution for your business. No matter whether you target regional users or global users, we will offer a modern fantasy sports solution.",
+    iconName: "Trophy",
+    highlights: ["Market-Proven UI", "Referral Engine", "Private Leagues", "Custom Extra Features"],
+  },
+  {
+    title: "Fantasy Cricket Website Development",
+    desc: "Responsive websites are a must in order to access users through desktop and mobile browsing. In our fantasy cricket website development service, we give importance to the factors of speed and efficiency. We provide SEO optimized fantasy cricket websites with features like live score display, contests management, statistics of players, secure payment gateways, and responsiveness. All our websites are optimized to be loaded quickly and navigated easily during the time of cricket games that involve high traffic.",
+    iconName: "Globe",
+    highlights: ["SEO Optimization", "Fast Page Loading", "Fully Responsive HTML", "Secure Gateways"],
+  },
+  {
+    title: "Fantasy Cricket Mobile App Development",
+    desc: "Our fantasy cricket mobile app development solutions provide interesting Android and iOS apps with flawless performance and user-friendly interfaces. Real-time sports APIs, payment gateways, push notifications, wallets, and competition features are integrated into the app to ensure user connectivity during the entire game. Our mobile apps are developed using modern technology and robust architecture that allows them to handle heavy traffic during major cricket events without compromising on speed, security, and stability.",
+    iconName: "Smartphone",
+    highlights: ["Native iOS & Android", "Real-Time Push Alerts", "Highest Security", "Zero Latency Scores"],
+  },
+  {
+    title: "Cross Platform Fantasy Cricket Apps",
+    desc: "Expand your reach with our cross platform fantasy cricket apps built on modern platforms that allow you to develop Android and iOS apps from one single code base. Not only will this approach save you time and money but also ensure consistent experience for all your users irrespective of which platform they use. We develop highly performing apps with real-time scoring, secure payment gateway, contest customization options, and scalable architecture.",
+    iconName: "Shuffle",
+    highlights: ["Single Shared Codebase", "Fast Multi-Platform Launch", "Lower Development Cost", "Consistent UX/UI"],
+  },
+];
 
 export default function SolutionsSection({
   accentGradient,
   badgeBg,
+  sportName,
+  badgeText: propBadgeText,
+  title: propTitle,
+  description: propDescription,
+  solutions: propSolutions,
+  config,
 }: SolutionsSectionProps) {
-  const solutions = [
-    {
-      title: "Custom Fantasy Cricket App Development",
-      desc: "With our custom fantasy cricket app development services, we offer customized solutions for launching secure, scalable, and rich-featuring platforms suited to your business requirements and objectives. Our custom fantasy cricket app development services are developed keeping in mind the needs of businesses that need a unique platform to be built. As one of the reliable fantasy cricket app development companies, we provide custom features, intuitive design, real-time scores integration, secure wallets, and contest management. All our applications are designed with scalability in mind to cater to any future growth or increased user traffic.",
-      iconName: "Cpu",
-      highlights: ["Custom Features", "Intuitive UX Design", "Real-Time Stats API", "Unlimited Scaling"],
-    },
-    {
-      title: "White Label Fantasy Cricket Software",
-      desc: "Get a fast start to your fantasy gaming app through the use of our White Label fantasy cricket software. Some of the features included in this plug-and-play solution include user registration, team creation, managing contests, adding a wallet, getting live scores, and a sophisticated admin panel. The white-label software we provide is fully customizable according to your branding, including your logo, colors, and more. With our solution, you get to save on both development time and money while setting up a good foundation for future business success.",
-      iconName: "Layers",
-      highlights: ["Plug-and-Play Launch", "Branded Logo & Colors", "Pre-Integrated API", "Cost-Efficient Setup"],
-    },
-    {
-      title: "Dream11 Clone App Development",
-      desc: "Our services related to Dream11 clone app development enable businesses to create highly innovative and feature-loaded fantasy cricket apps based on top-of-the-line fantasy sports apps. Our solutions come with all the features such as security, scalability, and customizability along with real-time updates, player stats, private tournaments, referral program, wallet system, and leaderboards. Rather than developing a clone app, we add some extra features to make it a better solution for your business. No matter whether you target regional users or global users, we will offer a modern fantasy sports solution.",
-      iconName: "Trophy",
-      highlights: ["Market-Proven UI", "Referral Engine", "Private Leagues", "Custom Extra Features"],
-    },
-    {
-      title: "Fantasy Cricket Website Development",
-      desc: "Responsive websites are a must in order to access users through desktop and mobile browsing. In our fantasy cricket website development service, we give importance to the factors of speed and efficiency. We provide SEO optimized fantasy cricket websites with features like live score display, contests management, statistics of players, secure payment gateways, and responsiveness. All our websites are optimized to be loaded quickly and navigated easily during the time of cricket games that involve high traffic.",
-      iconName: "Globe",
-      highlights: ["SEO Optimization", "Fast Page Loading", "Fully Responsive HTML", "Secure Gateways"],
-    },
-    {
-      title: "Fantasy Cricket Mobile App Development",
-      desc: "Our fantasy cricket mobile app development solutions provide interesting Android and iOS apps with flawless performance and user-friendly interfaces. Real-time sports APIs, payment gateways, push notifications, wallets, and competition features are integrated into the app to ensure user connectivity during the entire game. Our mobile apps are developed using modern technology and robust architecture that allows them to handle heavy traffic during major cricket events without compromising on speed, security, and stability.",
-      iconName: "Smartphone",
-      highlights: ["Native iOS & Android", "Real-Time Push Alerts", "Highest Security", "Zero Latency Scores"],
-    },
-    {
-      title: "Cross Platform Fantasy Cricket Apps",
-      desc: "Expand your reach with our cross platform fantasy cricket apps built on modern platforms that allow you to develop Android and iOS apps from one single code base. Not only will this approach save you time and money but also ensure consistent experience for all your users irrespective of which platform they use. We develop highly performing apps with real-time scoring, secure payment gateway, contest customization options, and scalable architecture.",
-      iconName: "Shuffle",
-      highlights: ["Single Shared Codebase", "Fast Multi-Platform Launch", "Lower Development Cost", "Consistent UX/UI"],
-    },
-  ];
+  const badgeText = config?.badgeText ?? propBadgeText ?? "Solutions Suite";
+
+  const title = config?.title ?? propTitle ?? (
+    <>
+      Our{" "}
+      <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
+        Fantasy {sportName ?? "Cricket"} App
+      </span>{" "}
+      Development Solutions
+    </>
+  );
+
+  const description = config?.description ?? propDescription ?? (
+    `Our custom fantasy ${(sportName ?? "Cricket").toLowerCase()} app development services are geared towards businesses that require a unique platform built on their ideas and concepts.`
+  );
+
+  const solutionsList = config?.items ?? propSolutions ?? defaultCricketSolutions;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -78,18 +109,14 @@ export default function SolutionsSection({
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-16 space-y-4">
           <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold ${badgeBg}`}>
-            Solutions Suite
+            {badgeText}
           </span>
           <h2 className="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Our{" "}
-            <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
-              Fantasy Cricket App
-            </span>{" "}
-            Development Solutions
+            {title}
           </h2>
-          <p className="text-slate-600 mt-4 leading-relaxed text-sm md:text-base max-w-2xl mx-auto">
-            Our custom fantasy cricket app development services are geared towards businesses that require a unique platform built on their ideas and concepts.
-          </p>
+          <div className="text-slate-600 mt-4 leading-relaxed text-sm md:text-base max-w-2xl mx-auto">
+            {description}
+          </div>
         </div>
 
         {/* 6-Column Grid Layout */}
@@ -100,7 +127,7 @@ export default function SolutionsSection({
           viewport={{ once: true, margin: "-80px" }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {solutions.map((sol, idx) => (
+          {solutionsList.map((sol, idx) => (
             <motion.div
               key={idx}
               variants={itemVariants}
@@ -148,3 +175,4 @@ export default function SolutionsSection({
     </section>
   );
 }
+
