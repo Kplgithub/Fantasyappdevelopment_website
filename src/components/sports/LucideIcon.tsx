@@ -2,7 +2,10 @@ import React from "react";
 import { 
   Zap, Users, Trophy, Globe, CreditCard, 
   Sliders, Coins, ShieldCheck, TrendingUp, 
-  Percent, Megaphone, Crown, HelpCircle 
+  Percent, Megaphone, Crown, HelpCircle,
+  UserCheck, RefreshCw, BarChart3, History,
+  Calendar, Cpu, Sparkles, Bot, ShieldAlert,
+  Smartphone, Shuffle, Server
 } from "lucide-react";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -17,7 +20,19 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   TrendingUp,
   Percent,
   Megaphone,
-  Crown
+  Crown,
+  UserCheck,
+  RefreshCw,
+  BarChart3,
+  History,
+  Calendar,
+  Cpu,
+  Sparkles,
+  Bot,
+  ShieldAlert,
+  Smartphone,
+  Shuffle,
+  Server,
 };
 
 interface LucideIconProps {

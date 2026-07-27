@@ -11,6 +11,7 @@ import MonetizationModels from "@/components/sports/MonetizationModels";
 import TechStack from "@/components/sports/TechStack";
 import TournamentsSection from "@/components/sports/TournamentsSection";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
+import AiSection from "@/components/sports/AiSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 
 export const metadata: Metadata = {
@@ -42,9 +43,10 @@ export default function FantasyBasketballDevelopmentPage() {
       <BenefitsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        benefits={cfg.benefits}
       />
 
-      <CloneAppSection />
+      <CloneAppSection config={cfg.cloneApp} />
 
       <SportFeatures
         sportName={cfg.name}
@@ -53,6 +55,15 @@ export default function FantasyBasketballDevelopmentPage() {
         advancedFeatures={cfg.features.advanced}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        title={cfg.features.title}
+        description={cfg.features.description}
+        advancedTabLabel={cfg.features.advancedTabLabel}
+      />
+
+      <AiSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+        config={cfg.aiSection}
       />
 
       <SolutionsSection
@@ -62,7 +73,7 @@ export default function FantasyBasketballDevelopmentPage() {
         config={cfg.solutions}
       />
 
-      <GameFormats
+      {/* <GameFormats
         formats={cfg.formats}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
@@ -72,13 +83,14 @@ export default function FantasyBasketballDevelopmentPage() {
         monetization={cfg.monetization}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
-      />
+      /> */}
 
       <DevProcess
         process={cfg.process}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
         sportName={cfg.name}
+        title={cfg.processTitle}
         description={cfg.processDescription}
       />
 
@@ -88,10 +100,10 @@ export default function FantasyBasketballDevelopmentPage() {
         badgeBg={cfg.badgeBg}
       />
 
-      <TournamentsSection
+      {/* <TournamentsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
-      />
+      /> */}
 
       <WhyChooseSection
         accentGradient={cfg.accentGradient}
