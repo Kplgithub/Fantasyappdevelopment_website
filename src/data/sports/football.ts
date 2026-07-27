@@ -1,3 +1,5 @@
+import React from "react";
+import Link from "next/link";
 import { SportConfig } from "@/types/sports";
 
 export const footballConfig: SportConfig = {
@@ -324,8 +326,21 @@ export const footballConfig: SportConfig = {
   },
   cloneApp: {
     title: "Build Apps Like Leading Fantasy Football Platforms",
-    description:
-      "Whether you are getting ready to start a fantasy football service that lasts all season or a daily fantasy sports app, our group helps you make something that can rival the best products out there. As a reliable Fantasy Football App Building Company, we make platforms that have many features, can grow, and use AI, all made to fit your business, your audience, and how you plan to make money. From special contest types and safe money storage to live player stats, AI tips, and smart controls for managers, we provide full Fantasy Football App Building Services that help companies start exciting and profitable fantasy game platforms.",
+    description: React.createElement(
+      React.Fragment,
+      null,
+      "Whether you are getting ready to start a fantasy football service that lasts all season or a daily ",
+      React.createElement(
+        Link,
+        {
+          href: "/",
+          className:
+            "text-indigo-400 font-semibold hover:text-indigo-300 transition-colors",
+        },
+        "fantasy sports app",
+      ),
+      ", our group helps you make something that can rival the best products out there. As a reliable Fantasy Football App Building Company, we make platforms that have many features, can grow, and use AI, all made to fit your business, your audience, and how you plan to make money. From special contest types and safe money storage to live player stats, AI tips, and smart controls for managers, we provide full Fantasy Football App Building Services that help companies start exciting and profitable fantasy game platforms.",
+    ),
     clones: [
       {
         title: "Fantasy Premier League Clone",
@@ -457,6 +472,14 @@ export const footballConfig: SportConfig = {
       "Choosing the right company to develop your fantasy football app is important for creating a secure, scalable, and profitable fantasy sports platform. At Fantasy App Development, we use our industry knowledge, modern technology, and AI innovation to create effective fantasy football solutions that meet your business needs. Whether you are a new startup or a large business expanding your digital sports offerings, our team offers complete Fantasy Football App Development Services that help you grow and engage your users.",
       "Our skilled developers focus on Custom Fantasy Football App Development, White Label Fantasy Football Software, and high-quality Fantasy Football Software Development. We create platforms with many features, including real-time football data, AI suggestions for teams, smart contest management, secure payment systems, and cloud infrastructure that can handle millions of users during big football events.",
       "We take care of every part of the development process, from analyzing your business and designing the user experience to development, testing, launching, and ongoing maintenance. We prioritize quality, security, and performance. By using AI analytics, scalable designs, and flexible development methods, we help businesses create advanced fantasy football platforms that improve user retention, increase recurring revenue, and remain competitive in the fast-changing fantasy sports market.",
+    ],
+  },
+  aiSection: {
+    badgeText: "AI-Powered Innovation",
+    image: "/ai-fantasy-football.png",
+    paragraphs: [
+      "Artificial intelligence is changing the future of fantasy sports by making platforms more intelligent, tailored, and based on facts. Our AI Fantasy Football App Development services use machine learning and future-predicting analysis to improve user involvement while helping companies offer a challenging game experience. From smart team suggestions to player success predictions, AI lets users make smart choices using current numbers, past results, and game situations.",
+      "We include advanced AI tools like AI Team Builder, AI Player Performance Prediction, AI Match Prediction System, custom contest suggestions, AI-sent notifications, fraud detection, chatbot help, and user action analysis. These smart tools not only make the game better but also help platform owners improve involvement, keep users playing, find dishonest actions, and make business choices based on facts. As AI keeps changing the fantasy sports world, our AI fantasy football platforms are made to keep your business ahead of changing market directions.",
     ],
   },
 };

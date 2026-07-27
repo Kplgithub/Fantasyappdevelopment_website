@@ -11,12 +11,13 @@ import MonetizationModels from "@/components/sports/MonetizationModels";
 import TechStack from "@/components/sports/TechStack";
 import TournamentsSection from "@/components/sports/TournamentsSection";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
+import AiSection from "@/components/sports/AiSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 
 export const metadata: Metadata = {
-  title: "Fantasy Football App Development | Fantasy Football App Developer",
+  title: "Fantasy Football App Development Company | Build an App Like FPL",
   description:
-    "Develop a scalable fantasy football application with Fantasy App Development. We provide custom and ESPN-like fantasy football app development services.",
+    "Develop a feature-rich fantasy football app with AI, live football APIs, secure wallet integration, and scalable architecture. Get a free consultation today.",
   robots: {
     index: true,
     follow: true,
@@ -106,6 +107,12 @@ export default function FantasyFootballDevelopmentPage() {
         title={cfg.features.title}
         description={cfg.features.description}
         advancedTabLabel={cfg.features.advancedTabLabel}
+      />
+
+      <AiSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+        config={cfg.aiSection}
       />
 
       <SolutionsSection

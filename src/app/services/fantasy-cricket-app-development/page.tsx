@@ -140,10 +140,10 @@ export default function FantasyCricketDevelopmentPage() {
         badgeBg={cfg.badgeBg}
       />
 
-      <TournamentsSection
+      {/* <TournamentsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
-      />
+      /> */}
 
       <WhyChooseSection
         accentGradient={cfg.accentGradient}

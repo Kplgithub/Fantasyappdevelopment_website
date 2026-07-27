@@ -3,6 +3,7 @@
 import { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { TrendingUp, Cpu, Globe } from "lucide-react";
 
 import { BenefitItem } from "@/types/sports";
@@ -117,7 +118,23 @@ export default function BenefitsSection({
     {
       num: "02",
       title: "End-to-End Cricket Ecosystem",
-      desc: "As a Fantasy App Development, our fantasy cricket app development services are meant not only to provide you with an app but to give you a whole fantasy cricket ecosystem with live game information, smart contests, secured wallets, payments processing, and user-friendly interface. Being a professional fantasy cricket app developer, we pay special attention to developing products that engage users and increase their loyalty.",
+      desc: (
+        <>
+          As a{" "}
+          <Link
+            href="/"
+            className="text-brand-indigo font-semibold hover:text-indigo-700 transition-colors"
+          >
+            Fantasy App Development
+          </Link>
+          , our fantasy cricket app development services are meant not only to
+          provide you with an app but to give you a whole fantasy cricket
+          ecosystem with live game information, smart contests, secured wallets,
+          payments processing, and user-friendly interface. Being a professional
+          fantasy cricket app developer, we pay special attention to developing
+          products that engage users and increase their loyalty.
+        </>
+      ),
       icon: Cpu,
       glow: "from-brand-indigo/10 to-transparent",
       image: "/cricket-ecosystem.png",

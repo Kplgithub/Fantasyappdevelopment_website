@@ -18,7 +18,7 @@ export interface FAQItem {
 export interface BenefitItem {
   num: string;
   title: string;
-  desc: string;
+  desc: string | React.ReactNode;
   image: string;
 }
 
@@ -66,6 +66,20 @@ export interface WhyChooseConfig {
   metrics?: { value: string; label: string; desc: string; iconName?: string }[];
 }
 
+export interface AiFeatureItem {
+  title: string;
+  description: string;
+  iconName?: string;
+}
+
+export interface AiSectionConfig {
+  badgeText?: string;
+  title?: string | React.ReactNode;
+  paragraphs?: string[];
+  features?: AiFeatureItem[];
+  image?: string;
+}
+
 export interface SportConfig {
   id: string;
   name: string;
@@ -101,4 +115,5 @@ export interface SportConfig {
   cloneApp?: CloneAppConfig;
   solutions?: SolutionsConfig;
   whyChoose?: WhyChooseConfig;
+  aiSection?: AiSectionConfig;
 }

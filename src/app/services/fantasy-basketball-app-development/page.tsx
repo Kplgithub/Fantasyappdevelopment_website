@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Fantasy Basketball App Development | Fantasy Basketball App Developer",
   description: "Develop a scalable fantasy basketball application with Fantasy App Development. We provide custom and NBA-like fantasy basketball app development services.",
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
 };
