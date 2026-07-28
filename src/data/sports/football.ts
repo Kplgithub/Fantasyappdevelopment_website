@@ -9,7 +9,7 @@ export const footballConfig: SportConfig = {
   subtitle: "Enterprise-Grade Soccer Platform",
   heroDescription:
     "Building fantasy football apps means making lively, adaptable, and interesting fantasy game platforms where people pick virtual football teams, enter games, and compete using how real players do. As a top fantasy football app development company, Fantasy App Development offers made-to-order, smart AI, and ready-to-brand services with live data, safe payment methods, and easy-to-use designs. If you want to start a new business or grow your current sports site, our fantasy football app building services will help turn your idea into a money-making online business.",
-  heroImage: "/hero-sports.png",
+  heroImage: "/hero-sports.webp",
   accentGradient: "from-emerald-600 via-teal-500 to-indigo-600",
   accentGlow: "from-emerald-500/10 via-teal-500/5 to-indigo-600/10",
   badgeBg: "bg-emerald-50 border-emerald-100 text-emerald-700",
