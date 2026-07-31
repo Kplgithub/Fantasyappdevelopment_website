@@ -15,8 +15,10 @@ import AiSection from "@/components/sports/AiSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 
 export const metadata: Metadata = {
-  title: "Fantasy Basketball App Development | Fantasy Basketball App Developer",
-  description: "Develop a scalable fantasy basketball application with Fantasy App Development. We provide custom and NBA-like fantasy basketball app development services.",
+  title:
+    "Fantasy Basketball App Development | Fantasy Basketball App Developer",
+  description:
+    "Develop a scalable fantasy basketball application with Fantasy App Development. We provide custom and NBA-like fantasy basketball app development services.",
   robots: {
     index: true,
     follow: true,
@@ -26,8 +28,56 @@ export const metadata: Metadata = {
 export default function FantasyBasketballDevelopmentPage() {
   const cfg = basketballConfig;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id":
+          "https://fantasyappdevelopment.com/services/fantasy-basketball-app-development/#localbusiness",
+        name: "Fantasy App Development",
+        image: "https://fantasyappdevelopment.com/ai-fantasy-basketball.png",
+        url: "https://fantasyappdevelopment.com/services/fantasy-basketball-app-development",
+        telephone: "+91-9571999427",
+        areaServed: "Worldwide",
+        availableLanguage: ["en", "hi"],
+        priceRange: "0",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura",
+          addressLocality: "Jaipur",
+          postalCode: "302021",
+          addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 26.902983,
+          longitude: 75.752905,
+        },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "00:00",
+          closes: "23:59",
+        },
+      },
+    ],
+  };
+
   return (
     <div className="bg-white min-h-screen overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SportHero
         title={cfg.title}
         subtitle={cfg.subtitle}

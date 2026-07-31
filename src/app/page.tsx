@@ -13,14 +13,14 @@ import { getApiBase } from "@/utils/api";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Fantasy Sports App Development Company | Fantasy App Developer",
+  title: "Fantasy Sports App Development Company | Fantasy App Development",
   description:
     "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
   alternates: {
     canonical: "https://fantasyappdevelopment.com/",
   },
   openGraph: {
-    title: "Fantasy Sports App Development Company | Fantasy App Developer",
+    title: "Fantasy Sports App Development Company | Fantasy App Development",
     description:
       "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
     url: "https://fantasyappdevelopment.com/",
