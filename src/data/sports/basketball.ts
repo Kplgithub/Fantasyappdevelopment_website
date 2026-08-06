@@ -8,7 +8,7 @@ export const basketballConfig: SportConfig = {
   subtitle: "NBA-Ready Fantasy Platform",
   heroDescription:
     "Fantasy basketball is one of the fastest-growing parts of the fantasy sports world, attracting millions of fans who enjoy making virtual teams and competing based on real players' performances. A good fantasy basketball platform includes live NBA stats, smart scoring systems, secure payment options, fun contests, and easy-to-use features to keep players engaged all season long. At Fantasy App Development, we focus on creating fantasy basketball apps that can grow, use AI, and be customized for new businesses, sports organizations, and large companies. Our services include making apps for Android and iOS, building responsive websites, integrating real-time basketball data, managing secure wallets, providing AI suggestions for players, and creating advanced tools for administrators, all on a cloud-based system that can handle millions of users.",
-  heroImage: "/hero_section_img.png",
+  heroImage: "/hero_section_img.webp",
   accentGradient: "from-orange-600 via-amber-500 to-red-600",
   accentGlow: "from-orange-500/10 via-amber-500/5 to-red-600/10",
   badgeBg: "bg-orange-50 border-orange-100 text-orange-700",
@@ -187,7 +187,11 @@ export const basketballConfig: SportConfig = {
     React.Fragment,
     null,
     "Fantasy Basketball App ",
-    React.createElement("span", { className: "text-[#FF6B35]" }, "Development Process")
+    React.createElement(
+      "span",
+      { className: "text-[#FF6B35]" },
+      "Development Process",
+    ),
   ),
   processDescription:
     "We have a dependable way to create fantasy basketball apps. We use our industry knowledge, flexible planning, advanced technology, and new ideas in artificial intelligence. This allows us to build safe and scalable platforms for fantasy sports. We pay close attention to each step, from planning the project to supporting it after it is launched, to make sure your app meets business needs and offers a great experience for users.",
@@ -268,7 +272,8 @@ export const basketballConfig: SportConfig = {
         "A typical fantasy basketball app usually takes 8 to 20 weeks to develop. The time needed can vary based on how complex the project is, any special features, AI integration, third-party services, testing, and deployment needs.",
     },
     {
-      question: "Can you build an app like NBA Fantasy or ESPN Fantasy Basketball?",
+      question:
+        "Can you build an app like NBA Fantasy or ESPN Fantasy Basketball?",
       answer:
         "We create personalized fantasy basketball apps based on popular platforms like NBA Fantasy, ESPN Fantasy Basketball, Yahoo Fantasy Sports, and Sleeper, while adding your branding, special features, scoring system, contest styles, and ways to make money.",
     },

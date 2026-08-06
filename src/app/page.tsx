@@ -66,7 +66,7 @@ export default async function Home() {
         "@type": "LocalBusiness",
         "@id": "https://fantasyappdevelopment.com/#localbusiness",
         name: "Fantasy App Development",
-        image: "https://fantasyappdevelopment.com/hero_section_img.png",
+        image: "https://fantasyappdevelopment.com/hero_section_img.webp",
         url: "https://fantasyappdevelopment.com/",
         telephone: "+91-9571999427",
         areaServed: "Worldwide",

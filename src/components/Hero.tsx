@@ -96,7 +96,7 @@ export default function Hero() {
             }}
           >
             <Image
-              src="/hero_section_img.png"
+              src="/hero_section_img.webp"
               alt="Fantasy Sports Showcase"
               width={600}
               height={600}
