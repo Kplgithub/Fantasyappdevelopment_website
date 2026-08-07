@@ -84,6 +84,10 @@ export default function Footer() {
           label: "Baseball App Development",
           href: "/services/fantasy-baseball-app-development",
         },
+        {
+          label: "Kabaddi App Development",
+          href: "/services/fantasy-kabaddi-app-development",
+        },
       ],
     },
     {

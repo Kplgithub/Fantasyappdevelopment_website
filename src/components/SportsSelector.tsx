@@ -68,6 +68,18 @@ export default function SportsSelector() {
         pulseBg: "bg-indigo-500",
       },
     },
+    {
+      name: "Kabaddi",
+      icon: FaBaseballBatBall,
+      count: "6 Leagues Live",
+      href: "/services/fantasy-kabaddi-app-development",
+      colorClasses: {
+        iconBg: "bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white border-amber-100",
+        glow: "hover:shadow-[0_20px_45px_-12px_rgba(245,158,11,0.18)] hover:border-amber-500/30",
+        badge: "bg-amber-50 text-amber-700 border-amber-100/70",
+        pulseBg: "bg-amber-500",
+      },
+    },
   ];
 
   const gridVariants = {
@@ -115,9 +127,9 @@ export default function SportsSelector() {
           </p>
         </div>
 
-        {/* 5-Column Grid Layout */}
+        {/* 6-Column Grid Layout */}
         <motion.div
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8 justify-center"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-8 justify-center"
           variants={gridVariants}
           initial="hidden"
           whileInView="visible"

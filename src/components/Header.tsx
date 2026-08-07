@@ -35,6 +35,11 @@ export default function Header() {
       desc: "MLB and local league configurations",
       href: "/services/fantasy-baseball-app-development",
     },
+    {
+      name: "Kabaddi App Development",
+      desc: "PKL and regional tournament setups",
+      href: "/services/fantasy-kabaddi-app-development",
+    },
   ];
 
   return (

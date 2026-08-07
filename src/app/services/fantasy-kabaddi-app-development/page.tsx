@@ -1,0 +1,111 @@
+import { Metadata } from "next";
+import { kabaddiConfig } from "@/data/sports/kabaddi";
+import SportHero from "@/components/sports/SportHero";
+import BenefitsSection from "@/components/sports/BenefitsSection";
+import CloneAppSection from "@/components/sports/CloneAppSection";
+import SportFeatures from "@/components/sports/SportFeatures";
+import SolutionsSection from "@/components/sports/SolutionsSection";
+import GameFormats from "@/components/sports/GameFormats";
+import DevProcess from "@/components/sports/DevProcess";
+import MonetizationModels from "@/components/sports/MonetizationModels";
+import TechStack from "@/components/sports/TechStack";
+import TournamentsSection from "@/components/sports/TournamentsSection";
+import WhyChooseSection from "@/components/sports/WhyChooseSection";
+import SportFAQs from "@/components/sports/SportFAQs";
+
+export const metadata: Metadata = {
+  title: "Fantasy Kabaddi App Development | Fantasy Kabaddi App Developer",
+  description:
+    "Develop a scalable, high-performance fantasy kabaddi app with Fantasy App Development. We provide custom and PKL-ready fantasy kabaddi software development solutions.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
+
+export default function FantasyKabaddiDevelopmentPage() {
+  const cfg = kabaddiConfig;
+
+  return (
+    <div className="bg-white min-h-screen overflow-x-hidden">
+      <SportHero
+        title={cfg.title}
+        subtitle={cfg.subtitle}
+        heroDescription={cfg.heroDescription}
+        heroImage={cfg.heroImage}
+        accentGradient={cfg.accentGradient}
+        accentGlow={cfg.accentGlow}
+        badgeBg={cfg.badgeBg}
+        primaryBtnBg={cfg.primaryBtnBg}
+        stats={cfg.stats}
+      />
+
+      <BenefitsSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <CloneAppSection />
+
+      <SportFeatures
+        sportName={cfg.name}
+        userFeatures={cfg.features.user}
+        adminFeatures={cfg.features.admin}
+        advancedFeatures={cfg.features.advanced}
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <SolutionsSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        config={cfg.solutions}
+      />
+
+      <GameFormats
+        formats={cfg.formats}
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <MonetizationModels
+        monetization={cfg.monetization}
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <DevProcess
+        process={cfg.process}
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        description={cfg.processDescription}
+      />
+
+      <TechStack
+        techStack={cfg.techStack}
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <TournamentsSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+
+      <WhyChooseSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        config={cfg.whyChoose}
+      />
+
+      <SportFAQs
+        faqs={cfg.faqs}
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+      />
+    </div>
+  );
+}

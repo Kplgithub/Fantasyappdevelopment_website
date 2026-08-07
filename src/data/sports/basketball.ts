@@ -385,6 +385,20 @@ export const basketballConfig: SportConfig = {
   },
   aiSection: {
     badgeText: "AI-Powered Innovation",
+    title: React.createElement(
+      React.Fragment,
+      null,
+      "AI-Powered ",
+      React.createElement(
+        "span",
+        {
+          className:
+            "bg-gradient-to-r from-orange-600 via-amber-500 to-red-600 bg-clip-text text-transparent",
+        },
+        "Fantasy Basketball App",
+      ),
+      " Development",
+    ),
     image: "/ai-fantasy-basketball.png",
     paragraphs: [
       "Artificial Intelligence is changing how people enjoy fantasy basketball by helping them make better choices and allowing businesses to create personalized and engaging platforms. At Fantasy App Development, we create fantasy basketball apps that use AI, machine learning, predictive analytics, and real-time basketball data to enhance gameplay, automate tasks, and keep users coming back.",
