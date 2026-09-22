@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Fantasy Hockey App Development | Fantasy Hockey App Developer",
   description: "Develop a scalable fantasy hockey application with Fantasy App Development. We provide custom and NHL-like fantasy hockey app development services.",
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
 };

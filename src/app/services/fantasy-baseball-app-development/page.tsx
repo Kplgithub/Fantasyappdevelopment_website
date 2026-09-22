@@ -15,9 +15,10 @@ import SportFAQs from "@/components/sports/SportFAQs";
 
 export const metadata: Metadata = {
   title: "Fantasy Baseball App Development | Fantasy Baseball App Developer",
-  description: "Develop a scalable fantasy baseball application with Fantasy App Development. We provide custom and MLB-like fantasy baseball app development services.",
+  description:
+    "Develop a scalable fantasy baseball application with Fantasy App Development. We provide custom and MLB-like fantasy baseball app development services.",
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
 };

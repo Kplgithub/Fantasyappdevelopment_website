@@ -42,7 +42,7 @@ export default function BlogFAQs({ faqs }: BlogFAQsProps) {
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 className="w-full flex justify-between items-center px-6 py-5 text-left font-outfit font-bold text-slate-800 hover:text-brand-indigo transition-colors gap-4"
               >
-                <span className="text-base sm:text-lg leading-snug">{faq.question}</span>
+                <h3 className="text-base sm:text-lg leading-snug font-bold">{faq.question}</h3>
                 <ChevronDown
                   className={`h-5 w-5 text-slate-400 shrink-0 transition-transform duration-300 ${
                     isOpen ? "rotate-180 text-brand-indigo" : ""

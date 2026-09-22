@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description:
     "Develop a scalable, high-performance fantasy kabaddi app with Fantasy App Development. We provide custom and PKL-ready fantasy kabaddi software development solutions.",
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
 };

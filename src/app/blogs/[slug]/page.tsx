@@ -183,6 +183,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
   const slug = resolvedParams.slug;
 
   let jsonLd = null;
+  let faqJsonLd = null;
   let blogMeta = "";
   let blogData = null;
 
@@ -227,6 +228,31 @@ export default async function BlogDetailPage({ params }: PageProps) {
           "datePublished": blog.createdAt ? new Date(blog.createdAt).toISOString() : new Date().toISOString(),
           "dateModified": blog.updatedAt ? new Date(blog.updatedAt).toISOString() : new Date().toISOString()
         };
+
+        if (blog.faqs && Array.isArray(blog.faqs) && blog.faqs.length > 0) {
+          const validFaqs = blog.faqs
+            .map((faq: any) => {
+              const question = (faq.question || faq.q || faq.title || "").trim();
+              const answer = (faq.answer || faq.a || faq.description || faq.content || "").trim();
+              return { question, answer };
+            })
+            .filter((faq: any) => faq.question && faq.answer);
+
+          if (validFaqs.length > 0) {
+            faqJsonLd = {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": validFaqs.map((faq: any) => ({
+                "@type": "Question",
+                "name": faq.question,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": faq.answer,
+                },
+              })),
+            };
+          }
+        }
       }
     }
   } catch (err) {
@@ -241,6 +267,12 @@ export default async function BlogDetailPage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
       {blogMeta && (
         <div
           dangerouslySetInnerHTML={{ __html: blogMeta }}
@@ -251,3 +283,4 @@ export default async function BlogDetailPage({ params }: PageProps) {
     </>
   );
 }
+
