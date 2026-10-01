@@ -16,17 +16,16 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           port: ${{ secrets.EC2_PORT }}
-          script_stop: true
           script: |
-            # Source NVM / Node environment if installed via NVM
-            export NVM_DIR="$HOME/.nvm"
-            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-            export PATH=$PATH:/usr/bin:/usr/local/bin:$HOME/.nvm/versions/node/$(node -v 2>/dev/null)/bin
+            # Load user's full shell environment (loads PATH, NVM, and global npm packages like pm2)
+            source ~/.bashrc 2>/dev/null || true
+            source ~/.profile 2>/dev/null || true
+            export PATH=$PATH:/usr/local/bin:/usr/bin:$HOME/.nvm/versions/node/$(node -v 2>/dev/null)/bin
 
             echo "🚀 Starting Deployment for FantasyApp-Frontend..."
             cd /var/www/FantasyApp-Frontend
 
-            echo "📥 Pulling latest changes from main branch..."
+            echo "📥 Pulling latest changes from GitHub..."
             git pull origin main
 
             echo "📦 Installing dependencies..."
@@ -36,6 +35,7 @@ jobs:
             npm run build
 
             echo "🔄 Reloading PM2 process..."
-            pm2 reload fantasy-app-frontend || pm2 restart fantasy-app-frontend
+            pm2 reload fantasy-app-frontend || pm2 restart fantasy-app-frontend || pm2 start npm --name "fantasy-app-frontend" -- start -- -p 3000
+            pm2 save
 
             echo "✅ Frontend Deployment successful!"
