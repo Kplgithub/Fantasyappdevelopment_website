@@ -1,0 +1,41 @@
+name: Deploy Fantasy Frontend to AWS EC2
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to EC2 via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: ${{ secrets.EC2_PORT }}
+          script_stop: true
+          script: |
+            # Source NVM / Node environment if installed via NVM
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+            export PATH=$PATH:/usr/bin:/usr/local/bin:$HOME/.nvm/versions/node/$(node -v 2>/dev/null)/bin
+
+            echo "🚀 Starting Deployment for FantasyApp-Frontend..."
+            cd /var/www/FantasyApp-Frontend
+
+            echo "📥 Pulling latest changes from main branch..."
+            git pull origin main
+
+            echo "📦 Installing dependencies..."
+            npm install
+
+            echo "🏗️ Building Next.js application..."
+            npm run build
+
+            echo "🔄 Reloading PM2 process..."
+            pm2 reload fantasy-app-frontend || pm2 restart fantasy-app-frontend
+
+            echo "✅ Frontend Deployment successful!"
