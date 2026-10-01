@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/services/fantasy-cricket-app-development",
     "/services/fantasy-football-app-development",
     "/services/fantasy-basketball-app-development",
-    // "/services/fantasy-hockey-app-development",
+    "/services/fantasy-hockey-app-development",
     // "/services/fantasy-baseball-app-development",
     // "/services/fantasy-kabaddi-app-development",
   ].map((route) => ({

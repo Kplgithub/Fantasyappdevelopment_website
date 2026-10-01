@@ -102,6 +102,8 @@ export interface SportConfig {
   };
   formats: GameFormat[];
   monetization: Feature[];
+  monetizationTitle?: string | React.ReactNode;
+  monetizationDescription?: string | React.ReactNode;
   process: { title: string; description: string }[];
   processTitle?: string | React.ReactNode;
   processDescription?: string | React.ReactNode;

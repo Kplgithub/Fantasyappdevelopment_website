@@ -9,13 +9,14 @@ import GameFormats from "@/components/sports/GameFormats";
 import DevProcess from "@/components/sports/DevProcess";
 import MonetizationModels from "@/components/sports/MonetizationModels";
 import TechStack from "@/components/sports/TechStack";
-import TournamentsSection from "@/components/sports/TournamentsSection";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
+import AiSection from "@/components/sports/AiSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 
 export const metadata: Metadata = {
-  title: "Fantasy Hockey App Development | Fantasy Hockey App Developer",
-  description: "Develop a scalable fantasy hockey application with Fantasy App Development. We provide custom and NHL-like fantasy hockey app development services.",
+  title: "Fantasy Hockey App Development Company | Fantasy App Development",
+  description:
+    "Build AI-powered fantasy hockey apps with Fantasy App Development. Get custom & white-label solutions with live sports APIs, secure payments, and scalable platforms.",
   robots: {
     index: true,
     follow: true,
@@ -25,8 +26,93 @@ export const metadata: Metadata = {
 export default function FantasyHockeyDevelopmentPage() {
   const cfg = hockeyConfig;
 
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id":
+      "https://fantasyappdevelopment.com/services/fantasy-hockey-app-development#product",
+    url: "https://fantasyappdevelopment.com/services/fantasy-hockey-app-development",
+    name: "Fantasy Hockey App Development Company | Fantasy App Development",
+    description:
+      "Fantasy App Development provides custom fantasy hockey app development services, including fantasy hockey mobile apps, fantasy hockey websites, white label fantasy hockey software, AI-powered fantasy team builders, real-time sports data integration, contest management, secure payment integration, player statistics, leaderboards, and scalable fantasy hockey platforms.",
+    brand: {
+      "@type": "Organization",
+      name: "Fantasy App Development",
+    },
+    manufacturer: {
+      "@type": "Organization",
+      name: "Fantasy App Development",
+      url: "https://fantasyappdevelopment.com/",
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.8",
+      bestRating: "5",
+      worstRating: "1",
+      reviewCount: "112",
+    },
+  };
+
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://fantasyappdevelopment.com/#organization",
+    url: "https://fantasyappdevelopment.com/",
+    logo: "https://fantasyappdevelopment.com/fantasy-logo.webp",
+    name: "Fantasy App Development",
+    image: "https://fantasyappdevelopment.com/fantasy-logo.webp",
+    address: {
+      "@type": "PostalAddress",
+      postalCode: "302021",
+      addressRegion: "Rajasthan",
+      streetAddress: "RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura",
+      addressCountry: {
+        "@type": "Country",
+        name: "IN",
+      },
+      addressLocality: "Jaipur",
+    },
+    keywords: [
+      "Fantasy Sports App Development",
+      "Fantasy Sports App Development Company",
+      "Fantasy App Development Company",
+      "Custom Fantasy Sports App Development",
+      "Fantasy Sports Software Development",
+      "White Label Fantasy Sports Software",
+      "Fantasy Cricket App Development",
+      "Fantasy Football App Development",
+      "Fantasy Basketball App Development",
+      "Fantasy Hockey App Development",
+      "Fantasy Kabaddi App Development",
+      "AI Fantasy Sports App Development",
+      "Fantasy Sports Platform Development",
+    ],
+    location: {
+      "@type": "Place",
+      name: "Jaipur, Rajasthan, India",
+    },
+    legalName: "Fantasy App Development",
+    areaServed: "Worldwide",
+    description:
+      "Fantasy App Development is a fantasy sports app development company specializing in custom and white-label fantasy sports solutions. We build scalable fantasy sports apps, websites, and software with real-time sports data, secure payment integration, AI-powered features, player statistics, contests, leaderboards, and advanced admin dashboards for businesses worldwide.",
+    alternateName: "Fantasy App Development",
+    knowsLanguage: ["Hindi", "English"],
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": "https://fantasyappdevelopment.com/",
+    },
+  };
+
   return (
     <div className="bg-white min-h-screen overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
       <SportHero
         title={cfg.title}
         subtitle={cfg.subtitle}
@@ -42,9 +128,10 @@ export default function FantasyHockeyDevelopmentPage() {
       <BenefitsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        benefits={cfg.benefits}
       />
 
-      <CloneAppSection />
+      <CloneAppSection config={cfg.cloneApp} />
 
       <SportFeatures
         sportName={cfg.name}
@@ -53,6 +140,15 @@ export default function FantasyHockeyDevelopmentPage() {
         advancedFeatures={cfg.features.advanced}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        title={cfg.features.title}
+        description={cfg.features.description}
+        advancedTabLabel={cfg.features.advancedTabLabel}
+      />
+
+      <AiSection
+        accentGradient={cfg.accentGradient}
+        badgeBg={cfg.badgeBg}
+        config={cfg.aiSection}
       />
 
       <SolutionsSection
@@ -72,6 +168,8 @@ export default function FantasyHockeyDevelopmentPage() {
         monetization={cfg.monetization}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        title={cfg.monetizationTitle}
+        description={cfg.monetizationDescription}
       />
 
       <DevProcess
@@ -79,16 +177,12 @@ export default function FantasyHockeyDevelopmentPage() {
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
         sportName={cfg.name}
+        title={cfg.processTitle}
         description={cfg.processDescription}
       />
 
       <TechStack
         techStack={cfg.techStack}
-        accentGradient={cfg.accentGradient}
-        badgeBg={cfg.badgeBg}
-      />
-
-      <TournamentsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
       />

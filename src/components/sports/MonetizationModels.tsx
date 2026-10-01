@@ -8,12 +8,18 @@ interface MonetizationModelsProps {
   monetization: Feature[];
   accentGradient: string;
   badgeBg: string;
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  badgeText?: string;
 }
 
 export default function MonetizationModels({
   monetization,
   accentGradient,
-  badgeBg
+  badgeBg,
+  title,
+  description,
+  badgeText = "Monetization Strategies",
 }: MonetizationModelsProps) {
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -36,16 +42,20 @@ export default function MonetizationModels({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-10">
           <span className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold ${badgeBg}`}>
-            Monetization Strategies
+            {badgeText}
           </span>
           <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-4">
-            Maximize Revenue from Your{" "}
-            <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
-              Fantasy Platform
-            </span>
+            {title ?? (
+              <>
+                Maximize Revenue from Your{" "}
+                <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
+                  Fantasy Platform
+                </span>
+              </>
+            )}
           </h2>
           <p className="text-slate-600 mt-4 leading-relaxed">
-            Implement proven B2B monetization techniques to recover your app development costs and generate consistent profit margins.
+            {description ?? "Implement proven B2B monetization techniques to recover your app development costs and generate consistent profit margins."}
           </p>
         </div>
 
@@ -54,7 +64,7 @@ export default function MonetizationModels({
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
         >
           {monetization.map((model) => (
             <motion.div
