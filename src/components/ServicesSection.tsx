@@ -237,7 +237,7 @@ export default function ServicesSection() {
 type Service = {
   id: string;
   name: string;
-  icon: any;
+  icon: React.ElementType;
   shortDesc: string;
   desc: string;
   href: string;

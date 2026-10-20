@@ -166,7 +166,7 @@ export async function generateStaticParams() {
     if (!response.ok) return [];
     const resJson = await response.json();
     if (resJson.status && Array.isArray(resJson.data)) {
-      return resJson.data.map((blog: any) => ({
+      return resJson.data.map((blog: { pageTitle?: string }) => ({
         slug: String(blog.pageTitle),
       }));
     }
@@ -237,18 +237,18 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
         if (blog.faqs && Array.isArray(blog.faqs) && blog.faqs.length > 0) {
           const validFaqs = blog.faqs
-            .map((faq: any) => {
+            .map((faq: Record<string, string | undefined>) => {
               const question = (faq.question || faq.q || faq.title || "").trim();
               const answer = (faq.answer || faq.a || faq.description || faq.content || "").trim();
               return { question, answer };
             })
-            .filter((faq: any) => faq.question && faq.answer);
+            .filter((faq: { question: string; answer: string }) => faq.question && faq.answer);
 
           if (validFaqs.length > 0) {
             faqJsonLd = {
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              "mainEntity": validFaqs.map((faq: any) => ({
+              "mainEntity": validFaqs.map((faq: { question: string; answer: string }) => ({
                 "@type": "Question",
                 "name": faq.question,
                 "acceptedAnswer": {

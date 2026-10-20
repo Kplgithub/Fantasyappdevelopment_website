@@ -26,7 +26,7 @@ export interface CloneItem {
   title: string;
   brand: string;
   desc: string;
-  icon?: any;
+  icon?: React.ElementType;
   iconName?: string;
   glowColor?: string;
   accentBorder?: string;

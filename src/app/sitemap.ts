@@ -3,6 +3,13 @@ import { getApiBase } from "@/utils/api";
 
 export const dynamic = "force-dynamic";
 
+interface SitemapBlog {
+  pageTitle?: string;
+  status?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://fantasyappdevelopment.com";
 
@@ -36,10 +43,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       if (resJson.status && Array.isArray(resJson.data)) {
         // Filter out drafts (status != 'checked') and entries without a valid pageTitle to prevent 404s
         const activeBlogs = resJson.data.filter(
-          (blog: any) => blog && blog.pageTitle && blog.status === "checked",
+          (blog: SitemapBlog) => blog && blog.pageTitle && blog.status === "checked",
         );
 
-        blogRoutes = activeBlogs.map((blog: any) => ({
+        blogRoutes = activeBlogs.map((blog: SitemapBlog) => ({
           url: `${baseUrl}/blogs/${blog.pageTitle}`,
           lastModified: new Date(
             blog.updatedAt || blog.createdAt || new Date(),

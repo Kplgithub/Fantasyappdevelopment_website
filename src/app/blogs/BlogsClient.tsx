@@ -89,7 +89,7 @@ export default function BlogsClient({
         } else {
           setBlogs([]);
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error(err);
         setError("Unable to load blogs. Please check your connection or try again later.");
       } finally {

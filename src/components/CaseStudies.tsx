@@ -29,6 +29,11 @@ import {
   memo,
 } from "react";
 
+
+type GtagWindow = Window & {
+  gtag?: (command: string, action: string, params?: Record<string, unknown>) => void;
+};
+
 // ─── Constants ───────────────────────────────────────────────
 const API_BASE = "https://api.fantasyappdevelopment.com";
 const SWIPE_THRESHOLD = 50;
@@ -227,8 +232,8 @@ function useAnalytics() {
     viewStartRef.current = Date.now();
     currentIndexRef.current = index;
 
-    if (typeof window !== "undefined" && (window as any).gtag) {
-      (window as any).gtag("event", "portfolio_impression", {
+    if (typeof window !== "undefined" && (window as GtagWindow).gtag) {
+      (window as GtagWindow).gtag?.("event", "portfolio_impression", {
         event_category: "Portfolio",
         event_label: item.title,
         item_id: item._id,
@@ -238,8 +243,8 @@ function useAnalytics() {
   }, []);
 
   const trackClick = useCallback((item: PortfolioItem) => {
-    if (typeof window !== "undefined" && (window as any).gtag) {
-      (window as any).gtag("event", "portfolio_click", {
+    if (typeof window !== "undefined" && (window as GtagWindow).gtag) {
+      (window as GtagWindow).gtag?.("event", "portfolio_click", {
         event_category: "Portfolio",
         event_label: item.title,
         item_id: item._id,

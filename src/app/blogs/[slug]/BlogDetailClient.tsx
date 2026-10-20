@@ -78,9 +78,13 @@ export default function BlogDetailClient({
         } else {
           setError("Article not found");
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error(err);
-        setError(err.message || "An error occurred while fetching the article.");
+        setError(
+          err instanceof Error && err.message
+            ? err.message
+            : "An error occurred while fetching the article."
+        );
       } finally {
         setLoading(false);
       }
