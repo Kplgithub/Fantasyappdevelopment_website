@@ -801,51 +801,60 @@ const CaseStudyCard = memo(function CaseStudyCard({
 });
 
 // ─── Custom Hook: usePortfolioData ───────────────────────────
+type PortfolioResult = { data: PortfolioItem[] } | { error: string };
+
+async function fetchPortfolioData(): Promise<PortfolioResult> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(`${API_BASE}/portfolio`, {
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const data = await response.json();
+    if (data.status && Array.isArray(data.data)) {
+      return { data: data.data };
+    }
+    throw new Error("Invalid response format");
+  } catch (err) {
+    console.error("Portfolio fetch error:", err);
+    if (err instanceof Error && err.name === "AbortError") {
+      return { error: "Request timed out. Please try again." };
+    }
+    return { error: "Failed to load portfolio. Please try again." };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 function usePortfolioData() {
   const [caseStudies, setCaseStudies] = useState<PortfolioItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
-  const loadPortfolio = useCallback(async () => {
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-      const response = await fetch(`${API_BASE}/portfolio`, {
-        signal: controller.signal,
-      });
-      clearTimeout(timeoutId);
-
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-      const data = await response.json();
-
-      if (data.status && Array.isArray(data.data)) {
-        setCaseStudies(data.data);
+  useEffect(() => {
+    let cancelled = false;
+    fetchPortfolioData().then((result) => {
+      if (cancelled) return;
+      if ("data" in result) {
+        setCaseStudies(result.data);
       } else {
-        throw new Error("Invalid response format");
+        setError(result.error);
       }
-    } catch (err) {
-      if (err instanceof Error && err.name === "AbortError") {
-        setError("Request timed out. Please try again.");
-      } else {
-        setError("Failed to load portfolio. Please try again.");
-      }
-      console.error("Portfolio fetch error:", err);
-    } finally {
       setLoading(false);
-    }
-  }, []);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]);
 
   const retry = useCallback(() => {
     setLoading(true);
     setError(null);
-    void loadPortfolio();
-  }, [loadPortfolio]);
-
-  useEffect(() => {
-    void loadPortfolio();
-  }, [loadPortfolio]);
+    setReloadKey((key) => key + 1);
+  }, []);
 
   return { caseStudies, loading, error, retry };
 }
