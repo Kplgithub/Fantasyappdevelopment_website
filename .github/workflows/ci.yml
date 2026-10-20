@@ -8,6 +8,10 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  checks: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,12 +27,32 @@ jobs:
         run: npm ci
 
       - name: Lint
+        id: lint
         run: npm run lint
 
+      # GitHub shows only the first 10 lint errors as annotations, so publish
+      # the full report as its own check run when lint fails.
+      - name: Publish full lint report
+        if: ${{ failure() && steps.lint.outcome == 'failure' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npx eslint . -f unix > lint-report.txt || true
+          head -c 60000 lint-report.txt > lint-summary.txt
+          gh api "repos/${{ github.repository }}/check-runs" \
+            -f name="ESLint report" \
+            -f head_sha="${{ github.event.pull_request.head.sha || github.sha }}" \
+            -f status=completed \
+            -f conclusion=neutral \
+            -f "output[title]=ESLint report" \
+            -F "output[summary]=@lint-summary.txt"
+
       - name: Type-check
+        if: ${{ !cancelled() }}
         run: npx tsc --noEmit
 
       - name: Build
+        if: ${{ !cancelled() }}
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
