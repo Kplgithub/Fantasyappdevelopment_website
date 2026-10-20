@@ -5,7 +5,8 @@ import {
   Percent, Megaphone, Crown, HelpCircle,
   UserCheck, RefreshCw, BarChart3, History,
   Calendar, Cpu, Sparkles, Bot, ShieldAlert,
-  Smartphone, Shuffle, Server
+  Smartphone, Shuffle, Server,
+  Bell, Building2, Gift, Languages, Layers, ShoppingBag, Tv, UserPlus
 } from "lucide-react";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -33,6 +34,14 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Smartphone,
   Shuffle,
   Server,
+  Bell,
+  Building2,
+  Gift,
+  Languages,
+  Layers,
+  ShoppingBag,
+  Tv,
+  UserPlus,
 };
 
 interface LucideIconProps {

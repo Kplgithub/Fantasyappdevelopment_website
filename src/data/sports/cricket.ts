@@ -16,7 +16,7 @@ export const cricketConfig: SportConfig = {
   stats: [
     { label: "Active Players", value: "5M+" },
     { label: "Matches Supported", value: "10,000+" },
-    { label: "API Uptime", value: "99.99%" },
+    { label: "API Uptime", value: "99.9%" },
   ],
   features: {
     user: [
@@ -138,7 +138,7 @@ export const cricketConfig: SportConfig = {
     {
       title: "Classic Fantasy League",
       description:
-        "Build a 11-player dream team including Batsmen, Bowlers, Wicket-keepers, and All-rounders before the match begins.",
+        "Build an 11-player dream team including Batsmen, Bowlers, Wicket-keepers, and All-rounders before the match begins.",
       badge: "Most Popular",
     },
     {

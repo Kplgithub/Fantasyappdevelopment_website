@@ -44,7 +44,7 @@ export default function GameFormats({
             </span>
           </h2>
           <p className="text-slate-600 mt-4 leading-relaxed">
-            Support standard rules or launch unique match challenges. Our system is fully customizable to handle any cricket layout league.
+            Support standard rules or launch unique match challenges. Our system is fully customizable to handle any league structure or scoring format.
           </p>
         </div>
 

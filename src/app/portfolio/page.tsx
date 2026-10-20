@@ -1,34 +1,13 @@
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import { getApiBase } from "@/utils/api";
 import PortfolioClient from "./PortfolioClient";
 
-export const metadata: Metadata = {
-  title: "Our Work Portfolio | Premium Web & Mobile Applications",
-  description: "Browse our portfolio of custom-built web design, e-commerce platforms, and mobile applications engineered with modern technologies.",
-  alternates: {
-    canonical: "/portfolio",
-  },
-  openGraph: {
-    title: "Our Work Portfolio | Premium Web & Mobile Applications",
-    description: "Browse our portfolio of custom-built web design, e-commerce platforms, and mobile applications engineered with modern technologies.",
-    url: "https://fantasyappdevelopment.com/portfolio",
-    type: "website",
-    images: [
-      {
-        url: "/fantasy-logo.webp",
-        width: 800,
-        height: 600,
-        alt: "Fantasy App Development Portfolio",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Our Work Portfolio | Premium Web & Mobile Applications",
-    description: "Browse our portfolio of custom-built web design, e-commerce platforms, and mobile applications engineered with modern technologies.",
-    images: ["/fantasy-logo.webp"],
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Fantasy Sports App Portfolio | Fantasy App Development",
+  description: "Explore fantasy sports apps, websites and platforms built by Fantasy App Development for startups and sports businesses worldwide.",
+  path: "/portfolio",
+});
 
 export const dynamic = "force-dynamic";
 

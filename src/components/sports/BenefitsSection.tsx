@@ -113,7 +113,7 @@ export default function BenefitsSection({
       desc: "There is no doubt that fantasy cricket is gaining immense popularity, which makes it a very profitable opportunity for ventures wanting to join the online gaming industry. The process of developing a fantasy cricket app can help you get a platform that will attract true cricket fanatics, engage them, and offer numerous sources of income. No matter whether you have a newly formed company or want to expand your current one, collaborating with a proven Fantasy Cricket App Development Company can help you get a secure and scalable platform for the future.",
       icon: TrendingUp,
       glow: "from-brand-indigo/10 to-transparent",
-      image: "/cricket-revenue.png",
+      image: "/cricket-revenue.webp",
     },
     {
       num: "02",
@@ -137,7 +137,7 @@ export default function BenefitsSection({
       ),
       icon: Cpu,
       glow: "from-brand-indigo/10 to-transparent",
-      image: "/cricket-ecosystem.png",
+      image: "/cricket-ecosystem.webp",
     },
     {
       num: "03",
@@ -145,7 +145,7 @@ export default function BenefitsSection({
       desc: "In case you're seeking fantasy cricket app development services in India, or if you're planning to take the app global, you have to consider an appropriate development partner. While the cost involved in developing a fantasy cricket app will vary according to features, integration, and customization, there is no doubt that an appropriately developed platform will offer great value through increased user satisfaction, enhanced efficiency, and scalable infrastructure.",
       icon: Globe,
       glow: "from-brand-indigo/10 to-transparent",
-      image: "/cricket-scale.png",
+      image: "/platform-scale.webp",
     },
   ];
 
@@ -254,13 +254,22 @@ export default function BenefitsSection({
 
                     <div className={`md:col-span-5 relative w-full aspect-square ${idx % 2 === 1 ? "md:order-1" : ""}`}>
                       <div className="absolute inset-0 bg-gradient-to-br from-indigo-100 to-transparent rounded-2xl opacity-40 blur-lg pointer-events-none group-hover:scale-105 transition-transform duration-500" />
-                      <Image
-                        src={b.image}
-                        alt={b.title}
-                        width={300}
-                        height={300}
-                        className="relative z-10 w-full h-full object-cover rounded-2xl border border-slate-100 shadow-sm group-hover:scale-[1.03] transition-transform duration-500"
-                      />
+                      {b.image ? (
+                        <Image
+                          src={b.image}
+                          alt={b.title}
+                          width={300}
+                          height={300}
+                          className="relative z-10 w-full h-full object-cover rounded-2xl border border-slate-100 shadow-sm group-hover:scale-[1.03] transition-transform duration-500"
+                        />
+                      ) : (
+                        <div
+                          aria-hidden="true"
+                          className="relative z-10 w-full h-full rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-cyan-50 shadow-sm flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-500"
+                        >
+                          <Icon className="h-24 w-24 text-brand-indigo/70" strokeWidth={1.25} />
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>

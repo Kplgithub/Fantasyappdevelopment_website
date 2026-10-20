@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import Hero from "@/components/Hero";
 import SportsSelector from "@/components/SportsSelector";
 import Features from "@/components/Features";
@@ -12,36 +13,11 @@ import { getApiBase } from "@/utils/api";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Fantasy Sports App Development Company | Fantasy App Development",
-  description:
-    "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
-  alternates: {
-    canonical: "https://fantasyappdevelopment.com/",
-  },
-  openGraph: {
-    title: "Fantasy Sports App Development Company | Fantasy App Development",
-    description:
-      "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
-    url: "https://fantasyappdevelopment.com/",
-    type: "website",
-    images: [
-      {
-        url: "/fantasy-logo.webp",
-        width: 800,
-        height: 600,
-        alt: "Fantasy App Development Logo",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Fantasy Sports App Development Company | Fantasy App Developer",
-    description:
-      "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
-    images: ["/fantasy-logo.webp"],
-  },
-};
+  description: "Want to build a fantasy sports app? Hire Fantasy App Development to develop the best fantasy sports app at a reasonable price. Call now on 95719 99427.",
+  path: "/",
+});
 
 export default async function Home() {
   let testimonials = [];

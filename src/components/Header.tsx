@@ -51,7 +51,7 @@ export default function Header() {
             <Link href="/" className="flex items-center gap-2">
               <Image
                 src="/fantasy-logo.webp"
-                alt="FantasyApp Logo"
+                alt="Fantasy App Development"
                 width={612}
                 height={408}
                 className="h-24 w-auto object-contain"
@@ -133,7 +133,7 @@ export default function Header() {
               href="/contact"
               className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_10px_25px_rgba(16,120,248,0.15)] hover:scale-[1.02] transition-all duration-200 cursor-pointer"
             >
-              Book Free Demo
+              Book a Free Demo
             </Link>
           </div>
 
@@ -183,13 +183,13 @@ export default function Header() {
           >
             Home
           </Link>
-          <a
-            href="#about"
+          <Link
+            href="/about-us"
             onClick={() => setIsOpen(false)}
             className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
           >
             About Us
-          </a>
+          </Link>
 
           {/* Mobile Dropdown Collapsible */}
           <div>
@@ -249,7 +249,7 @@ export default function Header() {
               onClick={() => setIsOpen(false)}
               className="block w-full text-center py-3 rounded-full text-base font-semibold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_4px_15px_rgba(16,120,248,0.15)] transition-all"
             >
-              Book Demo
+              Book a Free Demo
             </Link>
           </div>
         </div>

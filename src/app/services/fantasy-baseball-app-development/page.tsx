@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import { baseballConfig } from "@/data/sports/baseball";
 import SportHero from "@/components/sports/SportHero";
 import BenefitsSection from "@/components/sports/BenefitsSection";
@@ -13,15 +14,12 @@ import TournamentsSection from "@/components/sports/TournamentsSection";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Fantasy Baseball App Development | Fantasy Baseball App Developer",
-  description:
-    "Develop a scalable fantasy baseball application with Fantasy App Development. We provide custom and MLB-like fantasy baseball app development services.",
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  description: "Develop a scalable fantasy baseball application with Fantasy App Development. We provide custom and MLB-like fantasy baseball app development services.",
+  path: "/services/fantasy-baseball-app-development",
+  image: "/hero_section_img.webp",
+});
 
 export default function FantasyBaseballDevelopmentPage() {
   const cfg = baseballConfig;
@@ -43,9 +41,10 @@ export default function FantasyBaseballDevelopmentPage() {
       <BenefitsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        benefits={cfg.benefits}
       />
 
-      <CloneAppSection />
+      <CloneAppSection config={cfg.cloneApp} />
 
       <SportFeatures
         sportName={cfg.name}
@@ -92,6 +91,9 @@ export default function FantasyBaseballDevelopmentPage() {
       <TournamentsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        description={cfg.tournaments?.description}
+        groups={cfg.tournaments?.groups}
       />
 
       <WhyChooseSection

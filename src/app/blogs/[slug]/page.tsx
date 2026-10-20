@@ -2,7 +2,9 @@ export const dynamic = "force-dynamic";
 
 import BlogDetailClient from "./BlogDetailClient";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getApiBase } from "@/utils/api";
+import { extractJsonLd, jsonLdString } from "@/utils/sanitizeHtml";
 
 function getExcerpt(htmlContent?: string, maxLength = 160): string {
   if (!htmlContent) return "";
@@ -62,7 +64,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const slug = resolvedParams.slug;
 
   const defaultMeta = {
-    title: "Blog Detail",
+    title: "Blog | Fantasy App Development",
     alternates: {
       canonical: `/blogs/${slug}`,
     },
@@ -75,7 +77,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   ) {
     const title = "How to Build a Fantasy App That Users Love";
     const desc = "Learn how to build a fantasy sports app users love with expert insights from Fantasy App Development. Explore features, technology, costs, and growth tips.";
-    const ogImg = "https://fantasyappdevelopment.com/fantasy-logo.webp";
+    const ogImg = "https://fantasyappdevelopment.com/og-image.jpg";
 
     return {
       title,
@@ -88,7 +90,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         description: desc,
         url: `https://fantasyappdevelopment.com/blogs/${slug}`,
         type: "article",
-        images: [{ url: ogImg, width: 800, height: 600, alt: title }],
+        images: [{ url: ogImg, width: 1200, height: 630, alt: title }],
       },
       twitter: {
         card: "summary_large_image",
@@ -112,7 +114,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
           ? (blog.image.startsWith("http")
             ? blog.image
             : `${getApiBase()}/${blog.image.startsWith("/") ? blog.image.slice(1) : blog.image}`)
-          : "https://fantasyappdevelopment.com/fantasy-logo.webp";
+          : "https://fantasyappdevelopment.com/og-image.jpg";
 
         const title = blog.titleTag || blog.title;
 
@@ -184,24 +186,28 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
   let jsonLd = null;
   let faqJsonLd = null;
-  let blogMeta = "";
+  let metaJsonLd: unknown[] = [];
   let blogData = null;
+  let isMissing = false;
 
   try {
     const response = await fetch(`${getApiBase()}/blog/${slug}`);
+    if (response.status === 404) {
+      isMissing = true;
+    }
     if (response.ok) {
       const resJson = await response.json();
       if (resJson.status && resJson.data) {
         const blog = resJson.data;
         blogData = blog;
-        blogMeta = blog.meta || "";
+        metaJsonLd = extractJsonLd(blog.meta);
         const description = blog.description || getExcerpt(blog.additionalData, 160);
 
         const imageUrl = blog.image
           ? (blog.image.startsWith("http")
             ? blog.image
             : `${getApiBase()}/${blog.image.startsWith("/") ? blog.image.slice(1) : blog.image}`)
-          : "https://fantasyappdevelopment.com/fantasy-logo.webp";
+          : "https://fantasyappdevelopment.com/og-image.jpg";
 
         jsonLd = {
           "@context": "https://schema.org",
@@ -259,26 +265,32 @@ export default async function BlogDetailPage({ params }: PageProps) {
     console.error("Error pre-fetching blog schema for structured data:", err);
   }
 
+  // Return a real 404 status for unknown slugs instead of a 200 "not found" page.
+  if (isMissing) {
+    notFound();
+  }
+
   return (
     <>
       {jsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
         />
       )}
       {faqJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(faqJsonLd) }}
         />
       )}
-      {blogMeta && (
-        <div
-          dangerouslySetInnerHTML={{ __html: blogMeta }}
-          style={{ display: "none" }}
+      {metaJsonLd.map((data, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdString(data) }}
         />
-      )}
+      ))}
       <BlogDetailClient slug={slug} initialBlog={blogData} />
     </>
   );

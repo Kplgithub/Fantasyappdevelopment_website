@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import { basketballConfig } from "@/data/sports/basketball";
 import SportHero from "@/components/sports/SportHero";
 import BenefitsSection from "@/components/sports/BenefitsSection";
@@ -14,16 +15,12 @@ import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import AiSection from "@/components/sports/AiSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 
-export const metadata: Metadata = {
-  title:
-    "Fantasy Basketball App Development | Fantasy Basketball App Developer",
-  description:
-    "Develop a scalable fantasy basketball application with Fantasy App Development. We provide custom and NBA-like fantasy basketball app development services.",
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Fantasy Basketball App Development | Fantasy Basketball App Developer",
+  description: "Develop a scalable fantasy basketball application with Fantasy App Development. We provide custom and NBA-like fantasy basketball app development services.",
+  path: "/services/fantasy-basketball-app-development",
+  image: "/ai-fantasy-basketball.webp",
+});
 
 export default function FantasyBasketballDevelopmentPage() {
   const cfg = basketballConfig;
@@ -36,7 +33,7 @@ export default function FantasyBasketballDevelopmentPage() {
         "@id":
           "https://fantasyappdevelopment.com/services/fantasy-basketball-app-development/#localbusiness",
         name: "Fantasy App Development",
-        image: "https://fantasyappdevelopment.com/ai-fantasy-basketball.png",
+        image: "https://fantasyappdevelopment.com/ai-fantasy-basketball.webp",
         url: "https://fantasyappdevelopment.com/services/fantasy-basketball-app-development",
         telephone: "+91-9571999427",
         areaServed: "Worldwide",

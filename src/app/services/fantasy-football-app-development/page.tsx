@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import { footballConfig } from "@/data/sports/football";
 import SportHero from "@/components/sports/SportHero";
 import BenefitsSection from "@/components/sports/BenefitsSection";
@@ -14,15 +15,12 @@ import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import AiSection from "@/components/sports/AiSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Fantasy Football App Development Company | Build an App Like FPL",
-  description:
-    "Develop a feature-rich fantasy football app with AI, live football APIs, secure wallet integration, and scalable architecture. Get a free consultation today.",
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  description: "Develop a feature-rich fantasy football app with AI, live football APIs, secure wallet integration, and scalable architecture. Get a free consultation today.",
+  path: "/services/fantasy-football-app-development",
+  image: "/hero-sports.webp",
+});
 
 export default function FantasyFootballDevelopmentPage() {
   const cfg = footballConfig;

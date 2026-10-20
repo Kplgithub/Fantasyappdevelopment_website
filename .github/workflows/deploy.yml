@@ -17,6 +17,10 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           port: ${{ secrets.EC2_PORT }}
           script: |
+            # Stop at the first failing command so a failed install or build
+            # never reloads the running site.
+            set -e
+
             # Load user's full shell environment (loads PATH, NVM, and global npm packages like pm2)
             source ~/.bashrc 2>/dev/null || true
             source ~/.profile 2>/dev/null || true

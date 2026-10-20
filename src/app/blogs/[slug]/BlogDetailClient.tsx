@@ -1,5 +1,6 @@
 "use client";
 
+import { sanitizeHtml } from "@/utils/sanitizeHtml";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Calendar, User, ArrowLeft, Loader2, Sparkles, BookOpen, Clock, AlertTriangle } from "lucide-react";
@@ -224,7 +225,7 @@ export default function BlogDetailClient({
             <div className="p-8 md:p-12 pt-10 space-y-12">
               <div
                 className="rich-text-content max-w-none"
-                dangerouslySetInnerHTML={{ __html: blog.additionalData || "" }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(blog.additionalData) }}
               />
 
               {blog.faqs && blog.faqs.length > 0 && (

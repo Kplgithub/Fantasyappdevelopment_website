@@ -1,17 +1,17 @@
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import ContactForm from "@/components/contact/ContactForm";
-import ContactPageFooter from "@/components/contact/ContactPageFooter";
 
-export const metadata: Metadata = {
-  title: "Contact Our Fantasy Sports Scoping Engineers | FantasyApp Solutions",
-  description: "Schedule a scoping call with our software development team. Get tailormade estimation sheets, live product walkthroughs, and scoping blue prints.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Us | Get a Fantasy Sports App Quote",
+  description: "Talk to our fantasy sports app developers. Share your idea and get a tailor-made estimate, a live product demo, and a project roadmap.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <div className="bg-white min-h-screen">
       <ContactForm />
-       {/* <ContactPageFooter /> */}
     </div>
   );
 }

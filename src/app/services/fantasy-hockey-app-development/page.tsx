@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import { hockeyConfig } from "@/data/sports/hockey";
 import SportHero from "@/components/sports/SportHero";
 import BenefitsSection from "@/components/sports/BenefitsSection";
@@ -13,15 +14,12 @@ import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import AiSection from "@/components/sports/AiSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Fantasy Hockey App Development Company | Fantasy App Development",
-  description:
-    "Build AI-powered fantasy hockey apps with Fantasy App Development. Get custom & white-label solutions with live sports APIs, secure payments, and scalable platforms.",
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  description: "Build AI-powered fantasy hockey apps with Fantasy App Development. Get custom & white-label solutions with live sports APIs, secure payments, and scalable platforms.",
+  path: "/services/fantasy-hockey-app-development",
+  image: "/hero_section_img.webp",
+});
 
 export default function FantasyHockeyDevelopmentPage() {
   const cfg = hockeyConfig;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
 interface FAQItem {
@@ -40,6 +40,8 @@ export default function BlogFAQs({ faqs }: BlogFAQsProps) {
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : index)}
+                aria-expanded={isOpen}
+                aria-controls={`blog-faq-answer-${index}`}
                 className="w-full flex justify-between items-center px-6 py-5 text-left font-outfit font-bold text-slate-800 hover:text-brand-indigo transition-colors gap-4"
               >
                 <h3 className="text-base sm:text-lg leading-snug font-bold">{faq.question}</h3>
@@ -50,21 +52,19 @@ export default function BlogFAQs({ faqs }: BlogFAQsProps) {
                 />
               </button>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.25, ease: "easeInOut" }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-6 pb-6 pt-1 text-sm text-slate-600 leading-relaxed font-normal border-t border-slate-100/50 mt-1 pt-4">
-                      {faq.answer}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Answer stays in the HTML (collapsed) so search engines can read it. */}
+              <motion.div
+                id={`blog-faq-answer-${index}`}
+                initial={false}
+                animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                transition={{ duration: 0.25, ease: "easeInOut" }}
+                className="overflow-hidden"
+                aria-hidden={!isOpen}
+              >
+                <div className="px-6 pb-6 pt-1 text-sm text-slate-600 leading-relaxed font-normal border-t border-slate-100/50 mt-1 pt-4">
+                  {faq.answer}
+                </div>
+              </motion.div>
             </div>
           );
         })}
