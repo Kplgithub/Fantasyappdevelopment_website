@@ -69,12 +69,12 @@ export default function SportFAQs({
 
             <p className="text-slate-600 mt-4 leading-relaxed text-sm">
               Got questions about integrations, security, or legal setups?
-              We're here to help with clear, honest answers to the most common
+              We&apos;re here to help with clear, honest answers to the most common
               queries.
             </p>
 
             <p className="text-sm text-slate-500 mt-4">
-              Can't find what you're looking for?{" "}
+              Can&apos;t find what you&apos;re looking for?{" "}
               <a
                 href="#contact"
                 className="text-blue-600 font-semibold hover:text-blue-700 hover:underline transition-colors"

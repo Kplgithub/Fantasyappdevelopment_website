@@ -337,7 +337,7 @@ export default function Testimonials({ initialTestimonials = [] }: TestimonialsP
   );
 
   const VISIBLE_ITEMS = 4;
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [slideIndex, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   // Total slides - no repeats, clean pagination
@@ -346,12 +346,8 @@ export default function Testimonials({ initialTestimonials = [] }: TestimonialsP
     return Math.ceil(testimonialsWithImages.length / VISIBLE_ITEMS);
   }, [testimonialsWithImages.length]);
 
-  // Reset if out of bounds
-  useEffect(() => {
-    if (currentSlide >= totalSlides && totalSlides > 0) {
-      setCurrentSlide(0);
-    }
-  }, [totalSlides, currentSlide]);
+  // Fall back to the first slide if the list shrank.
+  const currentSlide = slideIndex >= totalSlides ? 0 : slideIndex;
 
   // Get current slide items - NO REPEATS
   const currentItems = useMemo(() => {

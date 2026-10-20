@@ -59,7 +59,7 @@ const defaultStyles = [
   },
 ];
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, React.ElementType> = {
   Trophy,
   Zap,
   Shield,

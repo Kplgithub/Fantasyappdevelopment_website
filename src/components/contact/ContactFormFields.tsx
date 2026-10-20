@@ -357,7 +357,7 @@ export function ContactFormFields({
       {!isFooter && (
         <div className="text-xs text-slate-400 flex items-center gap-1.5">
           <span className="inline-block w-1 h-1 bg-slate-300 rounded-full" />
-          We'll never share your information with third parties
+          We&apos;ll never share your information with third parties
         </div>
       )}
       

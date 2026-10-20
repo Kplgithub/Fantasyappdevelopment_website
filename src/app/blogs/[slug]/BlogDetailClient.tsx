@@ -52,9 +52,8 @@ export default function BlogDetailClient({
   useEffect(() => {
     if (!slug) return;
 
+    // Already rendered from server data (state was initialised from it).
     if (initialBlog && initialBlog.pageTitle === slug) {
-      setBlog(initialBlog);
-      setLoading(false);
       return;
     }
 

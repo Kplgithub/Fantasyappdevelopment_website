@@ -217,11 +217,11 @@ function PreloadNextImage({ src }: { src: string | null }) {
 
 // ─── Analytics Hook ──────────────────────────────────────────
 function useAnalytics() {
-  const viewStartRef = useRef<number>(Date.now());
+  const viewStartRef = useRef<number>(0);
   const currentIndexRef = useRef<number>(0);
 
   const trackView = useCallback((item: PortfolioItem, index: number) => {
-    const timeSpent = Date.now() - viewStartRef.current;
+    const timeSpent = viewStartRef.current ? Date.now() - viewStartRef.current : 0;
     if (currentIndexRef.current !== index && timeSpent > 500) {
       if (process.env.NODE_ENV === "development") {
         console.info(
@@ -379,11 +379,9 @@ function ProjectImage({
   fallbackClass: string;
   priority?: boolean;
 }) {
-  const [imgError, setImgError] = useState(false);
-
-  useEffect(() => {
-    setImgError(false);
-  }, [src]);
+  // Remember which src failed, so a new src is tried again automatically.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const imgError = failedSrc !== null && failedSrc === src;
 
   if (!src || imgError) {
     return (
@@ -403,7 +401,7 @@ function ProjectImage({
         sizes="(max-width: 768px) 100vw, 50vw"
         unoptimized
         priority={priority}
-        onError={() => setImgError(true)}
+        onError={() => setFailedSrc(src)}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
@@ -808,11 +806,8 @@ function usePortfolioData() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchPortfolio = useCallback(async () => {
+  const loadPortfolio = useCallback(async () => {
     try {
-      setLoading(true);
-      setError(null);
-
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 10000);
 
@@ -842,11 +837,17 @@ function usePortfolioData() {
     }
   }, []);
 
-  useEffect(() => {
-    fetchPortfolio();
-  }, [fetchPortfolio]);
+  const retry = useCallback(() => {
+    setLoading(true);
+    setError(null);
+    void loadPortfolio();
+  }, [loadPortfolio]);
 
-  return { caseStudies, loading, error, retry: fetchPortfolio };
+  useEffect(() => {
+    void loadPortfolio();
+  }, [loadPortfolio]);
+
+  return { caseStudies, loading, error, retry };
 }
 
 // ─── Custom Hook: useCarousel ────────────────────────────────

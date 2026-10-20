@@ -42,12 +42,9 @@ export default function LeadPopup() {
   const hasTriggeredRef = useRef(false);
 
   useEffect(() => {
-    const submitted = readStorage("local", "lead-popup-submitted") === "true";
-    setHasSubmitted(submitted);
-  }, []);
-
-  useEffect(() => {
     if (hasSubmitted) return;
+    // Never show again after the visitor has submitted the form.
+    if (readStorage("local", "lead-popup-submitted") === "true") return;
     // Show the popup at most once per browser session.
     if (readStorage("session", "lead-popup-shown") === "true") return;
 
@@ -250,7 +247,8 @@ export default function LeadPopup() {
                         key={i}
                         className={`absolute w-1.5 h-1.5 ${color} rounded-sm`}
                         initial={{
-                          x: Math.random() * 100 + "%",
+                          // Deterministic spread (no Math.random during render).
+                          x: ((i * 37) % 100) + "%",
                           y: "-10%",
                           opacity: 0,
                           rotate: 0,
@@ -261,9 +259,9 @@ export default function LeadPopup() {
                           rotate: 360,
                         }}
                         transition={{
-                          duration: Math.random() * 4 + 4,
+                          duration: 4 + ((i * 1.7) % 4),
                           repeat: Infinity,
-                          delay: Math.random() * 5,
+                          delay: (i * 0.9) % 5,
                           ease: "linear",
                         }}
                       />

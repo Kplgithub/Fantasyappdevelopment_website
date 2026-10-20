@@ -24,7 +24,7 @@ export default function ContactForm() {
             <Sparkles className="h-3.5 w-3.5" /> Get in Touch
           </div> */}
           <h1 className="font-outfit text-4xl sm:text-5xl font-extrabold text-slate-900 mb-4">
-            Let's build something <span className="text-brand-indigo">epic</span> together
+            Let&apos;s build something <span className="text-brand-indigo">epic</span> together
           </h1>
           <p className="text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Have an idea for a fantasy sports platform or need a custom white-label solution? Reach out and our team will guide you through the process.

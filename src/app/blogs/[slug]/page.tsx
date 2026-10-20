@@ -291,7 +291,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: jsonLdString(data) }}
         />
       ))}
-      <BlogDetailClient slug={slug} initialBlog={blogData} />
+      <BlogDetailClient key={slug} slug={slug} initialBlog={blogData} />
     </>
   );
 }
