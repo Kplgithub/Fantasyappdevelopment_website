@@ -56,7 +56,7 @@ jobs:
           {
             echo "## ESLint"
             echo '```'
-            npx eslint . -f unix 2>&1 | sed "s#$GITHUB_WORKSPACE/##" || true
+            npx eslint . --no-color 2>&1 | sed "s#$GITHUB_WORKSPACE/##" || true
             echo '```'
             echo "## Build (last 120 lines)"
             echo '```'
