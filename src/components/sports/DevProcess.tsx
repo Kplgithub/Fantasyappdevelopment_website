@@ -271,7 +271,7 @@ function SidePreview({
                   strokeWidth={2}
                 />
                 <span className="text-[10px] font-medium text-white/80 italic leading-tight">
-                  "{meta.humanNote}"
+                  &ldquo;{meta.humanNote}&rdquo;
                 </span>
               </div>
             </motion.div>
@@ -751,12 +751,12 @@ export default function DevProcess({
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/10">
                 <Coffee className="h-4 w-4 text-white/70" strokeWidth={2} />
                 <span className="text-[10px] font-bold text-white/60 uppercase tracking-widest">
-                  Let's talk
+                  Let&apos;s talk
                 </span>
               </div>
               <div>
                 <h3 className="font-outfit text-2xl md:text-3xl font-bold text-white mb-2">
-                  Got an idea? Let's chat.
+                  Got an idea? Let&apos;s chat.
                 </h3>
                 <p className="text-white/50 text-sm max-w-md">
                   No pressure. Just a real conversation about your project.

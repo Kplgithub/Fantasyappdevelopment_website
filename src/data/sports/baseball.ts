@@ -7,7 +7,7 @@ export const baseballConfig: SportConfig = {
   subtitle: "MLB-Ready Fantasy Platform",
   heroDescription:
     "We deliver full-scale fantasy baseball app development services to build custom platforms with live MLB feeds, snake and auction drafts, and advanced stats calculations. Keep users hooked with interactive features like daily fantasy lineups, season-long rotisserie contests, and secure payments.",
-  heroImage: "/hero-sports.webp",
+  heroImage: "/hero_section_img.webp",
   accentGradient: "from-blue-700 via-indigo-600 to-red-500",
   accentGlow: "from-blue-700/10 via-indigo-600/5 to-red-500/10",
   badgeBg: "bg-blue-50 border-blue-100 text-blue-700",
@@ -265,4 +265,159 @@ export const baseballConfig: SportConfig = {
         "Yes, we implement modern encryption standards, secure checkout integrations, and advanced bot prevention layers.",
     },
   ],
+
+  benefits: {
+    title: "Why Invest in Fantasy Baseball App Development?",
+    subtitle:
+      "Baseball's long, game-every-day season gives fantasy platforms more contests, more user sessions, and more revenue days than almost any other sport.",
+    items: [
+      {
+        num: "01",
+        title: "A Long Season With Daily Engagement",
+        desc: "The MLB regular season runs for about six months with games almost every day. That gives a fantasy baseball app a steady flow of daily contests, season-long leagues, and playoff specials. Users return every day to set lineups, follow probable pitchers, and track live box scores, which keeps engagement and retention high.",
+        image: "/hero_section_img.webp",
+      },
+      {
+        num: "02",
+        title: "Multiple Revenue Streams",
+        desc: "A fantasy baseball platform can earn from paid contests and entry fees, premium memberships, draft tools, sponsorships, advertising, referral programs, and in-app purchases. Head-to-head, rotisserie, points leagues, and daily fantasy formats each attract a different type of player, so one platform can serve casual fans and serious managers alike.",
+      },
+      {
+        num: "03",
+        title: "Custom & Scalable Platforms",
+        desc: "At Fantasy App Development, we build custom fantasy baseball apps and white-label fantasy baseball software around your business rules. Our platforms support hitter and pitcher scoring categories, live stat feeds, secure wallets, and cloud infrastructure that scales for opening day, trade deadline, and postseason traffic.",
+        image: "/platform-scale.webp",
+      },
+    ],
+  },
+  cloneApp: {
+    title: "Build Apps Like Leading Fantasy Baseball Platforms",
+    description:
+      "Launch a fantasy baseball platform inspired by the formats fans already know, with your own branding, scoring rules, and monetization model.",
+    clones: [
+      {
+        title: "MLB Fantasy-Style Platform",
+        brand: "MLB Fantasy",
+        desc: "A full fantasy baseball platform with player selection, roster management, live statistics, fantasy points, and league standings, built around official-style MLB data feeds.",
+        badgeText: "Official Benchmark",
+        features: [
+          "Live MLB Statistics Feed",
+          "Hitter & Pitcher Scoring",
+          "Dynamic Leaderboards",
+          "Branded Contests",
+        ],
+      },
+      {
+        title: "ESPN Fantasy Baseball-Style App",
+        brand: "ESPN Fantasy Baseball",
+        desc: "Season-long leagues with live draft rooms, waiver wire, trades, head-to-head matchups, rankings, and notifications.",
+        badgeText: "Season-Long Standard",
+        features: [
+          "Snake & Auction Drafts",
+          "Waiver Wire & Trade Engine",
+          "Head-to-Head Matchups",
+          "Push Notifications",
+        ],
+      },
+      {
+        title: "Yahoo Fantasy Baseball-Style App",
+        brand: "Yahoo Fantasy Baseball",
+        desc: "Public and private leagues with rotisserie and points scoring, player rankings, live updates, and deep stat categories.",
+        badgeText: "Highly Versatile",
+        features: [
+          "Rotisserie & Points Leagues",
+          "Custom Stat Categories",
+          "Player Rankings",
+          "Multi-Platform Support",
+        ],
+      },
+      {
+        title: "Daily Fantasy Baseball App",
+        brand: "Daily Fantasy",
+        desc: "Fast daily contests with salary caps, late swap, probable-pitcher data, and instant prize settlement.",
+        badgeText: "Daily Format",
+        features: [
+          "Salary-Cap Lineups",
+          "Late Swap Support",
+          "Instant Settlement",
+          "Contest Lobby & Filters",
+        ],
+      },
+    ],
+  },
+  solutions: {
+    badgeText: "Tailored Engineering",
+    title: "Fantasy Baseball App Development Solutions",
+    description:
+      "From a first launch to an enterprise platform, we build fantasy baseball products for startups, sports media companies, and gaming businesses.",
+    items: [
+      {
+        title: "Custom Fantasy Baseball App Development",
+        desc: "A platform built around your ideas: your scoring rules, contest types, branding, and payment flows, with full control over the product roadmap.",
+        iconName: "Sliders",
+        highlights: ["Custom Branding & UI", "Tailored Scoring Rules", "Secure Wallets", "Advanced Analytics"],
+      },
+      {
+        title: "White Label Fantasy Baseball Software",
+        desc: "A ready-to-customize fantasy baseball product with registration, contests, live data, wallets, and an admin panel, so you can launch quickly.",
+        iconName: "Zap",
+        highlights: ["Rapid Market Launch", "Turnkey Admin Panel", "Live Sports Data API", "Custom Business Rules"],
+      },
+      {
+        title: "Fantasy Baseball Website Development",
+        desc: "Responsive fantasy baseball websites with live box scores, player stats, draft tools, and league management that work on desktop and mobile.",
+        iconName: "Globe",
+        highlights: ["Responsive Design", "Fast Page Loading", "SEO-Ready Architecture", "Live Box Scores"],
+      },
+      {
+        title: "Android & iOS Fantasy Baseball Apps",
+        desc: "Native mobile apps with lineup alerts, live scoring, probable-pitcher updates, and secure in-app payments.",
+        iconName: "Smartphone",
+        highlights: ["Native Android & iOS", "Live Scores & Alerts", "Secure Payments", "Smooth Navigation"],
+      },
+      {
+        title: "Cross-Platform Fantasy Baseball Apps",
+        desc: "One shared codebase in Flutter or React Native for Android and iOS, for faster releases and lower maintenance cost.",
+        iconName: "Shuffle",
+        highlights: ["Single Codebase", "Flutter & React Native", "Faster Time-to-Market", "Lower Maintenance"],
+      },
+      {
+        title: "Enterprise Fantasy Baseball Solutions",
+        desc: "High-concurrency platforms for large user bases, many simultaneous contests, and heavy transaction volume.",
+        iconName: "Building2",
+        highlights: ["High Concurrency", "Cloud-Native Architecture", "Automated Contests", "Multi-Tier Security"],
+      },
+    ],
+  },
+  tournaments: {
+    description:
+      "Our fantasy baseball apps cover the major professional and international competitions, with live stats and scoring for every game on the schedule.",
+    groups: [
+      {
+        category: "Major League Baseball",
+        items: [
+          { name: "MLB Regular Season", popular: true },
+          { name: "MLB Postseason", popular: true },
+          { name: "World Series", popular: true },
+          { name: "MLB All-Star Game", popular: false },
+        ],
+      },
+      {
+        category: "International Competitions",
+        items: [
+          { name: "World Baseball Classic", popular: true },
+          { name: "WBSC Premier12", popular: false },
+        ],
+      },
+      {
+        category: "Professional Leagues Worldwide",
+        items: [
+          { name: "Nippon Professional Baseball (NPB)", popular: true },
+          { name: "KBO League", popular: true },
+          { name: "Chinese Professional Baseball League (CPBL)", popular: false },
+          { name: "Caribbean Series", popular: false },
+        ],
+      },
+    ],
+  },
 };

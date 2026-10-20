@@ -7,6 +7,10 @@ import ReCAPTCHA from "react-google-recaptcha";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 
+// reCAPTCHA site keys are public by design; the env variable allows a different key per environment.
+const RECAPTCHA_SITE_KEY =
+  process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "6LfFkkwtAAAAAOz1Xf7colWKlRDUHqqSe16bZtdQ";
+
 interface ContactFormFieldsProps {
   recaptchaBadge?: "bottomleft" | "bottomright";
   onSuccess?: (name: string) => void;
@@ -182,7 +186,7 @@ export function ContactFormFields({
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className={`block font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'} mb-1.5`}>
+          <label htmlFor="name" className={`block font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'} mb-1.5`}>
             Full Name *
           </label>
           <input
@@ -198,7 +202,7 @@ export function ContactFormFields({
           )}
         </div>
         <div>
-          <label className={`block font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'} mb-1.5`}>
+          <label htmlFor="email" className={`block font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'} mb-1.5`}>
             Email Address *
           </label>
           <input
@@ -217,29 +221,42 @@ export function ContactFormFields({
       
   <div>
   <label
+    htmlFor="phone"
     className={`block font-medium text-slate-700 ${
       isFooter ? "text-xs" : "text-sm"
     } mb-1.5`}
   >
-    Phone Number
+    Phone Number *
   </label>
 
   <PhoneInput
     country={"in"}
     enableSearch
     value={formData.phone}
-    onChange={(phone) =>
+    onChange={(phone) => {
       setFormData((prev) => ({
         ...prev,
         phone,
-      }))
-    }
+      }));
+      if (errors.phone) {
+        setErrors((prev) => {
+          const next = { ...prev };
+          delete next.phone;
+          return next;
+        });
+      }
+    }}
+    specialLabel=""
+    inputProps={{ id: "phone", name: "phone" }}
     inputClass="!w-full !h-[46px] !pl-14 !rounded-lg !border !border-slate-200 focus:!border-brand-indigo"
     buttonClass="!border-slate-200 !rounded-l-lg"
     dropdownClass="!z-50"
     searchClass="!w-full"
     placeholder="Enter phone number"
   />
+  {errors.phone && (
+    <p className="text-xs text-red-500 mt-1">{errors.phone}</p>
+  )}
 </div>
 
 <div>
@@ -285,6 +302,14 @@ export function ContactFormFields({
       Basketball App Development
     </option>
 
+    <option value="Hockey App Development">
+      Hockey App Development
+    </option>
+
+    <option value="Baseball App Development">
+      Baseball App Development
+    </option>
+
     <option value="Kabaddi App Development">
       Kabaddi App Development
     </option>
@@ -313,7 +338,7 @@ export function ContactFormFields({
   )}
 </div>
       <div>
-        <label className={`block font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'} mb-1.5`}>
+        <label htmlFor="message" className={`block font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'} mb-1.5`}>
           Message *
         </label>
         <textarea
@@ -332,14 +357,14 @@ export function ContactFormFields({
       {!isFooter && (
         <div className="text-xs text-slate-400 flex items-center gap-1.5">
           <span className="inline-block w-1 h-1 bg-slate-300 rounded-full" />
-          We'll never share your information with third parties
+          We&apos;ll never share your information with third parties
         </div>
       )}
       
       {interacted && (
         <ReCAPTCHA
           ref={recaptchaRef}
-          sitekey="6LfFkkwtAAAAAOz1Xf7colWKlRDUHqqSe16bZtdQ"
+          sitekey={RECAPTCHA_SITE_KEY}
           onChange={onRecaptchaChange}
           onExpired={onRecaptchaExpired}
           size="invisible"

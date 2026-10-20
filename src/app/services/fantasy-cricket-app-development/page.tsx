@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import { cricketConfig } from "@/data/sports/cricket";
 import SportHero from "@/components/sports/SportHero";
 import BenefitsSection from "@/components/sports/BenefitsSection";
@@ -13,10 +14,12 @@ import TournamentsSection from "@/components/sports/TournamentsSection";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Fantasy Cricket App Development | Fantasy Cricket App Developer",
   description: "Develop a scalable fantasy cricket application with Fantasy App Development. We provide custom and Dream11-like fantasy cricket app development services.",
-};
+  path: "/services/fantasy-cricket-app-development",
+  image: "/cricket-showcase.webp",
+});
 
 export default function FantasyCricketDevelopmentPage() {
   const cfg = cricketConfig;

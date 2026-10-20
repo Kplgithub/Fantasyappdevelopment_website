@@ -8,15 +8,24 @@ import { usePathname } from "next/navigation";
 import { Mail, MapPin, Phone, Briefcase, HeadphonesIcon } from "lucide-react";
 import ContactFormContent from "@/components/contact/ContactFormContent";
 
+// Add the company's real profile URLs here. A network with an empty URL is not
+// shown, so the footer never links to a bare facebook.com / twitter.com homepage.
+const SOCIAL_PROFILE_URLS = {
+  facebook: "",
+  twitter: "",
+  instagram: "",
+  linkedin: "",
+};
+
 export default function Footer() {
   const pathname = usePathname();
   const isContactPage = pathname === "/contact";
   const currentYear = new Date().getFullYear();
 
-  const socialLinks = [
+  const allSocialLinks = [
     {
       name: "Facebook",
-      href: "https://facebook.com",
+      href: SOCIAL_PROFILE_URLS.facebook,
       icon: (
         <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
           <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z" />
@@ -25,7 +34,7 @@ export default function Footer() {
     },
     {
       name: "Twitter",
-      href: "https://twitter.com",
+      href: SOCIAL_PROFILE_URLS.twitter,
       icon: (
         <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
           <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
@@ -34,7 +43,7 @@ export default function Footer() {
     },
     {
       name: "Instagram",
-      href: "https://instagram.com",
+      href: SOCIAL_PROFILE_URLS.instagram,
       icon: (
         <svg
           className="h-4 w-4 fill-none stroke-current"
@@ -51,7 +60,7 @@ export default function Footer() {
     },
     {
       name: "LinkedIn",
-      href: "https://linkedin.com",
+      href: SOCIAL_PROFILE_URLS.linkedin,
       icon: (
         <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
           <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
@@ -59,6 +68,8 @@ export default function Footer() {
       ),
     },
   ];
+  const socialLinks = allSocialLinks.filter((link) => link.href);
+
 
   const linkColumns = [
     {
@@ -91,12 +102,14 @@ export default function Footer() {
       ],
     },
     {
-      title: "Legal & Policies",
+      // The previous "Legal & Policies" links pointed to pages that do not exist
+      // (404). Add them back here once the policy pages are published.
+      title: "Company",
       links: [
-        { label: "Privacy Policy", href: "/privacy-policy" },
-        { label: "Terms & Conditions", href: "/terms-and-conditions" },
-        { label: "Responsible Gaming", href: "/responsible-gaming" },
-        { label: "Fair Play Policy", href: "/fair-play" },
+        { label: "About Us", href: "/about-us" },
+        { label: "Portfolio", href: "/portfolio" },
+        { label: "Blog", href: "/blogs" },
+        { label: "Contact Us", href: "/contact" },
       ],
     },
   ];
@@ -200,6 +213,7 @@ export default function Footer() {
               </div>
 
               {/* Social icons */}
+              {socialLinks.length > 0 && (
               <div className="flex items-center justify-center gap-2.5 pt-1">
                 {socialLinks.map((social) => (
                   <a
@@ -214,6 +228,7 @@ export default function Footer() {
                   </a>
                 ))}
               </div>
+              )}
             </div>
           </div>
         )}
@@ -228,7 +243,7 @@ export default function Footer() {
             >
               <Image
                 src="/fantasy-logo.webp"
-                alt="FantasyApp Logo"
+                alt="Fantasy App Development"
                 width={612}
                 height={408}
                 className="h-16 w-auto object-contain"

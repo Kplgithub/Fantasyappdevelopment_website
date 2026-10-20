@@ -80,7 +80,7 @@ export default function ServicesSection() {
       shortDesc: "NHL and international league setups",
       desc: "Build immersive fantasy hockey apps for NHL and international tournaments. Provide real-time player transfer markets, customizable point rules, and advanced user dashboards.",
       href: "/services/fantasy-hockey-app-development",
-      image: "/cricket-showcase.webp",
+      image: "/hero_section_img.webp",
       color: "from-cyan-500 to-blue-600",
       bgColor: "bg-cyan-50",
       accentColor: "text-cyan-600",
@@ -96,7 +96,7 @@ export default function ServicesSection() {
       shortDesc: "MLB and local league configurations",
       desc: "We create custom fantasy baseball apps. Users can build teams, join leagues, check player stats, and compete in live contests. Our apps are accurate, fast, and fun to use.",
       href: "/services/fantasy-baseball-app-development",
-      image: "/hero-sports.webp",
+      image: "/hero_section_img.webp",
       color: "from-rose-500 to-pink-600",
       bgColor: "bg-rose-50",
       accentColor: "text-rose-600",
@@ -237,7 +237,7 @@ export default function ServicesSection() {
 type Service = {
   id: string;
   name: string;
-  icon: any;
+  icon: React.ElementType;
   shortDesc: string;
   desc: string;
   href: string;

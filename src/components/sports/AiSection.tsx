@@ -19,7 +19,7 @@ const defaultParagraphs = [
 const aiFeaturesList = [
   {
     title: "AI Team Builder",
-    desc: "Generates optimal lineups based on player form, pitch conditions, and historical match stats.",
+    desc: "Generates optimal lineups based on player form, matchups, venue conditions, and historical match stats.",
     icon: Cpu,
   },
   {
@@ -75,7 +75,7 @@ export default function AiSection({
     </>
   );
   const paragraphs = config?.paragraphs ?? defaultParagraphs;
-  const imageSrc = config?.image ?? "/ai-fantasy-football.png";
+  const imageSrc = config?.image ?? "/ai-fantasy-football.webp";
 
   const containerVariants = {
     hidden: {},
@@ -144,7 +144,7 @@ export default function AiSection({
               <div className="relative overflow-hidden rounded-2xl">
                 <Image
                   src={imageSrc}
-                  alt="AI-Powered Fantasy Football App Development"
+                  alt={typeof title === "string" ? title : "AI-powered fantasy sports app development"}
                   width={600}
                   height={500}
                   className="w-full h-auto object-cover rounded-2xl transition-transform duration-500 hover:scale-105"

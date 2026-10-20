@@ -1,0 +1,71 @@
+name: CI
+
+# Runs on every pull request and on pushes to main, so a broken build is caught
+# before it reaches the production server.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        id: lint
+        run: npm run lint
+
+      - name: Type-check
+        if: ${{ !cancelled() }}
+        run: npx tsc --noEmit
+
+      - name: Build
+        id: build
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee build.log
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          NEXT_PUBLIC_API_URL: https://api.fantasyappdevelopment.com
+
+      # GitHub shows only the first 10 errors as annotations, so publish the
+      # full lint output and the end of the build log as a separate check run.
+      - name: Publish failure report
+        if: ${{ failure() }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "## ESLint"
+            echo '```'
+            npx eslint . --no-color 2>&1 | sed "s#$GITHUB_WORKSPACE/##" || true
+            echo '```'
+            echo "## Build (last 120 lines)"
+            echo '```'
+            tail -n 120 build.log 2>/dev/null || echo "build did not run"
+            echo '```'
+          } > report.md
+          head -c 60000 report.md > report-trimmed.md
+          jq -n \
+            --arg sha "${{ github.event.pull_request.head.sha || github.sha }}" \
+            --rawfile summary report-trimmed.md \
+            '{name: "CI failure report", head_sha: $sha, status: "completed", conclusion: "neutral", output: {title: "CI failure report", summary: $summary}}' \
+            | gh api "repos/${{ github.repository }}/check-runs" --input -

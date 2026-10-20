@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/utils/seo";
 import { kabaddiConfig } from "@/data/sports/kabaddi";
 import SportHero from "@/components/sports/SportHero";
 import BenefitsSection from "@/components/sports/BenefitsSection";
@@ -13,15 +14,12 @@ import TournamentsSection from "@/components/sports/TournamentsSection";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Fantasy Kabaddi App Development | Fantasy Kabaddi App Developer",
-  description:
-    "Develop a scalable, high-performance fantasy kabaddi app with Fantasy App Development. We provide custom and PKL-ready fantasy kabaddi software development solutions.",
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  description: "Develop a scalable, high-performance fantasy kabaddi app with Fantasy App Development. We provide custom and PKL-ready fantasy kabaddi software development solutions.",
+  path: "/services/fantasy-kabaddi-app-development",
+  image: "/kabaddi_hero_section.webp",
+});
 
 export default function FantasyKabaddiDevelopmentPage() {
   const cfg = kabaddiConfig;
@@ -43,9 +41,10 @@ export default function FantasyKabaddiDevelopmentPage() {
       <BenefitsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        benefits={cfg.benefits}
       />
 
-      <CloneAppSection />
+      <CloneAppSection config={cfg.cloneApp} />
 
       <SportFeatures
         sportName={cfg.name}
@@ -92,6 +91,9 @@ export default function FantasyKabaddiDevelopmentPage() {
       <TournamentsSection
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+        sportName={cfg.name}
+        description={cfg.tournaments?.description}
+        groups={cfg.tournaments?.groups}
       />
 
       <WhyChooseSection

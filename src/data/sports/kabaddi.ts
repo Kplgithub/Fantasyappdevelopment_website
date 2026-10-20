@@ -16,7 +16,7 @@ export const kabaddiConfig: SportConfig = {
   stats: [
     { label: "Active Players", value: "4M+" },
     { label: "Matches Supported", value: "5,000+" },
-    { label: "API Uptime", value: "99.99%" },
+    { label: "API Uptime", value: "99.9%" },
   ],
   features: {
     user: [
@@ -247,12 +247,12 @@ export const kabaddiConfig: SportConfig = {
     {
       question: "Which Kabaddi leagues are supported?",
       answer:
-        "We support Pro Kabaddi League (PKL), Super Kabaddi League, World Kabaddi Cup, Asian Games Kabaddi, and domestic tournament fixtures.",
+        "We support the Pro Kabaddi League (PKL), the Kabaddi World Cup, Asian Games kabaddi, the Asian Kabaddi Championship, and domestic tournaments.",
     },
     {
       question: "How does the Fantasy Kabaddi scoring engine work?",
       answer:
-        "Points are calculated in real-time for Touch Points (+8), Bonus Points (+2), Super Raids (+4 extra), Super Tackles (+8), High 5s (+10), Super 10s (+10), and deductions for Unsuccessful Raids (-2) or Yellow/Red Cards.",
+        "Points are calculated in real time for raid touch points, bonus points, successful tackles, super raids, super tackles, Super 10s, High 5s and all-outs, with deductions for unsuccessful raids and green, yellow or red cards. Every point value can be changed from the admin panel.",
     },
     {
       question: "Can you build a Dream11 / Vision11 clone app for Kabaddi?",
@@ -270,4 +270,142 @@ export const kabaddiConfig: SportConfig = {
         "Yes, we offer ongoing maintenance packages including 24/7 server uptime monitoring, bug fixes, security updates, and new feature additions.",
     },
   ],
+
+  benefits: {
+    title: "Why Invest in Fantasy Kabaddi App Development?",
+    subtitle:
+      "Kabaddi has a large and fast-growing fan base in India and South Asia, and fantasy kabaddi is still far less crowded than fantasy cricket.",
+    items: [
+      {
+        num: "01",
+        title: "A Growing, Less Crowded Market",
+        desc: "The Pro Kabaddi League has turned kabaddi into one of India's most-watched sports leagues. Fantasy kabaddi has fewer dedicated platforms than cricket, which gives new businesses room to build a loyal user base around PKL seasons, international events, and domestic tournaments.",
+        image: "/kabaddi_hero_section.webp",
+      },
+      {
+        num: "02",
+        title: "Fast Matches, High Engagement",
+        desc: "A kabaddi match lasts about 40 minutes, and leagues often schedule several matches a day. Short matches mean quick contest results, frequent re-entry, and more sessions per user. Raid and tackle points change every few seconds, which keeps live scoring exciting.",
+        image: "/hero_section_img.webp",
+      },
+      {
+        num: "03",
+        title: "Custom & Scalable Platforms",
+        desc: "We build custom fantasy kabaddi apps and white-label fantasy kabaddi software with configurable raid and tackle scoring, live data feeds, secure wallets, and cloud infrastructure that handles peak traffic during big matches.",
+        image: "/platform-scale.webp",
+      },
+    ],
+  },
+  cloneApp: {
+    title: "Build Apps Like Leading Fantasy Kabaddi Platforms",
+    description:
+      "Most popular fantasy apps in India offer kabaddi alongside cricket. We help you launch a platform with the same proven formats, built under your own brand.",
+    clones: [
+      {
+        title: "App Like Dream11 for Kabaddi",
+        brand: "Dream11",
+        desc: "A fantasy kabaddi platform with team creation, raider/defender/all-rounder roles, captain and vice-captain multipliers, contests, and instant winnings.",
+        badgeText: "Market Leader",
+        features: [
+          "Raider, Defender & All-Rounder Roles",
+          "Captain & Vice-Captain Points",
+          "Mega & Private Contests",
+          "Instant Withdrawals",
+        ],
+      },
+      {
+        title: "App Like My11Circle for Kabaddi",
+        brand: "My11Circle",
+        desc: "A kabaddi fantasy app with live scorecards, contest lobbies, referral rewards, and an easy team builder for new users.",
+        badgeText: "Fast Growing",
+        features: [
+          "Live Match Scorecards",
+          "Referral & Bonus System",
+          "Simple Team Builder",
+          "Secure Wallet",
+        ],
+      },
+      {
+        title: "App Like Vision11 for Kabaddi",
+        brand: "Vision11",
+        desc: "A multi-sport fantasy platform where kabaddi sits next to cricket and football, with shared wallets and cross-sport promotions.",
+        badgeText: "Multi-Sport",
+        features: [
+          "Multi-Sport Wallet",
+          "Cross-Sport Contests",
+          "Promotions Engine",
+          "Leaderboards",
+        ],
+      },
+    ],
+  },
+  solutions: {
+    badgeText: "Tailored Engineering",
+    title: "Fantasy Kabaddi App Development Solutions",
+    description:
+      "We build fantasy kabaddi products for startups, sports businesses, and existing fantasy platforms that want to add kabaddi.",
+    items: [
+      {
+        title: "Custom Fantasy Kabaddi App Development",
+        desc: "A platform built around your business rules, with your own scoring, contest types, branding, and payment flows.",
+        iconName: "Sliders",
+        highlights: ["Custom Branding & UI", "Raid & Tackle Scoring", "Secure Wallets", "Advanced Analytics"],
+      },
+      {
+        title: "White Label Fantasy Kabaddi Software",
+        desc: "A ready-to-customize kabaddi fantasy product with contests, live data, wallets, KYC, and an admin panel for a quick launch.",
+        iconName: "Zap",
+        highlights: ["Rapid Market Launch", "Turnkey Admin Panel", "Live Sports Data API", "KYC & Compliance"],
+      },
+      {
+        title: "Fantasy Kabaddi Website Development",
+        desc: "Responsive fantasy kabaddi websites with live scores, player stats, team creation, and contest management.",
+        iconName: "Globe",
+        highlights: ["Responsive Design", "Fast Page Loading", "SEO-Ready Architecture", "Live Scores"],
+      },
+      {
+        title: "Android & iOS Fantasy Kabaddi Apps",
+        desc: "Native mobile apps with lineup alerts, live raid-by-raid scoring, and UPI-ready payments.",
+        iconName: "Smartphone",
+        highlights: ["Native Android & iOS", "Live Alerts", "UPI Payments", "Smooth Navigation"],
+      },
+      {
+        title: "Cross-Platform Fantasy Kabaddi Apps",
+        desc: "One Flutter or React Native codebase for Android and iOS, for faster releases and lower maintenance cost.",
+        iconName: "Shuffle",
+        highlights: ["Single Codebase", "Flutter & React Native", "Faster Time-to-Market", "Lower Maintenance"],
+      },
+      {
+        title: "Add Kabaddi to Your Existing Platform",
+        desc: "Already run a fantasy cricket or football app? We add kabaddi as a new sport with its own scoring engine, data feed, and contests.",
+        iconName: "Building2",
+        highlights: ["Plug-In Sport Module", "Shared Wallet & Users", "Kabaddi Data Feed", "Admin Controls"],
+      },
+    ],
+  },
+  tournaments: {
+    description:
+      "Our fantasy kabaddi apps cover the main professional, international, and domestic kabaddi competitions, with live scoring for every raid and tackle.",
+    groups: [
+      {
+        category: "Professional Leagues",
+        items: [{ name: "Pro Kabaddi League (PKL)", popular: true }],
+      },
+      {
+        category: "International Events",
+        items: [
+          { name: "Kabaddi World Cup", popular: true },
+          { name: "Asian Games Kabaddi", popular: true },
+          { name: "Asian Kabaddi Championship", popular: false },
+        ],
+      },
+      {
+        category: "Domestic Tournaments",
+        items: [
+          { name: "Senior National Kabaddi Championship", popular: false },
+          { name: "State & University Tournaments", popular: false },
+        ],
+      },
+    ],
+  },
 };

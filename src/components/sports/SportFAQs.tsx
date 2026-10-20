@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { FAQItem } from "@/types/sports";
 
@@ -69,12 +69,12 @@ export default function SportFAQs({
 
             <p className="text-slate-600 mt-4 leading-relaxed text-sm">
               Got questions about integrations, security, or legal setups?
-              We're here to help with clear, honest answers to the most common
+              We&apos;re here to help with clear, honest answers to the most common
               queries.
             </p>
 
             <p className="text-sm text-slate-500 mt-4">
-              Can't find what you're looking for?{" "}
+              Can&apos;t find what you&apos;re looking for?{" "}
               <a
                 href="#contact"
                 className="text-blue-600 font-semibold hover:text-blue-700 hover:underline transition-colors"
@@ -113,6 +113,8 @@ export default function SportFAQs({
 
                   <button
                     onClick={() => toggleFAQ(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={`sport-faq-answer-${index}`}
                     className="w-full px-4 py-3.5 flex items-center justify-between text-left focus:outline-none cursor-pointer gap-3"
                   >
                     <div className="flex items-center gap-3 flex-1 min-w-0">
@@ -153,24 +155,23 @@ export default function SportFAQs({
                     </motion.div>
                   </button>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: "easeInOut" }}
-                      >
-                        <div className="px-4 pb-3.5 pl-[3.25rem]">
-                          <div className="border-t border-slate-100 pt-2.5">
-                            <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                              {faq.answer}
-                            </p>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Answer stays in the HTML (collapsed) so search engines can read it. */}
+                  <motion.div
+                    id={`sport-faq-answer-${index}`}
+                    initial={false}
+                    animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                    transition={{ duration: 0.25, ease: "easeInOut" }}
+                    className="overflow-hidden"
+                    aria-hidden={!isOpen}
+                  >
+                    <div className="px-4 pb-3.5 pl-[3.25rem]">
+                      <div className="border-t border-slate-100 pt-2.5">
+                        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
                 </motion.div>
               );
             })}

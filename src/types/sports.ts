@@ -19,14 +19,14 @@ export interface BenefitItem {
   num: string;
   title: string;
   desc: string | React.ReactNode;
-  image: string;
+  image?: string;
 }
 
 export interface CloneItem {
   title: string;
   brand: string;
   desc: string;
-  icon?: any;
+  icon?: React.ElementType;
   iconName?: string;
   glowColor?: string;
   accentBorder?: string;
@@ -118,4 +118,8 @@ export interface SportConfig {
   solutions?: SolutionsConfig;
   whyChoose?: WhyChooseConfig;
   aiSection?: AiSectionConfig;
+  tournaments?: {
+    description?: string;
+    groups: { category: string; items: { name: string; popular: boolean }[] }[];
+  };
 }

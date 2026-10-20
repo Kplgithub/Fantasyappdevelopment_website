@@ -17,26 +17,41 @@ import {
 } from "lucide-react";
 import ContactFormContent from "@/components/contact/ContactFormContent";
 
+function readStorage(storage: "local" | "session", key: string): string | null {
+  try {
+    const store = storage === "local" ? window.localStorage : window.sessionStorage;
+    return store.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage(storage: "local" | "session", key: string, value: string): void {
+  try {
+    const store = storage === "local" ? window.localStorage : window.sessionStorage;
+    store.setItem(key, value);
+  } catch {
+    // Storage can be blocked (private mode); the popup still works without it.
+  }
+}
+
 export default function LeadPopup() {
   const [isVisible, setIsVisible] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
 
   const hasTriggeredRef = useRef(false);
-  const reShowTimerRef = useRef<NodeJS.Timeout | null>(null);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const submitted = localStorage.getItem("lead-popup-submitted") === "true";
-      setHasSubmitted(submitted);
-    }
-  }, []);
 
   useEffect(() => {
     if (hasSubmitted) return;
+    // Never show again after the visitor has submitted the form.
+    if (readStorage("local", "lead-popup-submitted") === "true") return;
+    // Show the popup at most once per browser session.
+    if (readStorage("session", "lead-popup-shown") === "true") return;
 
     const showPopup = () => {
       if (hasTriggeredRef.current || hasSubmitted) return;
       hasTriggeredRef.current = true;
+      writeStorage("session", "lead-popup-shown", "true");
       setIsVisible(true);
     };
 
@@ -57,28 +72,27 @@ export default function LeadPopup() {
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      if (reShowTimerRef.current) clearTimeout(reShowTimerRef.current);
       window.removeEventListener("scroll", handleScroll);
     };
   }, [hasSubmitted]);
 
+  // Close with the Escape key while the popup is open.
+  useEffect(() => {
+    if (!isVisible) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsVisible(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isVisible]);
+
   const handleClose = () => {
     setIsVisible(false);
-    if (hasSubmitted) return;
-    if (reShowTimerRef.current) clearTimeout(reShowTimerRef.current);
-    reShowTimerRef.current = setTimeout(() => {
-      const stillNotSubmitted =
-        localStorage.getItem("lead-popup-submitted") !== "true";
-      if (stillNotSubmitted) {
-        setIsVisible(true);
-      }
-    }, 30000);
   };
 
   const handleSuccess = () => {
     setHasSubmitted(true);
-    localStorage.setItem("lead-popup-submitted", "true");
-    if (reShowTimerRef.current) clearTimeout(reShowTimerRef.current);
+    writeStorage("local", "lead-popup-submitted", "true");
     setTimeout(() => {
       setIsVisible(false);
     }, 3500);
@@ -111,6 +125,9 @@ export default function LeadPopup() {
                 damping: 24,
                 mass: 0.8,
               }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Get a free fantasy app consultation"
               className="relative w-full max-w-[920px] max-h-[calc(100dvh-2rem)]"
             >
               {/* Outer Glow — Green/Gold sports feel */}
@@ -230,7 +247,8 @@ export default function LeadPopup() {
                         key={i}
                         className={`absolute w-1.5 h-1.5 ${color} rounded-sm`}
                         initial={{
-                          x: Math.random() * 100 + "%",
+                          // Deterministic spread (no Math.random during render).
+                          x: ((i * 37) % 100) + "%",
                           y: "-10%",
                           opacity: 0,
                           rotate: 0,
@@ -241,9 +259,9 @@ export default function LeadPopup() {
                           rotate: 360,
                         }}
                         transition={{
-                          duration: Math.random() * 4 + 4,
+                          duration: 4 + ((i * 1.7) % 4),
                           repeat: Infinity,
-                          delay: Math.random() * 5,
+                          delay: (i * 0.9) % 5,
                           ease: "linear",
                         }}
                       />

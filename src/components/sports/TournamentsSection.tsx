@@ -3,16 +3,34 @@
 import { motion } from "framer-motion";
 import { Globe, Award, Shield, Star, CheckCircle } from "lucide-react";
 
+export interface TournamentGroupConfig {
+  category: string;
+  items: { name: string; popular: boolean }[];
+}
+
 interface TournamentsSectionProps {
   accentGradient: string;
   badgeBg: string;
+  sportName?: string;
+  description?: string;
+  groups?: TournamentGroupConfig[];
 }
+
+const groupStyles = [
+  { icon: Globe, color: "from-blue-600 to-indigo-600", bgLight: "bg-blue-50/60 border-blue-100" },
+  { icon: Star, color: "from-brand-indigo to-brand-cyan", bgLight: "bg-indigo-50/60 border-indigo-100" },
+  { icon: Award, color: "from-teal-600 to-emerald-500", bgLight: "bg-teal-50/60 border-teal-100" },
+  { icon: Shield, color: "from-amber-500 to-orange-600", bgLight: "bg-amber-50/60 border-amber-100" },
+];
 
 export default function TournamentsSection({
   accentGradient,
   badgeBg,
+  sportName = "Cricket",
+  description,
+  groups,
 }: TournamentsSectionProps) {
-  const tournamentGroups = [
+  const defaultCricketGroups = [
     {
       category: "International Championships",
       icon: Globe,
@@ -53,6 +71,14 @@ export default function TournamentsSection({
     },
   ];
 
+  const tournamentGroups = groups
+    ? groups.map((g, i) => ({ ...groupStyles[i % groupStyles.length], ...g }))
+    : defaultCricketGroups;
+
+  const sectionDescription =
+    description ??
+    "The best fantasy cricket apps developed by us cater to popular domestic and international cricket leagues, allowing users to form teams and compete in these contests at any time of the year. Our platform provides information on live matches, performance stats, and scoring systems for all cricket leagues.";
+
   const containerVariants = {
     hidden: {},
     show: {
@@ -85,13 +111,13 @@ export default function TournamentsSection({
             Coverage Suite
           </span>
           <h2 className="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Cricket Tournaments We{" "}
+            {sportName} Tournaments We{" "}
             <span className={`text-transparent bg-clip-text bg-gradient-to-r ${accentGradient}`}>
               Support
             </span>
           </h2>
           <p className="text-slate-600 mt-4 leading-relaxed text-sm md:text-base max-w-2xl mx-auto">
-            The best fantasy cricket apps developed by us cater to popular domestic and international cricket leagues, allowing users to form teams and compete in these contests at any time of the year. Our platform provides information on live matches, performance stats, and scoring systems for all cricket leagues.
+            {sectionDescription}
           </p>
         </div>
 

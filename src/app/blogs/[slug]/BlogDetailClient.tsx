@@ -1,5 +1,6 @@
 "use client";
 
+import { sanitizeHtml } from "@/utils/sanitizeHtml";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Calendar, User, ArrowLeft, Loader2, Sparkles, BookOpen, Clock, AlertTriangle } from "lucide-react";
@@ -51,9 +52,8 @@ export default function BlogDetailClient({
   useEffect(() => {
     if (!slug) return;
 
+    // Already rendered from server data (state was initialised from it).
     if (initialBlog && initialBlog.pageTitle === slug) {
-      setBlog(initialBlog);
-      setLoading(false);
       return;
     }
 
@@ -77,9 +77,13 @@ export default function BlogDetailClient({
         } else {
           setError("Article not found");
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error(err);
-        setError(err.message || "An error occurred while fetching the article.");
+        setError(
+          err instanceof Error && err.message
+            ? err.message
+            : "An error occurred while fetching the article."
+        );
       } finally {
         setLoading(false);
       }
@@ -224,7 +228,7 @@ export default function BlogDetailClient({
             <div className="p-8 md:p-12 pt-10 space-y-12">
               <div
                 className="rich-text-content max-w-none"
-                dangerouslySetInnerHTML={{ __html: blog.additionalData || "" }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(blog.additionalData) }}
               />
 
               {blog.faqs && blog.faqs.length > 0 && (

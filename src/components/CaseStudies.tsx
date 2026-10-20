@@ -29,6 +29,11 @@ import {
   memo,
 } from "react";
 
+
+type GtagWindow = Window & {
+  gtag?: (command: string, action: string, params?: Record<string, unknown>) => void;
+};
+
 // ─── Constants ───────────────────────────────────────────────
 const API_BASE = "https://api.fantasyappdevelopment.com";
 const SWIPE_THRESHOLD = 50;
@@ -212,11 +217,11 @@ function PreloadNextImage({ src }: { src: string | null }) {
 
 // ─── Analytics Hook ──────────────────────────────────────────
 function useAnalytics() {
-  const viewStartRef = useRef<number>(Date.now());
+  const viewStartRef = useRef<number>(0);
   const currentIndexRef = useRef<number>(0);
 
   const trackView = useCallback((item: PortfolioItem, index: number) => {
-    const timeSpent = Date.now() - viewStartRef.current;
+    const timeSpent = viewStartRef.current ? Date.now() - viewStartRef.current : 0;
     if (currentIndexRef.current !== index && timeSpent > 500) {
       if (process.env.NODE_ENV === "development") {
         console.info(
@@ -227,8 +232,8 @@ function useAnalytics() {
     viewStartRef.current = Date.now();
     currentIndexRef.current = index;
 
-    if (typeof window !== "undefined" && (window as any).gtag) {
-      (window as any).gtag("event", "portfolio_impression", {
+    if (typeof window !== "undefined" && (window as GtagWindow).gtag) {
+      (window as GtagWindow).gtag?.("event", "portfolio_impression", {
         event_category: "Portfolio",
         event_label: item.title,
         item_id: item._id,
@@ -238,8 +243,8 @@ function useAnalytics() {
   }, []);
 
   const trackClick = useCallback((item: PortfolioItem) => {
-    if (typeof window !== "undefined" && (window as any).gtag) {
-      (window as any).gtag("event", "portfolio_click", {
+    if (typeof window !== "undefined" && (window as GtagWindow).gtag) {
+      (window as GtagWindow).gtag?.("event", "portfolio_click", {
         event_category: "Portfolio",
         event_label: item.title,
         item_id: item._id,
@@ -374,11 +379,9 @@ function ProjectImage({
   fallbackClass: string;
   priority?: boolean;
 }) {
-  const [imgError, setImgError] = useState(false);
-
-  useEffect(() => {
-    setImgError(false);
-  }, [src]);
+  // Remember which src failed, so a new src is tried again automatically.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const imgError = failedSrc !== null && failedSrc === src;
 
   if (!src || imgError) {
     return (
@@ -398,7 +401,7 @@ function ProjectImage({
         sizes="(max-width: 768px) 100vw, 50vw"
         unoptimized
         priority={priority}
-        onError={() => setImgError(true)}
+        onError={() => setFailedSrc(src)}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
@@ -798,50 +801,62 @@ const CaseStudyCard = memo(function CaseStudyCard({
 });
 
 // ─── Custom Hook: usePortfolioData ───────────────────────────
+type PortfolioResult = { data: PortfolioItem[] } | { error: string };
+
+async function fetchPortfolioData(): Promise<PortfolioResult> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(`${API_BASE}/portfolio`, {
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const data = await response.json();
+    if (data.status && Array.isArray(data.data)) {
+      return { data: data.data };
+    }
+    throw new Error("Invalid response format");
+  } catch (err) {
+    console.error("Portfolio fetch error:", err);
+    if (err instanceof Error && err.name === "AbortError") {
+      return { error: "Request timed out. Please try again." };
+    }
+    return { error: "Failed to load portfolio. Please try again." };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 function usePortfolioData() {
   const [caseStudies, setCaseStudies] = useState<PortfolioItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const fetchPortfolio = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-      const response = await fetch(`${API_BASE}/portfolio`, {
-        signal: controller.signal,
-      });
-      clearTimeout(timeoutId);
-
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-      const data = await response.json();
-
-      if (data.status && Array.isArray(data.data)) {
-        setCaseStudies(data.data);
-      } else {
-        throw new Error("Invalid response format");
-      }
-    } catch (err) {
-      if (err instanceof Error && err.name === "AbortError") {
-        setError("Request timed out. Please try again.");
-      } else {
-        setError("Failed to load portfolio. Please try again.");
-      }
-      console.error("Portfolio fetch error:", err);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
-    fetchPortfolio();
-  }, [fetchPortfolio]);
+    let cancelled = false;
+    fetchPortfolioData().then((result) => {
+      if (cancelled) return;
+      if ("data" in result) {
+        setCaseStudies(result.data);
+      } else {
+        setError(result.error);
+      }
+      setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]);
 
-  return { caseStudies, loading, error, retry: fetchPortfolio };
+  const retry = useCallback(() => {
+    setLoading(true);
+    setError(null);
+    setReloadKey((key) => key + 1);
+  }, []);
+
+  return { caseStudies, loading, error, retry };
 }
 
 // ─── Custom Hook: useCarousel ────────────────────────────────
