@@ -30,30 +30,42 @@ jobs:
         id: lint
         run: npm run lint
 
-      # GitHub shows only the first 10 lint errors as annotations, so publish
-      # the full report as its own check run when lint fails.
-      - name: Publish full lint report
-        if: ${{ failure() && steps.lint.outcome == 'failure' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          npx eslint . -f unix > lint-report.txt || true
-          head -c 60000 lint-report.txt > lint-summary.txt
-          gh api "repos/${{ github.repository }}/check-runs" \
-            -f name="ESLint report" \
-            -f head_sha="${{ github.event.pull_request.head.sha || github.sha }}" \
-            -f status=completed \
-            -f conclusion=neutral \
-            -f "output[title]=ESLint report" \
-            -F "output[summary]=@lint-summary.txt"
-
       - name: Type-check
         if: ${{ !cancelled() }}
         run: npx tsc --noEmit
 
       - name: Build
+        id: build
         if: ${{ !cancelled() }}
-        run: npm run build
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee build.log
         env:
           NEXT_TELEMETRY_DISABLED: 1
           NEXT_PUBLIC_API_URL: https://api.fantasyappdevelopment.com
+
+      # GitHub shows only the first 10 errors as annotations, so publish the
+      # full lint output and the end of the build log as a separate check run.
+      - name: Publish failure report
+        if: ${{ failure() }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "## ESLint"
+            echo '```'
+            npx eslint . -f unix 2>&1 | sed "s#$GITHUB_WORKSPACE/##" || true
+            echo '```'
+            echo "## Build (last 120 lines)"
+            echo '```'
+            tail -n 120 build.log 2>/dev/null || echo "build did not run"
+            echo '```'
+          } > report.md
+          head -c 60000 report.md > report-trimmed.md
+          jq -n \
+            --arg sha "${{ github.event.pull_request.head.sha || github.sha }}" \
+            --rawfile summary report-trimmed.md \
+            '{name: "CI failure report", head_sha: $sha, status: "completed", conclusion: "neutral", output: {title: "CI failure report", summary: $summary}}' \
+            | gh api "repos/${{ github.repository }}/check-runs" --input -
