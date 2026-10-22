@@ -90,15 +90,6 @@ export default function Footer() {
         },
       ],
     },
-    {
-      title: "Legal & Policies",
-      links: [
-        { label: "Privacy Policy", href: "/privacy-policy" },
-        { label: "Terms & Conditions", href: "/terms-and-conditions" },
-        { label: "Responsible Gaming", href: "/responsible-gaming" },
-        { label: "Fair Play Policy", href: "/fair-play" },
-      ],
-    },
   ];
 
   return (

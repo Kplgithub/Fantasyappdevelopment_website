@@ -656,7 +656,7 @@ export default function DevProcess({
             {description ? (
               description
             ) : (
-              `Our AI-based fantasy ${sportName ? sportName.toLowerCase() : "sports"} app development process covers planning, UI/UX design, development, deployment, and ongoing support for seamless performance.`
+              `Our AI-based fantasy ${sportName ? sportName.toLowerCase() : "sports"} app development process covers planning, UI/UX design, development, deployment, and ongoing support after launch.`
             )}
           </motion.p>
 

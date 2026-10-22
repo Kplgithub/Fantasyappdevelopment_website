@@ -24,20 +24,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "./",
   },
-  title: "FantasyApp - Premium Fantasy Sports Solutions",
+  title: "Fantasy Sports App Development Company | Fantasy App Development",
   description:
-    "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
+    "Fantasy App Development builds custom and white-label fantasy sports apps for cricket, football, basketball, hockey, baseball, and kabaddi.",
   icons: {
     icon: "/fantasy-icon.webp",
     shortcut: "/fantasy-icon.webp",
     apple: "/fantasy-icon.webp",
   },
   openGraph: {
-    title: "FantasyApp - Premium Fantasy Sports Solutions",
+    title: "Fantasy Sports App Development Company | Fantasy App Development",
     description:
-      "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
-    url: "https://fantasyappdevelopment.com",
-    siteName: "FantasyApp Solutions",
+      "Fantasy App Development builds custom and white-label fantasy sports apps for cricket, football, basketball, hockey, baseball, and kabaddi.",
+    siteName: "Fantasy App Development",
     locale: "en_US",
     type: "website",
     images: [
@@ -45,15 +44,15 @@ export const metadata: Metadata = {
         url: "/fantasy-logo.webp",
         width: 800,
         height: 600,
-        alt: "FantasyApp Logo",
+        alt: "Fantasy App Development logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FantasyApp - Premium Fantasy Sports Solutions",
+    title: "Fantasy Sports App Development Company | Fantasy App Development",
     description:
-      "Play modern fantasy sports including Cricket, Football, Basketball and more. Experience the ultimate gaming platform.",
+      "Fantasy App Development builds custom and white-label fantasy sports apps for cricket, football, basketball, hockey, baseball, and kabaddi.",
     images: ["/fantasy-logo.webp"],
   },
   robots: {

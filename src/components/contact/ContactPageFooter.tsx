@@ -114,7 +114,7 @@ export default function ContactPageFooter() {
             </div>
 
             <p className="text-xs text-slate-400 leading-relaxed">
-              We craft world-class fantasy sports platforms — from ideation to launch. Your vision, powered by our technology.
+              We design, build, and maintain fantasy sports apps, from the first wireframe to launch and support.
             </p>
 
             <div className="space-y-1.5">

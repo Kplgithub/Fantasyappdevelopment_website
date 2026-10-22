@@ -4,9 +4,9 @@ export const cricketConfig: SportConfig = {
   id: "cricket",
   name: "Cricket",
   title: "Fantasy Cricket App Development",
-  subtitle: "World-Class Cricket Platform",
+  subtitle: "Custom & White-Label Cricket Platform",
   heroDescription:
-    "Our AI-powered fantasy cricket app development service helps organizations to create feature-filled fantasy gaming applications equipped with AI-driven player insights, live game feeds, secure payment gateway, user-friendly interface, and efficient technology solutions. We build top-performing AI-enabled fantasy cricket apps for increasing user engagement and driving growth through a white-label application or a custom-built solution with AI-powered recommendations and analytics.",
+    "We build fantasy cricket apps for Android, iOS, and web, either as a custom build or on top of our white-label base. Every app ships with a live ball-by-ball scoring engine, contest and leaderboard management, an admin panel, and optional AI player insights. For India, we set the app up as free-to-play or sponsor-funded so it stays within the Online Gaming Act, 2025.",
   heroImage: "/cricket-showcase.webp",
   accentGradient: "from-brand-indigo via-blue-600 to-brand-cyan",
   accentGlow: "from-brand-indigo/15 via-blue-600/5 to-brand-cyan/10",
@@ -144,7 +144,7 @@ export const cricketConfig: SportConfig = {
     {
       title: "Daily Fantasy Sports (DFS)",
       description:
-        "Fast-paced daily contests focusing on single matches or double-headers with immediate payouts upon match completion.",
+        "Short contests built around a single match or a double-header, with points and rankings settled as soon as the match ends.",
     },
     {
       title: "Live Prediction Fantasy",
@@ -160,9 +160,9 @@ export const cricketConfig: SportConfig = {
   ],
   monetization: [
     {
-      title: "Platform Fee (Rake)",
+      title: "Platform Fee (Where Paid Contests Are Legal)",
       description:
-        "Charge a default platform commission percentage (ranging from 10% to 20%) from every contest cash pool.",
+        "Outside India, in markets that permit paid fantasy contests, operators usually keep a 10% to 20% platform fee from each contest pool. In India, real-money contests are banned, so this model is switched off.",
       iconName: "Percent",
     },
     {
@@ -174,7 +174,7 @@ export const cricketConfig: SportConfig = {
     {
       title: "VIP Passes & Subscriptions",
       description:
-        "Introduce monthly VIP tickets that grant free entry into selected cash leagues and unlock premium player statistics.",
+        "Offer a monthly subscription for ad-free play, premium player statistics, private league tools, and exclusive free-to-play tournaments.",
       iconName: "Crown",
     },
   ],
@@ -252,7 +252,7 @@ export const cricketConfig: SportConfig = {
     {
       question: "Can you build a Dream11-like app?",
       answer:
-        "Yes. We develop fantasy cricket platforms packed with various features using our expertise gained in developing popular apps like Dream11.",
+        "Yes. We can build an app with the same core flow as Dream11: match list, team builder with credits and roles, captain and vice-captain multipliers, live points, and leaderboards. It is your own brand and code, not a copy of Dream11, and we are not affiliated with Dream11.",
     },
     {
       question: "Do you provide white-label software?",
@@ -273,6 +273,11 @@ export const cricketConfig: SportConfig = {
       question: "Can you build Android and iOS apps?",
       answer:
         "Yes. We build high-performance fantasy cricket apps for Android, iOS, and web platforms.",
+    },
+    {
+      question: "Can I launch a real-money fantasy cricket app in India?",
+      answer:
+        "No. The Promotion and Regulation of Online Gaming Act, 2025 bans online money games in India, including paid fantasy contests, and big platforms like Dream11 have moved to free-to-play. For Indian users we build free-to-play apps that earn through ads, sponsorships, and subscriptions. Paid contest features are only enabled for markets where they are legal, and we recommend getting local legal advice before launch.",
     },
     {
       question: "Can I customize the scoring system?",

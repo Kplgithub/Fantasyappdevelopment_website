@@ -3,8 +3,11 @@ import ContactForm from "@/components/contact/ContactForm";
 import ContactPageFooter from "@/components/contact/ContactPageFooter";
 
 export const metadata: Metadata = {
-  title: "Contact Our Fantasy Sports Scoping Engineers | FantasyApp Solutions",
-  description: "Schedule a scoping call with our software development team. Get tailormade estimation sheets, live product walkthroughs, and scoping blue prints.",
+  title: "Contact Us | Fantasy App Development",
+  description: "Tell us about your fantasy sports app idea. Our Jaipur-based team will reply with a scope, timeline, and cost estimate for your project.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {

@@ -23,51 +23,8 @@ interface TestimonialsProps {
   initialTestimonials?: Testimonial[];
 }
 
-const DEFAULT_TESTIMONIALS: Testimonial[] = [
-  {
-    _id: "fb-1",
-    author: "Alex Morgan",
-    authorPost: "Founder, FanZone Sports",
-    title: "Highly Scalable Solution",
-    description:
-      "Working with this team was a game-changer. They built a custom fantasy app that handles over 50,000 active users concurrently during live match hours without any lag.",
-    rate: "5",
-  },
-  {
-    _id: "fb-2",
-    author: "Sarah Jenkins",
-    authorPost: "Product Head, DraftKings",
-    title: "Excellent UI Design",
-    description: "Their UI design was absolutely stunning. Boosted retention by 35%.",
-    rate: "5",
-  },
-  {
-    _id: "fb-3",
-    author: "Charles Vincent",
-    authorPost: "Operations Director",
-    title: "Flawless Integration",
-    description:
-      "The live score data feed integration is seamless. We support multiple matches simultaneously.",
-    rate: "5",
-  },
-  {
-    _id: "fb-4",
-    author: "Priya Sharma",
-    authorPost: "CTO, SportsTech India",
-    title: "Best Partner",
-    description: "Delivered on time and exceeded expectations. Highly recommend!",
-    rate: "5",
-  },
-  {
-    _id: "fb-5",
-    author: "Michael Chen",
-    authorPost: "CEO, FantasyPro",
-    title: "Outstanding Support",
-    description:
-      "The team was incredibly responsive. Post-launch support has been exceptional.",
-    rate: "5",
-  },
-];
+// Only real reviews from the admin panel are shown. If the API returns none,
+// the section is hidden rather than filled with placeholder reviews.
 
 const TRUST_STATS = [
   { value: "400+", label: "Happy Clients" },
@@ -311,11 +268,7 @@ function WideCard({
 }
 
 export default function Testimonials({ initialTestimonials = [] }: TestimonialsProps) {
-  const [testimonials] = useState<Testimonial[]>(() =>
-    initialTestimonials && initialTestimonials.length > 0
-      ? initialTestimonials
-      : DEFAULT_TESTIMONIALS
-  );
+  const [testimonials] = useState<Testimonial[]>(() => initialTestimonials ?? []);
 
   const apiBase = useMemo(() => getApiBase(), []);
 
@@ -389,6 +342,8 @@ export default function Testimonials({ initialTestimonials = [] }: TestimonialsP
   const compact2 = currentItems[2];
   const wide1 = currentItems[3];
   const itemCount = currentItems.length;
+
+  if (testimonialsWithImages.length === 0) return null;
 
   return (
     <section

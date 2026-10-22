@@ -44,13 +44,6 @@ export default function FantasyHockeyDevelopmentPage() {
       name: "Fantasy App Development",
       url: "https://fantasyappdevelopment.com/",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      bestRating: "5",
-      worstRating: "1",
-      reviewCount: "112",
-    },
   };
 
   const organizationJsonLd = {
