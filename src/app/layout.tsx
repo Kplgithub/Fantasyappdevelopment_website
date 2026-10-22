@@ -6,6 +6,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import LeadPopup from "@/components/LeadPopup";
+import JsonLd from "@/components/seo/JsonLd";
+import { organizationJsonLd } from "@/data/organization";
 
 // Fonts are self-hosted so the production build doesn't depend on fetching Google Fonts.
 const outfit = localFont({
@@ -104,6 +106,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="min-h-full flex flex-col bg-white text-slate-900 font-inter">
+        <JsonLd data={organizationJsonLd} />
         <Header />
         <main className="flex-grow pt-24">
           <ScrollToTop />

@@ -1,4 +1,5 @@
 import { FAQItem } from "@/types/sports";
+import JsonLd from "@/components/seo/JsonLd";
 
 // FAQPage schema for the FAQ section that is visible on the page.
 export default function FaqJsonLd({ faqs }: { faqs: FAQItem[] }) {
@@ -12,10 +13,5 @@ export default function FaqJsonLd({ faqs }: { faqs: FAQItem[] }) {
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
     })),
   };
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-    />
-  );
+  return <JsonLd data={jsonLd} />;
 }
