@@ -275,7 +275,7 @@ export default function BlogsPage() {
                 className="group relative bg-white border border-slate-200/60 rounded-[32px] overflow-hidden shadow-sm hover:shadow-[0_15px_40px_-15px_rgba(0,0,0,0.06)] hover:border-brand-indigo/30 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 p-6"
               >
                 {/* Featured Thumbnail */}
-                <div className="lg:col-span-7 h-[280px] lg:h-[400px] w-full rounded-2xl overflow-hidden relative bg-gradient-to-tr from-brand-indigo/10 via-brand-violet/5 to-brand-cyan/20 flex items-center justify-center shrink-0">
+                <div className="lg:col-span-7 aspect-[3/2] lg:aspect-auto lg:h-[400px] w-full rounded-2xl overflow-hidden relative bg-gradient-to-tr from-brand-indigo/10 via-brand-violet/5 to-brand-cyan/20 flex items-center justify-center shrink-0">
                   {getImageUrl(featuredBlog.image) ? (
                     <img
                       src={getImageUrl(featuredBlog.image) || ""}
