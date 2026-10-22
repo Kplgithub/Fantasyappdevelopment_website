@@ -1,7 +1,7 @@
 // Cache each post as static HTML and refresh it in the background every 5 minutes.
 export const revalidate = 300;
 
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import BlogDetailClient from "./BlogDetailClient";
 import { Metadata } from "next";
 import { getApiBase } from "@/utils/api";
@@ -268,6 +268,16 @@ export default async function BlogDetailPage({ params }: PageProps) {
   }
 
   if (blogMissing) notFound();
+
+  // The API matches slugs case-insensitively, so /blogs/SOME-POST would otherwise be a
+  // duplicate of /blogs/some-post. Send other spellings to the real URL.
+  const realSlug = blogData?.pageTitle ? String(blogData.pageTitle) : "";
+  if (realSlug && realSlug !== slug) {
+    if (realSlug.toLowerCase() === slug.toLowerCase()) {
+      permanentRedirect(`/blogs/${realSlug}`);
+    }
+    notFound();
+  }
 
   return (
     <>
