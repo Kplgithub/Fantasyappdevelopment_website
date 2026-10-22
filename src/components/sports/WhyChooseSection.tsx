@@ -20,9 +20,9 @@ interface WhyChooseSectionProps {
 
 const defaultMetrics = [
   {
-    value: "50+",
-    label: "Apps Launched",
-    desc: "Trusted to build and launch fantasy sports platforms for multiple markets.",
+    value: "400+",
+    label: "Clients Served",
+    desc: "Fantasy sports platforms built for clients around the world since 2024.",
     icon: Rocket,
   },
   {

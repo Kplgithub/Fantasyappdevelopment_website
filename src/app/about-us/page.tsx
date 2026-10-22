@@ -24,7 +24,6 @@ import {
   Code2,
   Palette,
   Trophy,
-  Flame,
   Cpu,
   Medal,
   Loader2,
@@ -49,13 +48,13 @@ interface TestimonialsApiResponse {
 }
 
 /* ─── Constants ─────────────────────────────────────────── */
-const IMAGE_BASE_URL = "https://your-cdn-or-api-base-url.com/"; // ← update this
+const IMAGE_BASE_URL = "https://api.fantasyappdevelopment.com/";
 
 const stats = [
-  { value: "5M+", label: "Active Users", icon: Users },
-  { value: "10K+", label: "Matches Powered", icon: Trophy },
-  { value: "50+", label: "Global Clients", icon: Globe },
-  { value: "99.9%", label: "Uptime SLA", icon: Shield },
+  { value: "400+", label: "Clients Worldwide", icon: Globe },
+  { value: "35", label: "In-House Team", icon: Users },
+  { value: "5M+", label: "Active Users", icon: Trophy },
+  { value: "30 Days", label: "Fastest Launch", icon: Rocket },
 ];
 
 const values = [
@@ -83,27 +82,21 @@ const values = [
 
 const journey = [
   {
-    year: "2019",
-    title: "The Beginning",
-    desc: "Founded with a single vision — make fantasy sports platform development accessible to everyone.",
+    year: "2024",
+    title: "Started in Jaipur",
+    desc: "We set up Fantasy App Development in Jaipur to do one thing well: build fantasy sports apps for businesses.",
     icon: Rocket,
   },
   {
-    year: "2020",
-    title: "First 1M Users",
-    desc: "Our early cricket platform crossed 1M active users during the IPL season — proving our tech works at scale.",
-    icon: Flame,
+    year: "2025",
+    title: "Adapting to New Rules",
+    desc: "When India's Online Gaming Act banned real-money games, we reworked our builds so Indian clients could run free-to-play and sponsor-funded platforms.",
+    icon: Shield,
   },
   {
-    year: "2022",
-    title: "Multi-Sport Expansion",
-    desc: "Launched full-stack solutions across football, basketball, kabaddi, and 10+ other sports globally.",
-    icon: Globe,
-  },
-  {
-    year: "2024",
-    title: "Enterprise & Beyond",
-    desc: "Trusted by 50+ enterprise clients across 12 countries. Powering the next generation of fantasy platforms.",
+    year: "2026",
+    title: "400+ Clients Worldwide",
+    desc: "Our team has grown to 35 people, and we have now worked with more than 400 clients across cricket, football, basketball, hockey, baseball, and kabaddi.",
     icon: Award,
   },
 ];
@@ -313,9 +306,9 @@ export default function AboutUsPage() {
             </h1>
 
             <p className="text-xl text-slate-600 mt-8 leading-relaxed max-w-3xl mx-auto">
-              A team of passionate engineers, designers, and sports enthusiasts
-              on a mission to help entrepreneurs and enterprises launch
-              world-class fantasy platforms — faster, safer, and smarter.
+              We are a 35-person team of engineers and designers in Jaipur,
+              India. Since 2024 we have built fantasy sports apps for more than
+              400 clients around the world.
             </p>
 
             <motion.div
@@ -431,7 +424,7 @@ export default function AboutUsPage() {
                 className="space-y-6 text-slate-600 leading-relaxed text-lg"
               >
                 <p className="font-medium text-slate-800">
-                  It started with a simple question back in 2019:{" "}
+                  It started in 2024 with a simple question:{" "}
                   <em className="text-brand-indigo not-italic font-semibold">
                     &quot;Why is it so hard to launch a reliable fantasy sports
                     platform?&quot;
@@ -451,9 +444,8 @@ export default function AboutUsPage() {
                   you go from idea to launch in weeks, not years.
                 </p>
                 <p className="font-medium text-slate-800">
-                  Today, we&apos;re proud to power some of the fastest-growing
-                  fantasy platforms across cricket, football, basketball, and
-                  beyond.
+                  Today our 35-person team has worked with 400+ clients, and our
+                  fastest white-label launches go live in about 30 days.
                 </p>
               </motion.div>
 
@@ -470,7 +462,7 @@ export default function AboutUsPage() {
                   </div>
                   <div>
                     <div className="font-outfit font-bold text-slate-900 text-lg">
-                      Since 2019
+                      Since 2024
                     </div>
                     <div className="text-sm text-slate-500 font-medium">
                       Powering fantasy dreams globally
@@ -521,7 +513,7 @@ export default function AboutUsPage() {
               {
                 icon: Target,
                 title: "Our Mission",
-                desc: "To democratize fantasy sports platform development — making world-class tech accessible to entrepreneurs of every size.",
+                desc: "To democratize fantasy sports platform development — making solid fantasy sports tech accessible to entrepreneurs of every size.",
               },
               {
                 icon: Eye,
@@ -883,12 +875,12 @@ export default function AboutUsPage() {
             <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-white/60 text-sm">
               <div className="flex items-center gap-2">
                 <Award className="h-4 w-4 text-brand-cyan" />
-                <span>5+ Years Experience</span>
+                <span>35-Person In-House Team</span>
               </div>
               <div className="hidden sm:block w-px h-4 bg-white/20" />
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-brand-cyan" />
-                <span>50+ Clients Trust Us</span>
+                <span>400+ Clients Trust Us</span>
               </div>
               <div className="hidden sm:block w-px h-4 bg-white/20" />
               <div className="flex items-center gap-2">
