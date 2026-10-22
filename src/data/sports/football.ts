@@ -308,19 +308,19 @@ export const footballConfig: SportConfig = {
         num: "01",
         title: "Fast-Growing Market",
         desc: "Fantasy football has become one of the world's fastest-growing digital sports businesses, drawing millions of dedicated players who join groups, contests, and year-long challenges. As big international football events like the FIFA World Cup, UEFA Champions League, Premier League, La Liga, and other important matches become more popular, companies have a big chance to join a fast-growing market by creating Fantasy Football Apps.",
-        image: "/cricket-revenue.png",
+        image: "/cricket-revenue.webp",
       },
       {
         num: "02",
         title: "Diverse Monetization Channels",
         desc: "A well-made fantasy football service makes money in many ways, like from paid games, regular payments, special member access, ads, sponsorships, and buying things inside the app. Besides making money, fantasy football apps keep users coming back by offering unique experiences, live player numbers, instant scores, ways to connect with others, and exciting games.",
-        image: "/cricket-ecosystem.png",
+        image: "/cricket-ecosystem.webp",
       },
       {
         num: "03",
         title: "Scalable Infrastructure & Support",
         desc: "At Fantasy App Development, we use our knowledge of the industry and new technologies to create safe, expandable, and AI-ready fantasy football services that can handle millions of users without slowing down. If you need a Fantasy Football App built just for you, a ready-made Fantasy Football Program, or high-quality Fantasy Football Software Development, our services are made to boost user involvement, smooth operations, and lasting company growth in the busy fantasy sports market.",
-        image: "/cricket-scale.png",
+        image: "/cricket-scale.webp",
       },
     ],
   },
@@ -476,7 +476,7 @@ export const footballConfig: SportConfig = {
   },
   aiSection: {
     badgeText: "AI-Powered Innovation",
-    image: "/ai-fantasy-football.png",
+    image: "/ai-fantasy-football.webp",
     paragraphs: [
       "Artificial intelligence is changing the future of fantasy sports by making platforms more intelligent, tailored, and based on facts. Our AI Fantasy Football App Development services use machine learning and future-predicting analysis to improve user involvement while helping companies offer a challenging game experience. From smart team suggestions to player success predictions, AI lets users make smart choices using current numbers, past results, and game situations.",
       "We include advanced AI tools like AI Team Builder, AI Player Performance Prediction, AI Match Prediction System, custom contest suggestions, AI-sent notifications, fraud detection, chatbot help, and user action analysis. These smart tools not only make the game better but also help platform owners improve involvement, keep users playing, find dishonest actions, and make business choices based on facts. As AI keeps changing the fantasy sports world, our AI fantasy football platforms are made to keep your business ahead of changing market directions.",

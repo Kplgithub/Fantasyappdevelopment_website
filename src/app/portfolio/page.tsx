@@ -30,14 +30,15 @@ export const metadata: Metadata = {
   },
 };
 
-export const dynamic = "force-dynamic";
+// Serve cached HTML and refresh it in the background every 5 minutes.
+export const revalidate = 300;
 
 export default async function PortfolioPage() {
   let projects = [];
 
   try {
     const response = await fetch(`${getApiBase()}/portfolio`, {
-      cache: "no-store",
+      next: { revalidate: 300 },
     });
     if (response.ok) {
       const resJson = await response.json();

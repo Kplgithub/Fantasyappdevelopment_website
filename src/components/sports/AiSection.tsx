@@ -75,7 +75,7 @@ export default function AiSection({
     </>
   );
   const paragraphs = config?.paragraphs ?? defaultParagraphs;
-  const imageSrc = config?.image ?? "/ai-fantasy-football.png";
+  const imageSrc = config?.image ?? "/ai-fantasy-football.webp";
 
   const containerVariants = {
     hidden: {},

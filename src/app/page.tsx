@@ -10,7 +10,8 @@ import Testimonials from "@/components/Testimonials";
 import CaseStudies from "@/components/CaseStudies";
 import { getApiBase } from "@/utils/api";
 
-export const dynamic = "force-dynamic";
+// Serve cached HTML and refresh it in the background every 5 minutes.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Fantasy Sports App Development Company | Fantasy App Development",
@@ -47,7 +48,7 @@ export default async function Home() {
   let testimonials = [];
   try {
     const response = await fetch(`${getApiBase()}/testimonials`, {
-      cache: "no-store",
+      next: { revalidate: 300 },
     });
     if (response.ok) {
       const resJson = await response.json();

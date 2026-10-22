@@ -695,7 +695,7 @@ export default function AboutUsPage() {
                 transition={{ delay: 0.3 }}
               >
                 <Link
-                  href="/services"
+                  href="/#services"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-900 hover:bg-brand-indigo text-white font-semibold text-sm transition-all group"
                 >
                   Explore all services
