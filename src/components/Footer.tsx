@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Mail, MapPin, Phone, Briefcase, HeadphonesIcon } from "lucide-react";
-import ContactFormContent from "@/components/contact/ContactFormContent";
+import LazyContactForm from "@/components/contact/LazyContactForm";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -127,7 +127,7 @@ export default function Footer() {
               </div>
 
               {/* Use the reusable contact form component with footer variant */}
-              <ContactFormContent variant="footer" />
+              <LazyContactForm variant="footer" />
             </div>
 
             {/* Right: Office + Enquiry info panel */}

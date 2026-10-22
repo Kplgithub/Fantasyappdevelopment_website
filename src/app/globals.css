@@ -198,3 +198,65 @@ body {
   background: rgba(99, 102, 241, 0.4);
 }
 
+
+/* Hero decorative loops. Only transform/opacity are animated so the browser
+   can run them on the compositor without main-thread work. */
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes hero-float-fade {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-14px); opacity: 1; }
+}
+
+@keyframes hero-glow {
+  0%, 100% { transform: scale(1); opacity: 0.25; }
+  50% { transform: scale(1.18); opacity: 0.5; }
+}
+
+@keyframes hero-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.35; }
+  50% { transform: scaleX(1.08); opacity: 0.65; }
+}
+
+@keyframes hero-shimmer {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  32%, 100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+@keyframes hero-pop {
+  from { transform: scale(0.6) translateY(-10px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes hero-drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -30px); }
+}
+
+@keyframes hero-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero-anim {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim {
+    animation: none !important;
+  }
+}
+
+@keyframes case-fade {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@keyframes case-orb {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.2); opacity: 0.6; }
+}

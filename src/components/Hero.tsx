@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -84,26 +81,19 @@ export default function Hero() {
           </div>
 
           {/* Right Premium Sports Image */}
-          <motion.div
-            className="hidden lg:flex lg:col-span-6 relative mt-12 lg:mt-0 justify-center"
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{
-              type: "spring",
-              stiffness: 80,
-              damping: 15,
-              delay: 0.4,
-            }}
-          >
+          {/* No entrance animation here: this image is the desktop LCP element,
+              so it has to be visible on first paint. */}
+          <div className="hidden lg:flex lg:col-span-6 relative mt-12 lg:mt-0 justify-center">
             <Image
               src="/hero_section_img.webp"
               alt="Fantasy Sports Showcase"
               width={600}
               height={600}
-              priority
+              loading="eager"
+              fetchPriority="high"
               className="w-full max-w-[550px] h-auto object-contain"
             />
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

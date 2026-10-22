@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -59,30 +56,6 @@ export default function SportHero({
 
   const parsedTitle = getParsedTitle(title);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 15 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: "spring" as const,
-        stiffness: 100,
-        damping: 15,
-      },
-    },
-  };
-
   // Floating particles config around the image
   const particles = [
     { size: 10, top: "10%", left: "5%", delay: 0, duration: 3.5 },
@@ -109,21 +82,14 @@ export default function SportHero({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           {/* ── Left Content ── */}
-          <motion.div
-            className="lg:col-span-7 space-y-5 text-center lg:text-left"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <motion.div
-              variants={itemVariants}
+          <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold ${badgeBg}`}
             >
               {subtitle}
-            </motion.div>
+            </div>
 
-            <motion.h1
-              variants={itemVariants}
+            <h1
               className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-slate-900"
             >
               <span
@@ -132,17 +98,15 @@ export default function SportHero({
                 {parsedTitle.highlight}
               </span>
               {parsedTitle.normal}
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              variants={itemVariants}
+            <p
               className="text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal"
             >
               {heroDescription}
-            </motion.p>
+            </p>
 
-            <motion.div
-              variants={itemVariants}
+            <div
               className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4"
             >
               <Link
@@ -165,11 +129,10 @@ export default function SportHero({
                 </svg>
                 Chat on WhatsApp
               </a>
-            </motion.div>
+            </div>
 
             {/* Stats */}
-            <motion.div
-              variants={itemVariants}
+            <div
               className="grid grid-cols-3 gap-8 pt-5 border-t border-slate-200/80 max-w-md mx-auto lg:mx-0"
             >
               {stats.map((stat, i) => (
@@ -182,127 +145,77 @@ export default function SportHero({
                   </div>
                 </div>
               ))}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* ── Right: Animated Image Showcase ── */}
-          <motion.div
-            className="lg:col-span-5 relative mt-12 lg:mt-0 flex justify-center items-center"
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ type: "spring", stiffness: 70, damping: 16, delay: 0.3 }}
-          >
+          {/* Decorative loops use CSS keyframes (globals.css) so they run on the
+              compositor instead of the main thread, and the hero image is
+              visible from the first paint. */}
+          <div className="lg:col-span-5 relative mt-12 lg:mt-0 flex justify-center items-center">
             {/* Slow-spinning outer dashed ring */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-              className="absolute w-[360px] h-[360px] sm:w-[440px] sm:h-[440px] rounded-full border-2 border-dashed border-slate-300/50 pointer-events-none"
-            />
+            <div className="hero-anim animate-[spin_28s_linear_infinite] absolute w-[360px] h-[360px] sm:w-[440px] sm:h-[440px] rounded-full border-2 border-dashed border-slate-300/50 pointer-events-none" />
 
             {/* Counter-spinning inner dashed ring */}
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-              className="absolute w-[270px] h-[270px] sm:w-[330px] sm:h-[330px] rounded-full border border-dashed border-slate-300/40 pointer-events-none"
-            />
+            <div className="hero-anim animate-[spin_18s_linear_infinite_reverse] absolute w-[270px] h-[270px] sm:w-[330px] sm:h-[330px] rounded-full border border-dashed border-slate-300/40 pointer-events-none" />
 
             {/* Pulsing gradient glow behind image */}
-            <motion.div
-              animate={{ scale: [1, 1.18, 1], opacity: [0.25, 0.5, 0.25] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className={`absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-br ${accentGradient} blur-[80px] pointer-events-none`}
+            <div
+              className={`hero-anim animate-[hero-glow_4s_ease-in-out_infinite] absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-br ${accentGradient} blur-[80px] pointer-events-none`}
             />
 
             {/* Floating particles */}
             {particles.map((p, i) => (
-              <motion.span
+              <span
                 key={i}
-                animate={{ y: [0, -14, 0], opacity: [0.5, 1, 0.5] }}
-                transition={{
-                  duration: p.duration,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: p.delay,
-                }}
-                className={`absolute rounded-full bg-gradient-to-br ${accentGradient} pointer-events-none`}
+                className={`hero-anim absolute rounded-full bg-gradient-to-br ${accentGradient} pointer-events-none`}
                 style={{
                   width: p.size,
                   height: p.size,
                   top: p.top,
                   left: "left" in p ? p.left : undefined,
                   right: "right" in p ? p.right : undefined,
+                  animation: `hero-float-fade ${p.duration}s ease-in-out ${p.delay}s infinite`,
                 }}
               />
             ))}
 
             {/* The floating image */}
-            <motion.div
-              animate={{ y: [0, -14, 0] }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="relative z-10"
-            >
+            <div className="hero-anim animate-[hero-float_5s_ease-in-out_infinite] relative z-10">
               {/* Drop shadow glow that pulses with the float */}
-              <motion.div
-                animate={{ opacity: [0.35, 0.65, 0.35], scaleX: [1, 1.08, 1] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className={`absolute -bottom-6 left-1/2 -translate-x-1/2 w-3/4 h-8 rounded-full bg-gradient-to-r ${accentGradient} blur-2xl pointer-events-none`}
+              <div
+                className={`hero-anim animate-[hero-shadow_5s_ease-in-out_infinite] absolute -bottom-6 left-1/2 -translate-x-1/2 w-3/4 h-8 rounded-full bg-gradient-to-r ${accentGradient} blur-2xl pointer-events-none`}
               />
 
-              {/* Shimmer sweep on hover */}
-              <motion.div
-                className="relative group cursor-pointer"
-                whileHover={{ scale: 1.04 }}
-                transition={{ type: "spring", stiffness: 260, damping: 20 }}
-              >
+              {/* Shimmer sweep */}
+              <div className="relative group cursor-pointer transition-transform duration-300 hover:scale-[1.04]">
                 <Image
                   src={heroImage}
                   alt={title}
                   width={500}
                   height={500}
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   className="w-full max-w-[480px] h-auto object-contain relative z-10 drop-shadow-2xl"
                 />
 
-                {/* Shimmer overlay — loops every 4s */}
-                <motion.div
-                  animate={{ x: ["-120%", "220%"] }}
-                  transition={{
-                    duration: 1.4,
-                    repeat: Infinity,
-                    repeatDelay: 3,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute inset-0 z-20 bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-[-18deg] pointer-events-none"
-                />
-              </motion.div>
-            </motion.div>
+                {/* Shimmer overlay — loops every 4.4s */}
+                <div className="hero-anim animate-[hero-shimmer_4.4s_ease-in-out_infinite] absolute inset-0 z-20 bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
+              </div>
+            </div>
 
             {/* Floating badge — top right */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.6, y: -10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ delay: 0.9, type: "spring", stiffness: 200, damping: 14 }}
-              whileHover={{ scale: 1.08 }}
-              className={`absolute top-2 -right-2 sm:top-4 sm:-right-4 z-30 flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-2xl text-xs sm:text-sm font-semibold text-white shadow-lg ${primaryBtnBg}`}
+            <div
+              className={`hero-anim animate-[hero-pop_0.5s_ease-out_0.9s_both] transition-transform duration-200 hover:scale-[1.08] absolute top-2 -right-2 sm:top-4 sm:-right-4 z-30 flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-2xl text-xs sm:text-sm font-semibold text-white shadow-lg ${primaryBtnBg}`}
             >
               ⚡ Live Contests
-            </motion.div>
+            </div>
 
             {/* Floating badge — bottom left */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.6, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ delay: 1.1, type: "spring", stiffness: 200, damping: 14 }}
-              whileHover={{ scale: 1.08 }}
-              className="absolute bottom-2 -left-2 sm:bottom-4 sm:-left-4 z-30 flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-2xl text-xs sm:text-sm font-semibold text-slate-700 bg-white/90 backdrop-blur-md border border-slate-200 shadow-lg"
-            >
+            <div className="hero-anim animate-[hero-pop_0.5s_ease-out_1.1s_both] transition-transform duration-200 hover:scale-[1.08] absolute bottom-2 -left-2 sm:bottom-4 sm:-left-4 z-30 flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-2xl text-xs sm:text-sm font-semibold text-slate-700 bg-white/90 backdrop-blur-md border border-slate-200 shadow-lg">
               🏆 Real-time Scores
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
           {/* ── End Right ── */}
         </div>
       </div>
