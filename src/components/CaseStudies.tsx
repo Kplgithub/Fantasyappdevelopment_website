@@ -607,17 +607,12 @@ const CaseStudyCard = memo(function CaseStudyCard({
         {/* Background Effects */}
         <div className="absolute inset-0">
           {!prefersReducedMotion && (
-            <motion.div
-              animate={{
-                background: [
-                  "radial-gradient(circle at 20% 30%, rgba(99,102,241,0.15), transparent 50%)",
-                  "radial-gradient(circle at 80% 70%, rgba(168,85,247,0.15), transparent 50%)",
-                  "radial-gradient(circle at 20% 30%, rgba(99,102,241,0.15), transparent 50%)",
-                ],
-              }}
-              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0"
-            />
+            <>
+              {/* Two static gradients cross-fade via opacity (CSS keyframes in
+                  globals.css) instead of re-painting the background each frame. */}
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(99,102,241,0.15),transparent_50%)]" />
+              <div className="hero-anim animate-[case-fade_8s_linear_infinite] absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(168,85,247,0.15),transparent_50%)]" />
+            </>
           )}
           <div className="absolute inset-0 opacity-5 bg-[linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[length:4rem_4rem]" />
         </div>
@@ -625,23 +620,11 @@ const CaseStudyCard = memo(function CaseStudyCard({
         {/* Glowing Orbs */}
         {!prefersReducedMotion && (
           <>
-            <motion.div
-              animate={{ x: [0, 30, 0], y: [0, -30, 0] }}
-              transition={{
-                duration: 10,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute top-10 left-10 w-32 h-32 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"
+            <div
+              className="hero-anim animate-[hero-drift_10s_ease-in-out_infinite] absolute top-10 left-10 w-32 h-32 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"
             />
-            <motion.div
-              animate={{ x: [0, -30, 0], y: [0, 30, 0] }}
-              transition={{
-                duration: 12,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute bottom-10 right-10 w-40 h-40 bg-purple-500/15 rounded-full blur-3xl pointer-events-none"
+            <div
+              className="hero-anim animate-[hero-drift_12s_ease-in-out_infinite_reverse] absolute bottom-10 right-10 w-40 h-40 bg-purple-500/15 rounded-full blur-3xl pointer-events-none"
             />
           </>
         )}
@@ -684,13 +667,9 @@ const CaseStudyCard = memo(function CaseStudyCard({
               >
                 {study.title}
                 {!prefersReducedMotion && (
-                  <motion.span
-                    animate={{ opacity: [1, 0.3, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="text-indigo-400"
-                  >
+                  <span className="hero-anim animate-[hero-blink_2s_ease-in-out_infinite] text-indigo-400">
                     .
-                  </motion.span>
+                  </span>
                 )}
                 {prefersReducedMotion && (
                   <span className="text-indigo-400">.</span>
@@ -977,15 +956,11 @@ export default function CaseStudiesGallery() {
           className="absolute inset-0 overflow-hidden pointer-events-none"
           aria-hidden="true"
         >
-          <motion.div
-            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
-            transition={{ duration: 8, repeat: Infinity }}
-            className="absolute top-1/4 -right-1/4 w-64 h-64 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 rounded-full blur-[100px]"
+          <div
+            className="hero-anim animate-[case-orb_8s_ease-in-out_infinite] absolute top-1/4 -right-1/4 w-64 h-64 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 rounded-full blur-[100px]"
           />
-          <motion.div
-            animate={{ scale: [1.2, 1, 1.2], opacity: [0.6, 0.3, 0.6] }}
-            transition={{ duration: 8, repeat: Infinity }}
-            className="absolute -bottom-1/4 -left-1/4 w-56 h-56 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-full blur-[100px]"
+          <div
+            className="hero-anim animate-[case-orb_8s_ease-in-out_-4s_infinite] absolute -bottom-1/4 -left-1/4 w-56 h-56 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-full blur-[100px]"
           />
         </div>
 
