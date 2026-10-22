@@ -71,12 +71,13 @@ export default function SportHero({
       {/* Background grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a05_1px,transparent_1px),linear-gradient(to_bottom,#0f172a05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
 
-      {/* Glowing blobs */}
+      {/* Glowing blobs. Offsets are in px, not %, so the blobs don't move
+          (layout shift) when the web font swaps in and the hero text reflows. */}
       <div
-        className={`absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-gradient-to-tr ${accentGlow} rounded-full blur-[140px] pointer-events-none`}
+        className={`absolute top-[-160px] left-[-10%] w-[600px] h-[600px] bg-gradient-to-tr ${accentGlow} rounded-full blur-[140px] pointer-events-none`}
       />
       <div
-        className={`absolute top-[10%] right-[-10%] w-[700px] h-[700px] bg-gradient-to-bl ${accentGlow} rounded-full blur-[150px] pointer-events-none`}
+        className={`absolute top-[80px] right-[-10%] w-[700px] h-[700px] bg-gradient-to-bl ${accentGlow} rounded-full blur-[150px] pointer-events-none`}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
