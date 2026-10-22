@@ -1,5 +1,7 @@
-export const dynamic = "force-dynamic";
+// Cache each post as static HTML and refresh it in the background every 5 minutes.
+export const revalidate = 300;
 
+import { notFound } from "next/navigation";
 import BlogDetailClient from "./BlogDetailClient";
 import { Metadata } from "next";
 import { getApiBase } from "@/utils/api";
@@ -187,8 +189,12 @@ export default async function BlogDetailPage({ params }: PageProps) {
   let blogMeta = "";
   let blogData = null;
 
+  let blogMissing = false;
+
   try {
     const response = await fetch(`${getApiBase()}/blog/${slug}`);
+    // The API answers 404 for unknown slugs; serve a real 404 instead of an empty 200 page.
+    if (response.status === 404) blogMissing = true;
     if (response.ok) {
       const resJson = await response.json();
       if (resJson.status && resJson.data) {
@@ -213,10 +219,9 @@ export default async function BlogDetailPage({ params }: PageProps) {
           "headline": blog.title,
           "description": description,
           "image": imageUrl,
-          "author": {
-            "@type": "Person",
-            "name": blog.author || "Charles Vincent"
-          },
+          "author": blog.author
+            ? { "@type": "Person", "name": blog.author }
+            : { "@type": "Organization", "name": "Fantasy App Development" },
           "publisher": {
             "@type": "Organization",
             "name": "Fantasy App Development",
@@ -229,7 +234,10 @@ export default async function BlogDetailPage({ params }: PageProps) {
           "dateModified": blog.updatedAt ? new Date(blog.updatedAt).toISOString() : new Date().toISOString()
         };
 
-        if (blog.faqs && Array.isArray(blog.faqs) && blog.faqs.length > 0) {
+        // Skip the generated FAQ schema when the post's own meta already has one,
+        // so the page doesn't carry two FAQPage blocks.
+        const metaHasFaq = String(blog.meta || "").includes("FAQPage");
+        if (!metaHasFaq && blog.faqs && Array.isArray(blog.faqs) && blog.faqs.length > 0) {
           const validFaqs = blog.faqs
             .map((faq: any) => {
               const question = (faq.question || faq.q || faq.title || "").trim();
@@ -258,6 +266,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
   } catch (err) {
     console.error("Error pre-fetching blog schema for structured data:", err);
   }
+
+  if (blogMissing) notFound();
 
   return (
     <>

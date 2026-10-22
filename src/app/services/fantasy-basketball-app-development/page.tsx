@@ -36,7 +36,7 @@ export default function FantasyBasketballDevelopmentPage() {
         "@id":
           "https://fantasyappdevelopment.com/services/fantasy-basketball-app-development/#localbusiness",
         name: "Fantasy App Development",
-        image: "https://fantasyappdevelopment.com/ai-fantasy-basketball.png",
+        image: "https://fantasyappdevelopment.com/ai-fantasy-basketball.webp",
         url: "https://fantasyappdevelopment.com/services/fantasy-basketball-app-development",
         telephone: "+91-9571999427",
         areaServed: "Worldwide",
