@@ -12,6 +12,8 @@ import TechStack from "@/components/sports/TechStack";
 import TournamentsSection from "@/components/sports/TournamentsSection";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import SportFAQs from "@/components/sports/SportFAQs";
+import FaqJsonLd from "@/components/sports/FaqJsonLd";
+import RelatedBlogs from "@/components/RelatedBlogs";
 
 export const metadata: Metadata = {
   title: "Fantasy Cricket App Development | Fantasy Cricket App Developer",
@@ -156,6 +158,13 @@ export default function FantasyCricketDevelopmentPage() {
         faqs={cfg.faqs}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+      />
+
+      <FaqJsonLd faqs={cfg.faqs} />
+
+      <RelatedBlogs
+        heading="Fantasy Cricket App Guides"
+        keywords={["cricket", "dream11", "howzat", "vision11", "calc11"]}
       />
     </div>
   );

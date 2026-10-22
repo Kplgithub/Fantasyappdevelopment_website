@@ -12,6 +12,8 @@ import TechStack from "@/components/sports/TechStack";
 import TournamentsSection from "@/components/sports/TournamentsSection";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import SportFAQs from "@/components/sports/SportFAQs";
+import FaqJsonLd from "@/components/sports/FaqJsonLd";
+import RelatedBlogs from "@/components/RelatedBlogs";
 
 export const metadata: Metadata = {
   title: "Fantasy Baseball App Development | Fantasy Baseball App Developer",
@@ -105,6 +107,13 @@ export default function FantasyBaseballDevelopmentPage() {
         faqs={cfg.faqs}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+      />
+
+      <FaqJsonLd faqs={cfg.faqs} />
+
+      <RelatedBlogs
+        heading="Fantasy Baseball App Guides"
+        keywords={["baseball", "draftkings", "fanduel", "underdog"]}
       />
     </div>
   );

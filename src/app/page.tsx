@@ -8,6 +8,7 @@ import DevProcess from "@/components/sports/DevProcess";
 import SportFAQs from "@/components/sports/SportFAQs";
 import Testimonials from "@/components/Testimonials";
 import CaseStudies from "@/components/CaseStudies";
+import RelatedBlogs from "@/components/RelatedBlogs";
 import { getApiBase } from "@/utils/api";
 
 // Serve cached HTML and refresh it in the background every 5 minutes.
@@ -245,6 +246,7 @@ export default async function Home() {
 
       <CaseStudies />
       <Testimonials initialTestimonials={testimonials} />
+      <RelatedBlogs limit={6} bgClass="bg-white" />
       <SportFAQs
         faqs={faqItems}
         accentGradient="from-brand-indigo via-brand-violet to-brand-cyan"

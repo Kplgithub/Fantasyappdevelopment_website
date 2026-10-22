@@ -13,6 +13,8 @@ import TournamentsSection from "@/components/sports/TournamentsSection";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import AiSection from "@/components/sports/AiSection";
 import SportFAQs from "@/components/sports/SportFAQs";
+import FaqJsonLd from "@/components/sports/FaqJsonLd";
+import RelatedBlogs from "@/components/RelatedBlogs";
 
 export const metadata: Metadata = {
   title:
@@ -166,6 +168,13 @@ export default function FantasyBasketballDevelopmentPage() {
         faqs={cfg.faqs}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+      />
+
+      <FaqJsonLd faqs={cfg.faqs} />
+
+      <RelatedBlogs
+        heading="Fantasy Basketball App Guides"
+        keywords={["basketball", "laki"]}
       />
     </div>
   );
