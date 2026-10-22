@@ -9,6 +9,9 @@ import SportFAQs from "@/components/sports/SportFAQs";
 import Testimonials from "@/components/Testimonials";
 import CaseStudies from "@/components/CaseStudies";
 import RelatedBlogs from "@/components/RelatedBlogs";
+import JsonLd from "@/components/seo/JsonLd";
+import QuickAnswer from "@/components/seo/QuickAnswer";
+import { homeQuickAnswer } from "@/data/quickAnswers";
 import { getApiBase } from "@/utils/api";
 
 // Serve cached HTML and refresh it in the background every 5 minutes.
@@ -64,43 +67,6 @@ export default async function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://fantasyappdevelopment.com/#localbusiness",
-        name: "Fantasy App Development",
-        image: "https://fantasyappdevelopment.com/hero_section_img.webp",
-        url: "https://fantasyappdevelopment.com/",
-        telephone: "+91-9571999427",
-        areaServed: "Worldwide",
-        availableLanguage: ["en", "hi"],
-        priceRange: "0",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura",
-          addressLocality: "Jaipur",
-          postalCode: "302021",
-          addressCountry: "IN",
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 26.902983,
-          longitude: 75.752905,
-        },
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday",
-          ],
-          opens: "00:00",
-          closes: "23:59",
-        },
-      },
       {
         "@type": "FAQPage",
         mainEntity: [
@@ -223,11 +189,9 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col bg-brand-dark min-h-screen text-zinc-100 overflow-x-hidden">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <Hero />
+      <QuickAnswer {...homeQuickAnswer} />
       <SportsSelector />
       <DevProcess
         process={processSteps}

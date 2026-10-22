@@ -13,6 +13,10 @@ import TournamentsSection from "@/components/sports/TournamentsSection";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 import FaqJsonLd from "@/components/sports/FaqJsonLd";
+import JsonLd from "@/components/seo/JsonLd";
+import QuickAnswer from "@/components/seo/QuickAnswer";
+import { sportQuickAnswers } from "@/data/quickAnswers";
+import { serviceJsonLd } from "@/data/organization";
 import RelatedBlogs from "@/components/RelatedBlogs";
 
 export const metadata: Metadata = {
@@ -30,6 +34,13 @@ export default function FantasyKabaddiDevelopmentPage() {
 
   return (
     <div className="bg-white min-h-screen overflow-x-hidden">
+      <JsonLd
+        data={serviceJsonLd({
+          path: "/services/fantasy-kabaddi-app-development",
+          name: "Fantasy Kabaddi App Development",
+          description: sportQuickAnswers.kabaddi.answer,
+        })}
+      />
       <SportHero
         title={cfg.title}
         subtitle={cfg.subtitle}
@@ -41,6 +52,8 @@ export default function FantasyKabaddiDevelopmentPage() {
         primaryBtnBg={cfg.primaryBtnBg}
         stats={cfg.stats}
       />
+
+      <QuickAnswer {...sportQuickAnswers.kabaddi} />
 
       <BenefitsSection
         accentGradient={cfg.accentGradient}
