@@ -50,3 +50,6 @@ next-env.d.ts
 *.sln
 *.sw?
 
+
+# build-time sitemap lastmod (scripts/gen-lastmod.mjs)
+/lastmod.generated.json

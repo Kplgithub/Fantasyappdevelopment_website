@@ -25,6 +25,9 @@ jobs:
             echo "🚀 Starting Deployment for FantasyApp-Frontend..."
             cd /var/www/FantasyApp-Frontend
 
+            # Remember the live commit so we can tell search engines which pages changed.
+            PREV_COMMIT=$(git rev-parse HEAD)
+
             echo "📥 Pulling latest changes from GitHub..."
             git pull origin main || { echo "❌ git pull failed, aborting deploy"; exit 1; }
 
@@ -48,5 +51,8 @@ jobs:
             echo "🔄 Reloading PM2 process..."
             pm2 reload fantasy-app-frontend || pm2 restart fantasy-app-frontend || pm2 start npm --name "fantasy-app-frontend" -- start -- -p 3000
             pm2 save
+
+            echo "🔎 Pinging IndexNow for changed pages..."
+            node scripts/indexnow-ping.mjs "$PREV_COMMIT" HEAD || true
 
             echo "✅ Frontend Deployment successful!"
