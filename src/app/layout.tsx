@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Outfit, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import LeadPopup from "@/components/LeadPopup";
 
-const outfit = Outfit({
+// Fonts are self-hosted so the production build doesn't depend on fetching Google Fonts.
+const outfit = localFont({
+  src: "./fonts/outfit-latin-variable.woff2",
   variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter-latin-variable.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "100 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
