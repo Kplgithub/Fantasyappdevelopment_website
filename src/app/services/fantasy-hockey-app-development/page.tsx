@@ -12,6 +12,8 @@ import TechStack from "@/components/sports/TechStack";
 import WhyChooseSection from "@/components/sports/WhyChooseSection";
 import AiSection from "@/components/sports/AiSection";
 import SportFAQs from "@/components/sports/SportFAQs";
+import FaqJsonLd from "@/components/sports/FaqJsonLd";
+import RelatedBlogs from "@/components/RelatedBlogs";
 
 export const metadata: Metadata = {
   title: "Fantasy Hockey App Development Company | Fantasy App Development",
@@ -191,6 +193,13 @@ export default function FantasyHockeyDevelopmentPage() {
         faqs={cfg.faqs}
         accentGradient={cfg.accentGradient}
         badgeBg={cfg.badgeBg}
+      />
+
+      <FaqJsonLd faqs={cfg.faqs} />
+
+      <RelatedBlogs
+        heading="Fantasy Hockey App Guides"
+        keywords={["hockey"]}
       />
     </div>
   );
