@@ -181,7 +181,7 @@ export default async function Home() {
     {
       title: "Launch",
       description:
-        "We deploy your platform and ensure everything runs seamlessly.",
+        "We deploy your platform, monitor it through the first live matches, and fix issues as they come up.",
     },
     {
       title: "Ongoing Support",

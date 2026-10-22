@@ -69,7 +69,7 @@ export default function HowItWorks() {
           </h2>
 
           <p className="mt-4 text-lg leading-relaxed text-slate-600">
-            A quick and seamless process for users to create lineups, join
+            A quick process for users to create lineups, join
             contests, and compete with confidence.
           </p>
         </div>

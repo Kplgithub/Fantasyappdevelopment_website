@@ -6,7 +6,7 @@ export const kabaddiConfig: SportConfig = {
   title: "Fantasy Kabaddi App Development",
   subtitle: "PKL-Ready Fantasy Platform",
   heroDescription:
-    "Our custom fantasy kabaddi app development services enable businesses and sports entrepreneurs to launch feature-packed fantasy gaming platforms. Equipped with live Pro Kabaddi League (PKL) feeds, raiding & tackling scoring engines, secure digital wallets, and user-friendly mobile interfaces, we deliver top-tier fantasy kabaddi app solutions for maximum user engagement and business growth.",
+    "We build fantasy kabaddi apps around how the sport is actually scored: raid points, bonus points, tackles, Super Raids, Super Tackles, and all-outs, fed live from Pro Kabaddi League (PKL) data. You get Android, iOS, and web apps plus an admin panel, set up as free-to-play for Indian users.",
   heroImage: "/kabaddi_hero_section.webp",
   accentGradient: "from-amber-500 via-orange-600 to-red-600",
   accentGlow: "from-amber-500/15 via-orange-600/5 to-red-600/10",
@@ -35,7 +35,7 @@ export const kabaddiConfig: SportConfig = {
       {
         title: "Multi-Contest Participation",
         description:
-          "Join head-to-head matches, public leagues, private friends contests, and mega cash prize pools.",
+          "Join head-to-head matches, public leagues, private contests with friends, and sponsored mega contests.",
         iconName: "Trophy",
       },
       {
@@ -45,9 +45,9 @@ export const kabaddiConfig: SportConfig = {
         iconName: "Zap",
       },
       {
-        title: "Integrated Secure Wallet",
+        title: "Rewards & Points Wallet",
         description:
-          "Instant deposit and withdrawal capabilities with multi-payment gateway support, referral bonus balances, and transaction history.",
+          "Track reward points, referral bonuses, subscription payments, and redemption history in one place. Paid entry and withdrawals are only enabled in markets where they are legal.",
         iconName: "CreditCard",
       },
       {
@@ -61,13 +61,13 @@ export const kabaddiConfig: SportConfig = {
       {
         title: "User & KYC Management",
         description:
-          "Comprehensive admin controls for user verification, account status monitoring, withdrawal approvals, and role permissions.",
+          "Admin controls for user verification, account status, age checks, and role permissions.",
         iconName: "UserCheck",
       },
       {
         title: "Contest & Prize Controller",
         description:
-          "Easily create, customize, and manage contest entry fees, prize breakdowns, platform commission rakes, and contest dynamic scaling.",
+          "Create and schedule contests, set team sizes and rules, define sponsor rewards, and scale contest sizes up or down.",
         iconName: "Sliders",
       },
       {
@@ -85,7 +85,7 @@ export const kabaddiConfig: SportConfig = {
       {
         title: "Financial Analytics & Reports",
         description:
-          "Detailed dashboards showcasing total rake revenue, daily active user counts, contest fill rates, and transaction velocity.",
+          "Dashboards for daily active users, contest fill rates, ad and subscription revenue, and retention by match.",
         iconName: "TrendingUp",
       },
       {
@@ -105,19 +105,19 @@ export const kabaddiConfig: SportConfig = {
       {
         title: "Real-Time PKL API Feeds",
         description:
-          "Seamless integration with top sports data provider APIs for ultra-low latency score updates and instant play-by-play events.",
+          "Integration with licensed sports data providers so raid-by-raid score updates reach users within seconds.",
         iconName: "Globe",
       },
       {
         title: "Smart Push Notifications",
         description:
-          "Instant alerts for Starting 7 announcements, toss results, contest reminders, score updates, and payout confirmations.",
+          "Instant alerts for Starting 7 announcements, toss results, contest reminders, score updates, and reward notifications.",
         iconName: "Bell",
       },
       {
         title: "Referral & Loyalty Program",
         description:
-          "Drive user acquisition with instant referral cash bonuses, level milestone rewards, and seasonal promotional vouchers.",
+          "Grow your user base with referral rewards, level milestones, and seasonal promotional vouchers.",
         iconName: "Gift",
       },
       {
@@ -144,7 +144,7 @@ export const kabaddiConfig: SportConfig = {
     {
       title: "Daily Fantasy Contests (DFS)",
       description:
-        "Single-match fast contests for individual Pro Kabaddi League matches with instant payouts right after the final whistle.",
+        "Short contests for a single Pro Kabaddi League match, with points and rankings settled right after the final whistle.",
     },
     {
       title: "Live Raid-by-Raid Prediction",
@@ -160,9 +160,9 @@ export const kabaddiConfig: SportConfig = {
   ],
   monetization: [
     {
-      title: "Platform Rake Fee",
+      title: "Platform Fee (Where Paid Contests Are Legal)",
       description:
-        "Earn consistent revenue by taking a fixed platform fee (typically 10% to 20%) from every contest entry cash pool.",
+        "Outside India, in markets that permit paid fantasy contests, operators usually keep a 10% to 20% platform fee from each contest pool. In India, real-money contests are banned, so this model is switched off.",
       iconName: "Percent",
     },
     {
@@ -174,7 +174,7 @@ export const kabaddiConfig: SportConfig = {
     {
       title: "VIP Membership Pass",
       description:
-        "Offer monthly subscription passes granting zero entry fee access to select contests, advanced player analytics, and priority withdrawals.",
+        "Offer a monthly pass with ad-free play, advanced player analytics, and access to members-only tournaments.",
       iconName: "Crown",
     },
   ],
@@ -187,12 +187,12 @@ export const kabaddiConfig: SportConfig = {
     {
       title: "UI/UX & Wireframing",
       description:
-        "Our design team creates responsive, user-friendly mobile and web interface prototypes tailored for seamless kabaddi fan navigation.",
+        "Our designers create clickable mobile and web prototypes so you can test the team builder and live scoring screens before any code is written.",
     },
     {
       title: "Core Platform Development",
       description:
-        "Our engineers build robust backend services, scoring engine modules, contest management tools, and secure transactional databases.",
+        "Our engineers build the backend, the kabaddi scoring engine, contest management tools, and the database.",
     },
     {
       title: "API & Payment Gateway Integration",
@@ -258,6 +258,11 @@ export const kabaddiConfig: SportConfig = {
       question: "Can you build a Dream11 / Vision11 clone app for Kabaddi?",
       answer:
         "Yes! We build feature-rich fantasy kabaddi platforms similar to Dream11, Vision11, or My11Circle with full customization for your brand identity and business rules.",
+    },
+    {
+      question: "Can a fantasy kabaddi app run real-money contests in India?",
+      answer:
+        "No. Since the Promotion and Regulation of Online Gaming Act, 2025, paid fantasy contests are banned in India. We build kabaddi apps for Indian users as free-to-play, earning through sponsors, ads, and subscriptions. Paid contests can be enabled only for markets where they are legal, and you should confirm this with a local lawyer before launch.",
     },
     {
       question: "Which payment gateways are supported?",
