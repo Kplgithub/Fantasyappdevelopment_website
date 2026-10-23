@@ -6,6 +6,7 @@ export interface QuickAnswerConfig {
   question: string;
   answer: string;
   facts: { label: string; value: string }[];
+  includes?: string[];
   comparison?: {
     title: string;
     columns: string[];
@@ -100,6 +101,14 @@ export const sportQuickAnswers: Record<string, QuickAnswerConfig> = {
     answer:
       "Fantasy hockey app development is building an app where users pick real hockey players, enter contests, and score points from live stats such as goals, assists, shots, and saves. We build it for Android, iOS, and web, custom or white-label, with live data, custom scoring, contest management, and an admin panel.",
     facts: sportFacts("hockey", "Depends on features, platforms, and integrations; contact us for a quote", "About 8 to 20 weeks"),
+    includes: [
+      "Lineup builder with C, W, D, and G positions",
+      "Live scoring from goals, assists, shots, and saves",
+      "Daily contests, private leagues, and season-long play",
+      "Wallet and payments where paid contests are legal",
+      "Admin panel for matches, contests, users, and payouts",
+      "Optional AI player insights and lineup suggestions",
+    ],
     comparison: customVsWhiteLabel,
   },
   baseball: {
