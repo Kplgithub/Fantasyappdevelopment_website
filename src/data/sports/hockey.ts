@@ -7,7 +7,7 @@ export const hockeyConfig: SportConfig = {
   subtitle: "NHL-Ready Fantasy Platform",
   heroDescription:
     "Fantasy hockey is becoming a fun part of fantasy sports, allowing sports fans to create virtual teams, choose players, enter contests, and compete based on how real players perform. At Fantasy App Development, we focus on creating fantasy hockey apps. We build safe and scalable platforms with many features for startups, sports groups, gaming companies, and large enterprises. Our services include real-time sports data, fantasy scoring systems, secure payment options, custom contests, easy-to-use designs, strong admin tools, and AI features to enhance the fantasy experience. Whether you want a custom fantasy hockey app, a fantasy hockey website, or a ready-to-use solution, our Fantasy Hockey App Development Services are designed for your needs.",
-  heroImage: "/cricket-showcase.webp",
+  heroImage: "/hockey-hero.webp",
   accentGradient: "from-sky-500 via-blue-600 to-indigo-600",
   accentGlow: "from-sky-500/10 via-blue-600/5 to-indigo-600/10",
   badgeBg: "bg-sky-50 border-sky-100 text-sky-700",
@@ -334,19 +334,19 @@ export const hockeyConfig: SportConfig = {
         num: "01",
         title: "Growing Market & Fan Engagement",
         desc: "The increasing popularity of hockey and fantasy sports has opened up new chances for businesses to create their own fantasy hockey platforms. Fans can join daily contests, private leagues, long-season competitions, and personalized tournaments while keeping track of their favorite players and teams. A well-made Fantasy Hockey App can combine these experiences through live scores, player stats, fantasy points, leaderboards, notifications, and interactive contests.",
-        image: "/cricket-revenue.webp",
+        image: "/hockey-fan-engagement.webp",
       },
       {
         num: "02",
         title: "Diverse Monetization Channels",
         desc: "Investing in Fantasy Hockey App Development also offers several ways to make money. Businesses can earn revenue from paid contests, entry fees, premium memberships, subscriptions, advertising, sponsorships, referral programs, and in-app purchases. With engaging features and flexible ways to make money, a fantasy hockey platform can appeal to both casual users and serious fantasy sports players.",
-        image: "/cricket-ecosystem.webp",
+        image: "/hockey-monetization.webp",
       },
       {
         num: "03",
         title: "Custom & Scalable Solutions",
         desc: "At Fantasy App Development, we create Custom Fantasy Hockey Apps, Fantasy Hockey Software, and White Label Fantasy Hockey Software based on your business needs. Our platforms can support different hockey formats, customizable scoring rules, various contest types, real-time match data, secure wallets, payment options, and advanced analytics. We focus on building solutions that can grow with your user base and adapt to changing market demands.",
-        image: "/cricket-scale.webp",
+        image: "/hockey-custom-scalable.webp",
       },
     ],
   },
@@ -414,7 +414,9 @@ export const hockeyConfig: SportConfig = {
       "AI can also enhance the business aspects of a fantasy hockey platform. Smart systems can examine user actions, suggest suitable contests, identify unusual activities, tailor notifications, automate customer support, and offer business insights. These abilities can help platform managers learn about user engagement and create more personalized experiences.",
       "With AI-powered fantasy hockey app development, companies can merge fantasy games with modern artificial intelligence to build large and engaging platforms. Whether you want to create a fantasy hockey app, a fantasy hockey website, a mobile application, or a full fantasy hockey software solution, we can include AI features based on your specific business needs.",
     ],
-    image: "/ai-fantasy-football.webp",
+    image: "/ai-fantasy-hockey.webp",
+    imageAlt:
+      "AI lineup assistant for a fantasy hockey app showing player projections, goalie start risk alerts and projection vs actual points",
   },
   solutions: {
     badgeText: "Tailored Engineering",

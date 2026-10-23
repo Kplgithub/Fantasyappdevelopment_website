@@ -78,6 +78,7 @@ export interface AiSectionConfig {
   paragraphs?: string[];
   features?: AiFeatureItem[];
   image?: string;
+  imageAlt?: string;
 }
 
 export interface SportConfig {
