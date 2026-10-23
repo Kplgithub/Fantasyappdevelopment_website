@@ -76,6 +76,7 @@ export default function AiSection({
   );
   const paragraphs = config?.paragraphs ?? defaultParagraphs;
   const imageSrc = config?.image ?? "/ai-fantasy-football.webp";
+  const imageAlt = config?.imageAlt ?? "AI-Powered Fantasy Football App Development";
 
   const containerVariants = {
     hidden: {},
@@ -144,7 +145,7 @@ export default function AiSection({
               <div className="relative overflow-hidden rounded-2xl">
                 <Image
                   src={imageSrc}
-                  alt="AI-Powered Fantasy Football App Development"
+                  alt={imageAlt}
                   width={600}
                   height={500}
                   className="w-full h-auto object-cover rounded-2xl transition-transform duration-500 hover:scale-105"
