@@ -14,7 +14,7 @@ import AiSection from "@/components/sports/AiSection";
 import SportFAQs from "@/components/sports/SportFAQs";
 import FaqJsonLd from "@/components/sports/FaqJsonLd";
 import JsonLd from "@/components/seo/JsonLd";
-import QuickAnswer from "@/components/seo/QuickAnswer";
+import QuickAnswerCards from "@/components/seo/QuickAnswerCards";
 import { sportQuickAnswers } from "@/data/quickAnswers";
 import { serviceJsonLd } from "@/data/organization";
 import RelatedBlogs from "@/components/RelatedBlogs";
@@ -53,7 +53,7 @@ export default function FantasyHockeyDevelopmentPage() {
         stats={cfg.stats}
       />
 
-      <QuickAnswer {...sportQuickAnswers.hockey} />
+      <QuickAnswerCards {...sportQuickAnswers.hockey} />
 
       <BenefitsSection
         accentGradient={cfg.accentGradient}
