@@ -70,37 +70,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
   };
 
-  // Specific override for "How to Build a Fantasy App That Users Love"
-  if (
-    slug === "how-to-build-a-fantasy-app-that-users-love.html" ||
-    slug === "how-to-build-a-fantasy-app-that-users-love"
-  ) {
-    const title = "How to Build a Fantasy App That Users Love";
-    const desc = "Learn how to build a fantasy sports app users love with expert insights from Fantasy App Development. Explore features, technology, costs, and growth tips.";
-    const ogImg = "https://fantasyappdevelopment.com/fantasy-logo.webp";
-
-    return {
-      title,
-      description: desc,
-      alternates: {
-        canonical: `/blogs/${slug}`,
-      },
-      openGraph: {
-        title,
-        description: desc,
-        url: `https://fantasyappdevelopment.com/blogs/${slug}`,
-        type: "article",
-        images: [{ url: ogImg, width: 800, height: 600, alt: title }],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title,
-        description: desc,
-        images: [ogImg],
-      },
-    };
-  }
-
   try {
     const response = await fetch(`${getApiBase()}/blog/${slug}`);
     if (response.ok) {
