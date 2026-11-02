@@ -5,6 +5,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import BlogDetailClient from "./BlogDetailClient";
 import { Metadata } from "next";
 import { getApiBase } from "@/utils/api";
+import BlogServiceLinks, { sportKeywords } from "@/components/BlogServiceLinks";
+import RelatedBlogs from "@/components/RelatedBlogs";
 
 function getExcerpt(htmlContent?: string, maxLength = 160): string {
   if (!htmlContent) return "";
@@ -269,6 +271,17 @@ export default async function BlogDetailPage({ params }: PageProps) {
         />
       )}
       <BlogDetailClient slug={slug} initialBlog={blogData} />
+      {blogData && (
+        <>
+          <BlogServiceLinks text={`${slug} ${blogData.title || ""}`} />
+          <RelatedBlogs
+            heading="More Fantasy App Guides"
+            keywords={sportKeywords(`${slug} ${blogData.title || ""}`)}
+            exclude={slug}
+            bgClass="bg-slate-50/50"
+          />
+        </>
+      )}
     </>
   );
 }

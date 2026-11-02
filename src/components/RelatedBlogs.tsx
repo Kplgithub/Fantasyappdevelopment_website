@@ -15,6 +15,8 @@ interface RelatedBlogsProps {
   limit?: number;
   heading?: string;
   bgClass?: string;
+  // Slug to leave out, e.g. the post the list is shown on.
+  exclude?: string;
 }
 
 async function getBlogs(): Promise<BlogSummary[]> {
@@ -38,8 +40,9 @@ export default async function RelatedBlogs({
   limit = 3,
   heading = "Latest Guides from Our Blog",
   bgClass = "bg-white",
+  exclude,
 }: RelatedBlogsProps) {
-  const blogs = (await getBlogs()).sort(
+  const blogs = (await getBlogs()).filter((b) => b.pageTitle !== exclude).sort(
     (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
   );
   if (blogs.length === 0) return null;
