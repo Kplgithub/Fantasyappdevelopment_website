@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Calendar, User, ArrowLeft, Loader2, Sparkles, BookOpen, Clock, AlertTriangle } from "lucide-react";
 import { getApiBase } from "@/utils/api";
 import BlogFAQs from "@/components/BlogFAQs";
+import BlogReadTracker from "@/components/BlogReadTracker";
 
 interface FAQ {
   question: string;
@@ -222,7 +223,9 @@ export default function BlogDetailClient({
 
             {/* Rich Text Body Content */}
             <div className="p-8 md:p-12 pt-10 space-y-12">
+              <BlogReadTracker slug={blog.pageTitle || slug} targetId="blog-article-body" />
               <div
+                id="blog-article-body"
                 className="rich-text-content max-w-none"
                 dangerouslySetInnerHTML={{ __html: blog.additionalData || "" }}
               />
