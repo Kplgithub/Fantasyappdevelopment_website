@@ -6,7 +6,6 @@
 
 - Name: Fantasy App Development
 - Location: RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura, Jaipur, Rajasthan 302021, India
-- Founded: 2024
 - Team: 35 people
 - Clients: 400+ clients worldwide
 - What we build: custom and white-label fantasy sports apps for Android, iOS, and web, with admin panels, live sports data, contests, leaderboards, wallets, and optional AI player insights

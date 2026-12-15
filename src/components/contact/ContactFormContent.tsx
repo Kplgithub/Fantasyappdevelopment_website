@@ -48,8 +48,8 @@ export default function ContactFormContent({
           >
             {!isFooter && (
               <div className="mb-6">
-                <h2 className="font-outfit text-xl font-bold text-slate-900">Send us a message</h2>
-                <p className="text-sm text-slate-500 mt-1">Fill in the details and we'll get back to you</p>
+                <h2 className="display text-2xl text-ink">Get your free estimate</h2>
+                <p className="text-sm text-slate-500 mt-1">A senior developer replies within one business day.</p>
               </div>
             )}
             <ContactFormFields
@@ -77,7 +77,7 @@ export default function ContactFormContent({
               </div>
             </div>
             <div>
-              <h2 className={`font-outfit font-extrabold text-slate-900 ${isFooter ? 'text-lg' : 'text-2xl'}`}>
+              <h2 className={`display text-ink ${isFooter ? 'text-lg' : 'text-2xl'}`}>
                 Request Received!
               </h2>
               <p className={`text-slate-600 leading-relaxed ${isFooter ? 'text-xs mt-2' : 'text-sm mt-3'} max-w-sm mx-auto`}>

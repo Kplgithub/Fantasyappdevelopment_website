@@ -2,12 +2,15 @@
 
 import { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 
 const LeadPopupModal = dynamic(() => import("@/components/LeadPopupModal"), {
   ssr: false,
 });
 
 export default function LeadPopup() {
+  const pathname = usePathname();
+  const onContactPage = pathname === "/contact";
   const [isVisible, setIsVisible] = useState(false);
   // Stays true after the first show so the modal can play its exit animation.
   const [hasOpened, setHasOpened] = useState(false);
@@ -24,7 +27,7 @@ export default function LeadPopup() {
   }, []);
 
   useEffect(() => {
-    if (hasSubmitted) return;
+    if (hasSubmitted || onContactPage) return;
 
     const showPopup = () => {
       if (hasTriggeredRef.current || hasSubmitted) return;
@@ -53,7 +56,7 @@ export default function LeadPopup() {
       if (reShowTimerRef.current) clearTimeout(reShowTimerRef.current);
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [hasSubmitted]);
+  }, [hasSubmitted, onContactPage]);
 
   const handleClose = () => {
     setIsVisible(false);

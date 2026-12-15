@@ -191,7 +191,7 @@ export function ContactFormFields({
             value={formData.name}
             onChange={handleChange}
             placeholder="John Doe"
-            className={`w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/20 transition-all duration-200 outline-none ${isFooter ? 'text-sm py-2' : ''} ${errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
+            className={`w-full px-4 py-2.5 rounded-xl border border-[#DDDCD6] bg-white focus:border-ink focus:ring-2 focus:ring-ink/10 transition-all duration-200 outline-none ${isFooter ? 'text-sm py-2' : ''} ${errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
           />
           {errors.name && (
             <p className="text-xs text-red-500 mt-1">{errors.name}</p>
@@ -207,7 +207,7 @@ export function ContactFormFields({
             value={formData.email}
             onChange={handleChange}
             placeholder="john@example.com"
-            className={`w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/20 transition-all duration-200 outline-none ${isFooter ? 'text-sm py-2' : ''} ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
+            className={`w-full px-4 py-2.5 rounded-xl border border-[#DDDCD6] bg-white focus:border-ink focus:ring-2 focus:ring-ink/10 transition-all duration-200 outline-none ${isFooter ? 'text-sm py-2' : ''} ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
           />
           {errors.email && (
             <p className="text-xs text-red-500 mt-1">{errors.email}</p>
@@ -234,7 +234,7 @@ export function ContactFormFields({
         phone,
       }))
     }
-    inputClass="!w-full !h-[46px] !pl-14 !rounded-lg !border !border-slate-200 focus:!border-brand-indigo"
+    inputClass="!w-full !h-[46px] !pl-14 !rounded-xl !border !border-[#DDDCD6] focus:!border-ink"
     buttonClass="!border-slate-200 !rounded-l-lg"
     dropdownClass="!z-50"
     searchClass="!w-full"
@@ -256,7 +256,7 @@ export function ContactFormFields({
     id="subject"
     value={formData.subject}
     onChange={handleChange}
-    className={`w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white
+    className={`w-full px-4 py-2.5 rounded-xl border border-[#DDDCD6] bg-white
       focus:border-brand-indigo
       focus:ring-2
       focus:ring-brand-indigo/20
@@ -322,7 +322,7 @@ export function ContactFormFields({
           value={formData.message}
           onChange={handleChange}
           placeholder="Tell us about your project..."
-          className={`w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/20 transition-all duration-200 outline-none resize-y ${isFooter ? 'text-sm py-2' : ''} ${errors.message ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
+          className={`w-full px-4 py-2.5 rounded-xl border border-[#DDDCD6] bg-white focus:border-ink focus:ring-2 focus:ring-ink/10 transition-all duration-200 outline-none resize-y ${isFooter ? 'text-sm py-2' : ''} ${errors.message ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
         />
         {errors.message && (
           <p className="text-xs text-red-500 mt-1">{errors.message}</p>
@@ -350,7 +350,7 @@ export function ContactFormFields({
       <button
         type="submit"
         disabled={isLoading}
-        className={`w-full font-semibold text-white bg-brand-indigo hover:bg-indigo-700 rounded-lg hover:shadow-lg hover:shadow-brand-indigo/25 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed ${isFooter ? 'py-2.5 text-sm' : 'py-3.5 text-base'}`}
+        className={`w-full font-semibold text-white bg-ink hover:bg-accent rounded-full transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed ${isFooter ? 'py-2.5 text-sm' : 'py-3.5 text-base'}`}
       >
         {isLoading ? (
           <>

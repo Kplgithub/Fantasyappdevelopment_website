@@ -17,6 +17,21 @@ const outfit = localFont({
   display: "swap",
 });
 
+const interTight = localFont({
+  src: "./fonts/inter-tight-latin-variable.woff2",
+  variable: "--font-display",
+  weight: "100 900",
+  display: "swap",
+});
+
+const instrumentSerif = localFont({
+  src: "./fonts/instrument-serif-latin-italic.woff2",
+  variable: "--font-serif",
+  weight: "400",
+  style: "italic",
+  display: "swap",
+});
+
 const inter = localFont({
   src: "./fonts/inter-latin-variable.woff2",
   variable: "--font-inter",
@@ -88,7 +103,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${inter.variable} h-full antialiased`}
+      className={`${outfit.variable} ${inter.variable} ${interTight.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <head>
         <Script
@@ -105,10 +120,10 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className="min-h-full flex flex-col bg-white text-slate-900 font-inter">
+      <body className="min-h-full flex flex-col bg-paper text-ink font-inter">
         <JsonLd data={organizationJsonLd} />
         <Header />
-        <main className="flex-grow pt-24">
+        <main className="flex-grow">
           <ScrollToTop />
           <LeadPopup />
           {children}

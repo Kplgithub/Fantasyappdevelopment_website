@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Calendar, User, ArrowLeft, Loader2, Sparkles, BookOpen, Clock, AlertTriangle } from "lucide-react";
+import { Calendar, ArrowLeft, Loader2, Clock, AlertTriangle } from "lucide-react";
 import { getApiBase } from "@/utils/api";
 import BlogFAQs from "@/components/BlogFAQs";
 import BlogReadTracker from "@/components/BlogReadTracker";
@@ -121,108 +121,47 @@ export default function BlogDetailClient({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/50 py-12 md:py-20 relative overflow-hidden">
-      {/* Decorative Grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a02_1px,transparent_1px),linear-gradient(to_bottom,#0f172a02_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
+    <div className="bg-paper pt-12 pb-20 md:pt-20">
+      <div className="wrap">
+        <Link href="/blogs" className="inline-flex items-center gap-2 text-[14px] text-muted hover:text-ink">
+          <ArrowLeft className="h-4 w-4" /> All articles
+        </Link>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* Navigation back button */}
-        <div className="mb-8">
-          <Link
-            href="/blogs"
-            className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-brand-indigo transition-colors uppercase tracking-wider group"
-          >
-            <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform duration-200" />
-            Back to Articles
-          </Link>
-        </div>
-
-        {/* Loading Spinner */}
         {loading && (
-          <div className="flex flex-col items-center justify-center py-32 space-y-4">
-            <Loader2 className="h-10 w-10 text-brand-indigo animate-spin" />
-            <p className="text-slate-400 text-xs font-bold uppercase tracking-wider">Loading Article Details...</p>
+          <div className="flex flex-col items-center justify-center py-32 gap-4">
+            <Loader2 className="h-8 w-8 animate-spin text-ink" />
+            <p className="label text-muted">Loading article</p>
           </div>
         )}
 
-        {/* Error Handling State */}
         {error && !loading && (
-          <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center shadow-sm max-w-xl mx-auto">
-            <AlertTriangle className="h-12 w-12 text-rose-500 mx-auto mb-4" />
-            <h3 className="font-outfit text-lg font-bold text-slate-800">Article Error</h3>
-            <p className="text-slate-500 text-sm mt-2 mb-6">
-              {error}
-            </p>
-            <Link
-              href="/blogs"
-              className="px-6 py-2.5 rounded-full text-xs font-bold text-white bg-brand-indigo hover:bg-indigo-700 transition-colors"
-            >
-              Return to Blogs
-            </Link>
+          <div className="mx-auto my-24 max-w-xl rounded-3xl border border-line bg-white p-12 text-center">
+            <AlertTriangle className="mx-auto mb-4 h-10 w-10 text-rose-500" />
+            <h2 className="display text-2xl">Article not available</h2>
+            <p className="mt-2 mb-6 text-muted">{error}</p>
+            <Link href="/blogs" className="btn btn-dark">Back to all articles</Link>
           </div>
         )}
 
-        {/* Article Details Content */}
         {!loading && !error && blog && (
-          <article className="bg-white border border-slate-200/60 rounded-[32px] overflow-hidden shadow-[0_15px_50px_-25px_rgba(0,0,0,0.05)]">
-
-            {/* Header info / Meta Area */}
-            <div className="p-8 md:p-12 pb-6">
-              {/* Category */}
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/50 text-[10px] font-bold text-brand-indigo uppercase tracking-wider mb-6">
-                <Sparkles className="h-3.5 w-3.5 text-brand-indigo" /> {blog.category || "General"}
-              </span>
-
-              {/* Title */}
-              <h1 className="font-outfit text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
-                {blog.title}
-              </h1>
-
-              {/* Author, Date, Readtime metadata */}
-              <div className="flex flex-wrap items-center gap-6 mt-8 pt-6 border-t border-slate-100 text-xs font-medium text-slate-400">
-                {blog.author && (
-                  <div className="flex items-center gap-2.5">
-                    <div className="h-8 w-8 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center text-[11px] font-bold text-brand-indigo uppercase select-none">
-                      {blog.author.substring(0, 2)}
-                    </div>
-                    <div>
-                      <p className="font-bold text-slate-700 text-[11px] uppercase tracking-wider">{blog.author}</p>
-                      <p className="text-[10px] text-slate-400">Author</p>
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex items-center gap-1.5">
-                  <Calendar className="h-4 w-4 text-slate-300" />
-                  <span>Published on {formatDate(blog.date)}</span>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <Clock className="h-4 w-4 text-slate-300" />
-                  <span>{getReadTime(blog.additionalData)}</span>
-                </div>
+          <article>
+            <header className="mx-auto mt-10 max-w-4xl text-center">
+              <p className="label text-muted">{blog.category || "Guide"}</p>
+              <h1 className="display mt-5 text-[36px] leading-[1.05] md:text-[60px]">{blog.title}</h1>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] text-muted">
+                {blog.author && <span>By <span className="font-semibold text-ink">{blog.author}</span></span>}
+                {blog.date && <span className="inline-flex items-center gap-1.5"><Calendar className="h-4 w-4" />{formatDate(blog.date)}</span>}
+                <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" />{getReadTime(blog.additionalData)}</span>
               </div>
-            </div>
+            </header>
 
-            {/* Featured Image */}
-            <div className="w-full max-h-[480px] overflow-hidden bg-slate-50 flex items-center justify-center border-y border-slate-100">
-              {getImageUrl(blog.image) ? (
-                <img
-                  src={getImageUrl(blog.image) || ""}
-                  alt={blog.title}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full py-20 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-indigo-50/50 via-white to-cyan-50/20">
-                  <BookOpen className="h-16 w-16 text-slate-300 mb-2" />
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Industry Knowledge Base</span>
-                </div>
-              )}
-            </div>
+            {getImageUrl(blog.image) && (
+              <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-3xl bg-[#ECEBE6]">
+                <img src={getImageUrl(blog.image) || ""} alt={blog.title} className="h-auto w-full object-cover" fetchPriority="high" />
+              </div>
+            )}
 
-            {/* Rich Text Body Content */}
-            <div className="p-8 md:p-12 pt-10 space-y-12">
+            <div className="mx-auto mt-14 max-w-[740px]">
               <BlogReadTracker slug={blog.pageTitle || slug} targetId="blog-article-body" />
               <div
                 id="blog-article-body"
@@ -230,16 +169,26 @@ export default function BlogDetailClient({
                 dangerouslySetInnerHTML={{ __html: blog.additionalData || "" }}
               />
 
+              <aside className="my-14 rounded-3xl bg-ink p-8 text-white md:p-10">
+                <p className="label text-white/50">Free estimate</p>
+                <p className="display mt-3 text-[28px] leading-tight md:text-[34px]">
+                  Planning a fantasy sports app? <span className="serif text-accent-soft">Let&apos;s talk.</span>
+                </p>
+                <p className="mt-3 text-[15px] text-white/65">Tell us your sport and market. We reply within one business day with scope, timeline and cost.</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link href="/contact" className="btn btn-light">Get a free estimate ↗</Link>
+                  <a href="https://wa.me/919571999427" target="_blank" rel="noopener" className="btn btn-ghost-dark">WhatsApp</a>
+                </div>
+              </aside>
+
               {blog.faqs && blog.faqs.length > 0 && (
-                <div className="border-t border-slate-100 pt-10">
+                <div className="border-t border-line pt-10">
                   <BlogFAQs faqs={blog.faqs} />
                 </div>
               )}
             </div>
-
           </article>
         )}
-
       </div>
     </div>
   );

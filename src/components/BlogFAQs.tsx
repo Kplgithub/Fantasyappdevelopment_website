@@ -20,7 +20,7 @@ export default function BlogFAQs({ faqs }: BlogFAQsProps) {
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6">
-      <h2 className="font-outfit text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+      <h2 className="display text-2xl sm:text-3xl  text-ink tracking-tight">
         Frequently Asked Questions (FAQs)
       </h2>
 
@@ -34,18 +34,18 @@ export default function BlogFAQs({ faqs }: BlogFAQsProps) {
               className={`border rounded-2xl transition-all duration-300 ${
                 isOpen
                   ? "bg-slate-50/80 border-indigo-200/60 shadow-sm"
-                  : "bg-white border-slate-200/60 hover:border-slate-300"
+                  : "bg-white border-line/60 hover:border-slate-300"
               }`}
             >
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="w-full flex justify-between items-center px-6 py-5 text-left font-outfit font-bold text-slate-800 hover:text-brand-indigo transition-colors gap-4"
+                className="w-full flex justify-between items-center px-6 py-5 text-left display font-bold text-slate-800 hover:text-accent transition-colors gap-4"
               >
                 <h3 className="text-base sm:text-lg leading-snug font-bold">{faq.question}</h3>
                 <ChevronDown
                   className={`h-5 w-5 text-slate-400 shrink-0 transition-transform duration-300 ${
-                    isOpen ? "rotate-180 text-brand-indigo" : ""
+                    isOpen ? "rotate-180 text-accent" : ""
                   }`}
                 />
               </button>
@@ -59,7 +59,7 @@ export default function BlogFAQs({ faqs }: BlogFAQsProps) {
                     transition={{ duration: 0.25, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="px-6 pb-6 pt-1 text-sm text-slate-600 leading-relaxed font-normal border-t border-slate-100/50 mt-1 pt-4">
+                    <div className="px-6 pb-6 pt-1 text-sm text-[#3A3A42] leading-relaxed font-normal border-t border-slate-100/50 mt-1 pt-4">
                       {faq.answer}
                     </div>
                   </motion.div>
