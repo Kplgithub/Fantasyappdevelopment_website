@@ -36,6 +36,7 @@ export const MARKETS = [
 
 export const NAV = [
   { label: "Services", href: "/#services" },
+  { label: "Markets", href: "/#markets" },
   { label: "Work", href: "/portfolio" },
   { label: "Company", href: "/about-us" },
   { label: "Insights", href: "/blogs" },

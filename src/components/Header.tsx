@@ -24,7 +24,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-night/90 text-white backdrop-blur-md border-b border-white/10">
+    <header className="sticky top-0 z-50 bg-night/80 text-white backdrop-blur-xl border-b border-white/10">
       <div className="wrap flex h-[72px] items-center justify-between gap-6">
         <Link href="/" aria-label="Fantasy App Development home" className="shrink-0">
           <Image
@@ -81,7 +81,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/contact" className="btn btn-light hidden sm:inline-flex !py-3 !px-5 text-[14px]">
+          <Link href="/contact" className="btn btn-glow hidden sm:inline-flex !py-3 !px-5 text-[14px]">
             Get a free quote
           </Link>
           <button

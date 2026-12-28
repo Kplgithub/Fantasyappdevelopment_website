@@ -5,6 +5,8 @@ import RelatedBlogs from "@/components/RelatedBlogs";
 import { serviceJsonLd, SITE_URL } from "@/data/organization";
 import { SPORT_PAGES } from "@/data/sportPages";
 import { MARKETS, type SportKey } from "@/data/site";
+import { MARKET_PAGES } from "@/data/markets";
+import Link from "next/link";
 import { PageHero, SectionHead, Serif, FaqList, faqJsonLd } from "@/components/site/ui";
 import {
   PlatformSection,
@@ -90,8 +92,8 @@ export default function SportPage({ sport }: { sport: SportKey }) {
               <p className="mt-3 text-[12px] text-[#71717A]">League names are used only to describe data coverage. Official data rights are licensed per project.</p>
             </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
-            <Image src={c.app} alt={c.appAlt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          <div className="tile relative aspect-[4/3]">
+            <Image src={c.app} alt={c.appAlt} fill sizes="(min-width:1024px) 50vw, 100vw" className="zoom object-cover" />
           </div>
         </div>
       </section>
@@ -99,9 +101,9 @@ export default function SportPage({ sport }: { sport: SportKey }) {
       <section id="formats" className="pb-24 md:pb-32 scroll-mt-20">
         <div className="wrap">
           <SectionHead n="02" label="Game formats" title={<>Every way fans <Serif>like to play.</Serif></>} intro={`Mix and match formats in one ${c.sport} app. Start with the ones your market loves and add more later.`} />
-          <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {c.formats.map((f, i) => (
-              <div key={f.t} className="bg-paper p-8">
+              <div key={f.t} className="tile tile-light p-8">
                 <span className="text-[12px] text-[#71717A]">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="display mt-3 text-[22px] font-medium">{f.t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{f.d}</p>
@@ -124,11 +126,12 @@ export default function SportPage({ sport }: { sport: SportKey }) {
           <SectionHead n="04" label="Markets" title={<>Launch where <Serif>your fans are.</Serif></>} intro="Rules, payments and formats are set up for the country you launch in." />
           <div className="mt-12 lg:ml-[288px] border-t border-line">
             {c.markets.map((m) => (
-              <div key={m.code} className="grid gap-2 border-b border-line py-6 md:grid-cols-[90px_220px_1fr] md:items-center">
-                <span className="display text-[28px]">{m.code}</span>
+              <Link key={m.code} href={MARKET_PAGES.find((p) => p.code === m.code)?.path ?? "/#markets"} className="group grid gap-2 border-b border-line py-6 transition-colors hover:bg-[#F1F0EC] md:grid-cols-[90px_220px_1fr_40px] md:items-center md:px-3">
+                <span className="display text-[28px] font-bold">{m.code}</span>
                 <h3 className="text-[16px] font-semibold">{marketName(m.code)}</h3>
                 <p className="text-[15px] leading-relaxed text-muted">{m.d}</p>
-              </div>
+                <span aria-hidden="true" className="hidden text-[18px] transition-transform group-hover:translate-x-1 md:block">→</span>
+              </Link>
             ))}
           </div>
         </div>
@@ -139,7 +142,7 @@ export default function SportPage({ sport }: { sport: SportKey }) {
           <SectionHead n="05" label="Revenue" title={<>Ways your app <Serif>makes money.</Serif></>} />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {c.revenue.map((r) => (
-              <div key={r.t} className="rounded-3xl border border-line bg-white p-7">
+              <div key={r.t} className="tile tile-light p-7">
                 <h3 className="display text-[20px] font-medium">{r.t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{r.d}</p>
               </div>

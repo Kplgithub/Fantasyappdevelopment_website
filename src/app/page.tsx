@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import RelatedBlogs from "@/components/RelatedBlogs";
-import { PageHero, SectionHead, Serif, FaqList, faqJsonLd } from "@/components/site/ui";
+import { PageHero, SectionHead, Serif, FaqList, faqJsonLd, MarketMarquee } from "@/components/site/ui";
+import { MARKET_PAGES } from "@/data/markets";
 import {
   SportCards,
   PlatformSection,
@@ -79,7 +80,7 @@ export default function Home() {
         eyebrow="Fantasy sports app development company"
         title={
           <>
-            Fantasy sports apps, <Serif className="text-accent-soft">built to win</Serif> on match day.
+            Fantasy sports apps, <Serif className="font-normal text-accent-soft">built to win</Serif> on match day.
           </>
         }
         intro="Custom and white-label fantasy sports apps for startups, leagues, media brands and operators in the US, UK, UAE, Australia and India. Strategy, design, engineering and launch under one roof."
@@ -96,29 +97,45 @@ export default function Home() {
         ]}
       />
 
-      <section className="py-24 md:py-36">
-        <div className="wrap grid gap-10 lg:grid-cols-[240px_1fr] lg:gap-12">
-          <p className="label text-muted">(01) Who we are</p>
-          <div className="flex flex-col gap-12">
-            <h2 className="display text-[30px] leading-[1.15] md:text-[44px] md:leading-[1.12] font-medium max-w-4xl">
-              A 35-person studio that does one thing: <Serif>fantasy sports.</Serif> We have shipped platforms for 400+ clients worldwide, so we already know the scoring rules, the data feeds and the regulations you will face.
+      <MarketMarquee />
+
+      <section id="about-us" className="py-24 md:py-36">
+        <div className="wrap">
+          <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
+            <p className="label text-muted">(01) Who we are</p>
+            <h2 className="display text-[30px] leading-[1.1] md:text-[52px] md:leading-[1.06] font-semibold tracking-[-0.04em] max-w-5xl">
+              A 35-person studio that does one thing: <Serif className="text-accent">fantasy sports.</Serif> We have shipped platforms for 400+ clients worldwide, so we already know the scoring rules, the data feeds and the regulations you will face.
             </h2>
-            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl">
-              <Image src="/img/team.webp" alt="Our developers reviewing a fantasy app build together" fill sizes="(min-width:1024px) 70vw, 100vw" className="object-cover" />
+          </div>
+          <div className="mt-14 grid gap-4 lg:grid-cols-12">
+            <div className="tile relative min-h-[320px] md:min-h-[460px] lg:col-span-8">
+              <Image src="/img/team.webp" alt="Our developers reviewing a fantasy app build together" fill sizes="(min-width:1024px) 66vw, 100vw" className="zoom object-cover" />
+              <span className="glass-dark absolute bottom-5 left-5 rounded-full px-4 py-2 text-[13px] text-white">Our in-house team, Jaipur</span>
             </div>
-            <div className="grid gap-8 md:grid-cols-3">
-              {[
-                ["Fantasy only", "No generic app work. Every engineer here builds fantasy platforms every day."],
-                ["Five markets, one team", "Compliance, payments and game formats set up for the US, UK, UAE, Australia and India."],
-                ["Built for match day", "Architecture tested for traffic spikes when thousands join a contest at once."],
-              ].map(([t, d]) => (
-                <div key={t} className="border-t border-line pt-5">
-                  <h3 className="text-[16px] font-semibold">{t}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{d}</p>
-                </div>
-              ))}
+            <div className="tile tile-light flex flex-col gap-5 p-7 md:p-9 lg:col-span-4">
+              <p className="label text-muted">Markets we serve</p>
+              <ul className="flex flex-col">
+                {MARKET_PAGES.map((m, i) => (
+                  <li key={m.slug} className={i ? "border-t border-[#ECEBE6]" : ""}>
+                    <Link href={m.path} className="group flex items-center justify-between py-3 display text-[22px] md:text-[26px] font-semibold tracking-[-0.03em] hover:text-accent">
+                      {m.name}
+                      <span aria-hidden="true" className="text-[18px] transition-transform group-hover:translate-x-1">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/about-us" className="ulink mt-auto self-start text-[15px] font-semibold">More about the company →</Link>
             </div>
-            <Link href="/about-us" className="self-start text-[15px] font-medium underline underline-offset-[6px]">More about the company</Link>
+            {[
+              ["Fantasy only", "No generic app work. Every engineer here builds fantasy platforms every day."],
+              ["Five markets, one team", "Compliance, payments and game formats set up for the US, UK, UAE, Australia and India."],
+              ["Built for match day", "Architecture tested for traffic spikes when thousands join a contest at once."],
+            ].map(([t, d]) => (
+              <div key={t} className="tile tile-light p-7 lg:col-span-4">
+                <h3 className="display text-[22px] font-bold tracking-[-0.03em]">{t}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{d}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
