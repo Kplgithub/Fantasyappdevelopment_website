@@ -42,6 +42,7 @@ export function ContactFormFields({
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const isFooter = variant === "footer";
+  const honeypotRef = useRef<HTMLInputElement>(null);
 
  const validateForm = () => {
   const tempErrors: Record<string, string> = {};
@@ -147,6 +148,7 @@ export function ContactFormFields({
    formDataToSend.append("subject", formData.subject);
     formDataToSend.append("message", formData.message);
     formDataToSend.append("g-recaptcha-response", token);
+    formDataToSend.append("website", honeypotRef.current?.value || "");
     formDataToSend.append("pagefrom", typeof window !== "undefined" ? window.location.href : "");
 
     try {
@@ -189,6 +191,15 @@ export function ContactFormFields({
       onTouchStart={() => setInteracted(true)}
       className="space-y-4"
     >
+      {/* Hidden from people; bots that fill every field get dropped. */}
+      <input
+        type="text"
+        ref={honeypotRef}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
       {errors.submit && (
         <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-300/30 text-xs font-semibold text-rose-600">
           {errors.submit}
