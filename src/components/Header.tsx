@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { SPORTS, NAV } from "@/data/site";
 import { SPORTS_APP_PAGES } from "@/data/sportsApps";
+import { AI_PAGES } from "@/data/aiPages";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -55,9 +56,10 @@ export default function Header() {
             </button>
             {svcOpen && (
               <div className="absolute left-1/2 top-full -translate-x-1/2 pt-4">
-                <div className="w-[760px] rounded-2xl border border-white/10 bg-[#0E0F14] p-3 shadow-2xl grid grid-cols-[1fr_1fr_1fr] gap-1">
+                <div className="w-[1000px] max-w-[calc(100vw-40px)] rounded-2xl border border-white/10 bg-[#0E0F14] p-3 shadow-2xl grid grid-cols-4 gap-1">
                   <p className="col-span-2 px-4 pt-2 pb-1 text-[11px] uppercase tracking-[.12em] text-white/40">Fantasy sports apps</p>
                   <p className="px-4 pt-2 pb-1 text-[11px] uppercase tracking-[.12em] text-white/40">Sports apps</p>
+                  <p className="px-4 pt-2 pb-1 text-[11px] uppercase tracking-[.12em] text-white/40">✦ AI development</p>
                   <div className="col-span-2 grid grid-cols-2 gap-1">
                     {SPORTS.map((s) => (
                       <Link
@@ -75,6 +77,14 @@ export default function Header() {
                       <Link key={p.slug} href={p.path} className="rounded-xl px-4 py-3 hover:bg-white/5">
                         <span className="block text-[15px] text-white">{p.name}</span>
                         <span className="block text-[13px] text-white/60 mt-0.5 leading-snug">Like {p.like}</span>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="flex flex-col gap-1 border-l border-white/10 pl-1">
+                    {AI_PAGES.map((p) => (
+                      <Link key={p.slug} href={p.path} className="rounded-xl px-4 py-3 hover:bg-white/5">
+                        <span className="block text-[15px] text-white">{p.name}</span>
+                        <span className="block text-[13px] text-white/60 mt-0.5 leading-snug">{p.capabilities.slice(0, 2).join(", ")}</span>
                       </Link>
                     ))}
                   </div>
@@ -129,6 +139,11 @@ export default function Header() {
                 {SPORTS_APP_PAGES.map((p) => (
                   <li key={p.slug} className="border-b border-white/10">
                     <Link href={p.path} className="block py-3.5 text-lg">{p.name}</Link>
+                  </li>
+                ))}
+                {AI_PAGES.map((p) => (
+                  <li key={p.slug} className="border-b border-white/10">
+                    <Link href={p.path} className="block py-3.5 text-lg">✦ {p.name}</Link>
                   </li>
                 ))}
               </ul>

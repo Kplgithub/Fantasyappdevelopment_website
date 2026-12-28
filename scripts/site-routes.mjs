@@ -42,6 +42,10 @@ export const STATIC_ROUTES = [
     route: `/services/${d}`,
     paths: [`src/app/services/${d}`, "src/data/sportsApps.ts", "src/components/site/SportsAppPage.tsx"],
   })),
+  ...["ai-game-app-development", "ai-game-chatbot-development", "game-ai-development", "ai-fantasy-sports-app-development"].map((d) => ({
+    route: `/services/${d}`,
+    paths: [`src/app/services/${d}`, "src/data/aiPages.ts", "src/components/site/AiPage.tsx", "src/components/site/ai.tsx", "src/components/site/AiBuilder.tsx"],
+  })),
   sport("cricket"),
   sport("football"),
   sport("basketball"),

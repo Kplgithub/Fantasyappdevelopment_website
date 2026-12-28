@@ -3,6 +3,7 @@ import Image from "next/image";
 import { SPORTS, CONTACT } from "@/data/site";
 import { MARKET_PAGES } from "@/data/markets";
 import { SPORTS_APP_PAGES } from "@/data/sportsApps";
+import { AI_PAGES } from "@/data/aiPages";
 
 export default function Footer() {
   return (
@@ -27,6 +28,9 @@ export default function Footer() {
                 <li key={s.key}><Link href={s.href} className="hover:text-white">{s.name} App</Link></li>
               ))}
               {SPORTS_APP_PAGES.map((p) => (
+                <li key={p.slug}><Link href={p.path} className="hover:text-white">{p.name}</Link></li>
+              ))}
+              {AI_PAGES.map((p) => (
                 <li key={p.slug}><Link href={p.path} className="hover:text-white">{p.name}</Link></li>
               ))}
             </ul>
