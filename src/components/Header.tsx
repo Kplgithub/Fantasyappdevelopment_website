@@ -1,259 +1,149 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { SPORTS, NAV } from "@/data/site";
+import { SPORTS_APP_PAGES } from "@/data/sportsApps";
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [svcOpen, setSvcOpen] = useState(false);
+  const pathname = usePathname();
 
-  const services = [
-    {
-      name: "Cricket App Development",
-      desc: "IPL, BBL, and international matches",
-      href: "/services/fantasy-cricket-app-development",
-    },
-    {
-      name: "Football App Development",
-      desc: "EPL, La Liga, and World Cup leagues",
-      href: "/services/fantasy-football-app-development",
-    },
-    {
-      name: "Basketball App Development",
-      desc: "NBA and EuroLeague integration",
-      href: "/services/fantasy-basketball-app-development",
-    },
-    {
-      name: "Hockey App Development",
-      desc: "NHL and international league setups",
-      href: "/services/fantasy-hockey-app-development",
-    },
-    {
-      name: "Baseball App Development",
-      desc: "MLB and local league configurations",
-      href: "/services/fantasy-baseball-app-development",
-    },
-    {
-      name: "Kabaddi App Development",
-      desc: "PKL and regional tournament setups",
-      href: "/services/fantasy-kabaddi-app-development",
-    },
-  ];
+  useEffect(() => {
+    setOpen(false);
+    setSvcOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/50 transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-24">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link href="/" className="flex items-center gap-2">
-              <Image
-                src="/fantasy-logo.webp"
-                alt="FantasyApp Logo"
-                width={612}
-                height={408}
-                className="h-24 w-auto object-contain"
-                priority
-              />
-            </Link>
-          </div>
+    <header className="sticky top-0 z-50 bg-night/80 text-white backdrop-blur-xl border-b border-white/10">
+      <div className="wrap flex h-[72px] items-center justify-between gap-6">
+        <Link href="/" aria-label="Fantasy App Development home" className="shrink-0">
+          <Image
+            src="/img/logo.webp"
+            alt="Fantasy App Development"
+            width={1109}
+            height={186}
+            className="h-8 w-auto"
+            loading="eager"
+          />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            <Link
-              href="/"
-              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200"
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-9 text-[15px] text-white/80">
+          <div
+            className="relative"
+            onMouseEnter={() => setSvcOpen(true)}
+            onMouseLeave={() => setSvcOpen(false)}
+          >
+            <button
+              type="button"
+              className="flex items-center gap-1.5 hover:text-white"
+              aria-expanded={svcOpen}
+              onClick={() => setSvcOpen((v) => !v)}
             >
-              Home
-            </Link>
-            <a
-              href="/about-us"
-              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200"
-            >
-              About Us
-            </a>
-
-            {/* Dropdown Menu */}
-            <div
-              className="relative"
-              onMouseEnter={() => setIsServicesOpen(true)}
-              onMouseLeave={() => setIsServicesOpen(false)}
-            >
-              <button className="flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200 focus:outline-none py-2 cursor-pointer">
-                Fantasy Sports <ChevronDown className="h-4 w-4" />
-              </button>
-
-              {/* Dropdown Content */}
-              {isServicesOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 w-80 bg-white border border-slate-200/80 rounded-2xl p-4 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.08)] space-y-1 animate-in fade-in slide-in-from-top-2 duration-200">
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 border-8 border-transparent border-b-white" />
-                  {services.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className="block p-3 rounded-xl hover:bg-slate-50 group transition-colors"
-                    >
-                      <span className="block text-sm font-semibold text-slate-900 group-hover:text-brand-indigo transition-colors">
-                        {item.name}
-                      </span>
-                      <span className="block text-xs text-slate-500 mt-0.5">
-                        {item.desc}
-                      </span>
-                    </Link>
-                  ))}
+              Services
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+            </button>
+            {svcOpen && (
+              <div className="absolute left-1/2 top-full -translate-x-1/2 pt-4">
+                <div className="w-[760px] rounded-2xl border border-white/10 bg-[#0E0F14] p-3 shadow-2xl grid grid-cols-[1fr_1fr_1fr] gap-1">
+                  <p className="col-span-2 px-4 pt-2 pb-1 text-[11px] uppercase tracking-[.12em] text-white/40">Fantasy sports apps</p>
+                  <p className="px-4 pt-2 pb-1 text-[11px] uppercase tracking-[.12em] text-white/40">Sports apps</p>
+                  <div className="col-span-2 grid grid-cols-2 gap-1">
+                    {SPORTS.map((s) => (
+                      <Link
+                        key={s.key}
+                        href={s.href}
+                        className="rounded-xl px-4 py-3 hover:bg-white/5"
+                      >
+                        <span className="block text-[15px] text-white">{s.name}</span>
+                        <span className="block text-[13px] text-white/50 mt-0.5 leading-snug">{s.blurb}</span>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="flex flex-col gap-1 border-l border-white/10 pl-1">
+                    {SPORTS_APP_PAGES.map((p) => (
+                      <Link key={p.slug} href={p.path} className="rounded-xl px-4 py-3 hover:bg-white/5">
+                        <span className="block text-[15px] text-white">{p.name}</span>
+                        <span className="block text-[13px] text-white/50 mt-0.5 leading-snug">Like {p.like}</span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              )}
-            </div>
-
-            <Link
-              href="/portfolio"
-              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200"
-            >
-              Portfolio
-            </Link>
-            <Link
-              href="/blogs"
-              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200"
-            >
-              Blog
-            </Link>
-            <Link
-              href="/contact"
-              className="text-sm font-semibold text-slate-600 hover:text-slate-900 transition-colors duration-200"
-            >
-              Contact Us
-            </Link>
-          </nav>
-
-          {/* Book Demo Button */}
-          <div className="hidden md:flex items-center">
-            <Link
-              href="/contact"
-              className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_10px_25px_rgba(16,120,248,0.15)] hover:scale-[1.02] transition-all duration-200 cursor-pointer"
-            >
-              Book Free Demo
-            </Link>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="flex md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Close main menu" : "Open main menu"}
-              className="inline-flex items-center justify-center p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none transition-colors"
-            >
-              <svg
-                className="h-6 w-6"
-                stroke="currentColor"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                {isOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${isOpen ? "max-h-[500px] border-b border-slate-200/50 bg-white" : "max-h-0"}`}
-      >
-        <div className="px-4 pt-2 pb-6 space-y-1">
-          <Link
-            href="/"
-            onClick={() => setIsOpen(false)}
-            className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-          >
-            Home
-          </Link>
-          <a
-            href="#about"
-            onClick={() => setIsOpen(false)}
-            className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-          >
-            About Us
-          </a>
-
-          {/* Mobile Dropdown Collapsible */}
-          <div>
-            <button
-              onClick={() => setIsServicesOpen(!isServicesOpen)}
-              className="w-full flex items-center justify-between px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 focus:outline-none"
-            >
-              <span>Fantasy Sports</span>
-              <ChevronDown
-                className={`h-4 w-4 transform transition-transform ${isServicesOpen ? "rotate-180" : ""}`}
-              />
-            </button>
-            {isServicesOpen && (
-              <div className="pl-6 space-y-1">
-                {services.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => {
-                      setIsOpen(false);
-                      setIsServicesOpen(false);
-                    }}
-                    className="block px-3 py-2 rounded-md text-sm font-medium text-slate-500 hover:text-brand-indigo"
-                  >
-                    {item.name}
-                  </Link>
-                ))}
               </div>
             )}
           </div>
-
-          <Link
-            href="/portfolio"
-            onClick={() => setIsOpen(false)}
-            className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-          >
-            Portfolio
-          </Link>
-          <Link
-            href="/blogs"
-            onClick={() => setIsOpen(false)}
-            className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-          >
-            Blog
-          </Link>
-          <Link
-            href="/contact"
-            onClick={() => setIsOpen(false)}
-            className="block px-3 py-3 rounded-md text-base font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-          >
-            Contact Us
-          </Link>
-
-          <div className="pt-4 pb-2 px-3">
+          {NAV.slice(1).map((n) => (
             <Link
-              href="/contact"
-              onClick={() => setIsOpen(false)}
-              className="block w-full text-center py-3 rounded-full text-base font-semibold text-white bg-brand-indigo hover:bg-indigo-700 shadow-[0_4px_15px_rgba(16,120,248,0.15)] transition-all"
+              key={n.href}
+              href={n.href}
+              className={`hover:text-white ${pathname?.startsWith(n.href) ? "text-white" : ""}`}
             >
-              Book Demo
+              {n.label}
             </Link>
-          </div>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <Link href="/contact" className="btn btn-glow hidden sm:inline-flex !py-3 !px-5 text-[14px]">
+            Get a free quote
+          </Link>
+          <button
+            type="button"
+            className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full border border-white/20"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              {open ? (
+                <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.6" />
+              ) : (
+                <path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" strokeWidth="1.6" />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
+
+      {open && (
+        <div className="lg:hidden absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto bg-night">
+          <div className="wrap py-8 flex flex-col gap-8">
+            <div>
+              <p className="label text-white/55 mb-3">Services</p>
+              <ul className="flex flex-col">
+                {SPORTS.map((s) => (
+                  <li key={s.key} className="border-b border-white/10">
+                    <Link href={s.href} className="block py-3.5 text-lg">{s.name}</Link>
+                  </li>
+                ))}
+                {SPORTS_APP_PAGES.map((p) => (
+                  <li key={p.slug} className="border-b border-white/10">
+                    <Link href={p.path} className="block py-3.5 text-lg">{p.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <ul className="flex flex-col">
+              {NAV.slice(1).map((n) => (
+                <li key={n.href} className="border-b border-white/10">
+                  <Link href={n.href} className="block py-3.5 text-2xl display">{n.label}</Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/contact" className="btn btn-light w-full">Get a free quote</Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

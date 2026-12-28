@@ -24,15 +24,15 @@ export default function BlogServiceLinks({ text }: { text: string }) {
   const others = SERVICES.filter((s) => !matched.includes(s));
 
   return (
-    <section className="bg-slate-50/50 pb-4">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[32px] border border-indigo-100 bg-white p-8 md:p-10 shadow-sm">
-          <h2 className="font-outfit text-2xl md:text-3xl font-bold text-slate-900">
+    <section className="bg-paper pb-4">
+      <div className="wrap max-w-[820px]">
+        <div className="rounded-[32px] border border-line bg-white p-8 md:p-10 shadow-sm">
+          <h2 className="display text-2xl md:text-3xl text-ink">
             Planning to build your own fantasy app?
           </h2>
-          <p className="mt-3 text-slate-600 leading-relaxed">
+          <p className="mt-3 text-[#3A3A42] leading-relaxed">
             Fantasy App Development is a{" "}
-            <Link href="/" className="font-semibold text-brand-indigo hover:underline">
+            <Link href="/" className="font-semibold text-accent hover:underline">
               fantasy sports app development company
             </Link>{" "}
             that has shipped apps for 400+ clients worldwide, with launches in about 30 days.
@@ -42,7 +42,7 @@ export default function BlogServiceLinks({ text }: { text: string }) {
                 {matched.map((s, i) => (
                   <span key={s.href}>
                     {i > 0 && (i === matched.length - 1 ? " and " : ", ")}
-                    <Link href={s.href} className="font-semibold text-brand-indigo hover:underline">
+                    <Link href={s.href} className="font-semibold text-accent hover:underline">
                       {s.label.toLowerCase()}
                     </Link>
                   </span>
@@ -56,7 +56,7 @@ export default function BlogServiceLinks({ text }: { text: string }) {
               <Link
                 key={s.href}
                 href={s.href}
-                className="rounded-full border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 hover:border-brand-indigo hover:text-brand-indigo"
+                className="rounded-full border border-line px-4 py-2 text-xs font-bold text-[#3A3A42] hover:border-ink hover:text-accent"
               >
                 {s.label}
               </Link>
@@ -64,7 +64,7 @@ export default function BlogServiceLinks({ text }: { text: string }) {
           </div>
           <Link
             href="/contact"
-            className="mt-7 inline-flex items-center gap-1.5 rounded-full bg-brand-indigo px-6 py-3 text-sm font-bold text-white hover:bg-indigo-700"
+            className="mt-7 inline-flex items-center gap-1.5 rounded-full bg-ink px-6 py-3 text-sm font-bold text-white hover:bg-accent"
           >
             Get a free quote
             <ArrowRight className="h-4 w-4" />

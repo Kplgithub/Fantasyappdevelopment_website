@@ -10,10 +10,9 @@ export const organization = {
   logo: `${SITE_URL}/fantasy-logo.webp`,
   email: "info@fantasyappdevelopment.com",
   telephone: "+91-9571999427",
-  foundingYear: "2024",
   employees: 35,
   description:
-    "Fantasy App Development is a fantasy sports app development company in Jaipur, India. Since 2024 it has built custom and white-label fantasy sports apps for Android, iOS, and web for more than 400 clients worldwide, covering cricket, football, basketball, hockey, baseball, and kabaddi.",
+    "Fantasy App Development is a fantasy sports app development company in Jaipur, India. It builds custom and white-label fantasy sports apps for Android, iOS, and web and has worked with more than 400 clients in the US, UK, UAE, Australia, India and other countries, covering cricket, football, basketball, hockey, baseball, and kabaddi.",
   address: {
     streetAddress: "RV Tower, Plot No-18-A, Nityanand Nagar, Khatipura",
     addressLocality: "Jaipur",
@@ -43,14 +42,19 @@ export const organizationJsonLd = {
       description: organization.description,
       email: organization.email,
       telephone: organization.telephone,
-      foundingDate: organization.foundingYear,
       numberOfEmployees: {
         "@type": "QuantitativeValue",
         value: organization.employees,
       },
       address: { "@type": "PostalAddress", ...organization.address },
       geo: { "@type": "GeoCoordinates", ...organization.geo },
-      areaServed: "Worldwide",
+      areaServed: [
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "United Arab Emirates" },
+      { "@type": "Country", name: "Australia" },
+      { "@type": "Country", name: "India" },
+    ],
       knowsLanguage: ["en", "hi"],
       contactPoint: {
         "@type": "ContactPoint",
@@ -102,6 +106,12 @@ export function serviceJsonLd({
     serviceType: name,
     description,
     provider: { "@id": ORG_ID },
-    areaServed: "Worldwide",
+    areaServed: [
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "United Arab Emirates" },
+      { "@type": "Country", name: "Australia" },
+      { "@type": "Country", name: "India" },
+    ],
   };
 }

@@ -34,6 +34,14 @@ export const STATIC_ROUTES = [
   { route: "/about-us", paths: ["src/app/about-us"] },
   { route: "/blogs", paths: ["src/app/blogs/page.tsx", "src/app/blogs/BlogsClient.tsx"] },
   { route: "/portfolio", paths: ["src/app/portfolio"] },
+  ...["usa", "uae", "australia", "uk", "india"].map((m) => ({
+    route: `/fantasy-app-development-${m}`,
+    paths: [`src/app/fantasy-app-development-${m}`, "src/data/markets.ts", "src/components/site/MarketPage.tsx"],
+  })),
+  ...["live-score-app-development", "sports-news-app-development", "sports-stats-website-development", "tournament-management-app-development"].map((d) => ({
+    route: `/services/${d}`,
+    paths: [`src/app/services/${d}`, "src/data/sportsApps.ts", "src/components/site/SportsAppPage.tsx"],
+  })),
   sport("cricket"),
   sport("football"),
   sport("basketball"),

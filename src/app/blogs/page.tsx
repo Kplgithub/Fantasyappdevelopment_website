@@ -1,5 +1,7 @@
 import { getApiBase } from "@/utils/api";
 import BlogsClient, { type Blog } from "./BlogsClient";
+import { PageHero, Serif } from "@/components/site/ui";
+import { LeadSection } from "@/components/site/sections";
 
 // Serve cached HTML and refresh it in the background every 5 minutes.
 export const revalidate = 300;
@@ -28,5 +30,19 @@ export default async function BlogsPage() {
     console.error("Error pre-fetching blogs:", error);
   }
 
-  return <BlogsClient initialBlogs={blogs} />;
+  return (
+    <>
+      <PageHero
+        compact
+        eyebrow="Insights & guides"
+        title={<>Guides for fantasy sports <Serif className="text-accent-soft">founders.</Serif></>}
+        intro="Costs, features, laws and growth playbooks for launching a fantasy sports app in the US, UK, UAE, Australia, India and beyond."
+        image="/img/lights.webp"
+        imageAlt="Stadium floodlights at night"
+        primary={{ label: "Get a free estimate", href: "/contact" }}
+      />
+      <BlogsClient initialBlogs={blogs} />
+      <LeadSection />
+    </>
+  );
 }

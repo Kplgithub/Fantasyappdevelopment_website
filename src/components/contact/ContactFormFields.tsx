@@ -2,6 +2,14 @@
 "use client";
 
 import { useState, useRef, ChangeEvent, FormEvent } from "react";
+
+// Default the phone country from the browser language (en-GB -> gb), else US.
+const PHONE_COUNTRIES = ["us", "ae", "au", "gb", "in", "sa", "ca"];
+function detectCountry(): string {
+  if (typeof navigator === "undefined") return "us";
+  const region = (navigator.language || "").split("-")[1]?.toLowerCase();
+  return region && /^[a-z]{2}$/.test(region) ? region : "us";
+}
 import { Loader2 } from "lucide-react";
 import ReCAPTCHA from "react-google-recaptcha";
 import PhoneInput from "react-phone-input-2";
@@ -28,6 +36,7 @@ export function ContactFormFields({
   message: "",
 });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [phoneCountry] = useState(detectCountry);
   const [isLoading, setIsLoading] = useState(false);
   const [interacted, setInteracted] = useState(false);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
@@ -191,7 +200,7 @@ export function ContactFormFields({
             value={formData.name}
             onChange={handleChange}
             placeholder="John Doe"
-            className={`w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/20 transition-all duration-200 outline-none ${isFooter ? 'text-sm py-2' : ''} ${errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
+            className={`w-full px-4 py-2.5 rounded-xl border border-[#DDDCD6] bg-white focus:border-ink focus:ring-2 focus:ring-ink/10 transition-all duration-200 outline-none ${isFooter ? 'text-sm py-2' : ''} ${errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
           />
           {errors.name && (
             <p className="text-xs text-red-500 mt-1">{errors.name}</p>
@@ -207,7 +216,7 @@ export function ContactFormFields({
             value={formData.email}
             onChange={handleChange}
             placeholder="john@example.com"
-            className={`w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/20 transition-all duration-200 outline-none ${isFooter ? 'text-sm py-2' : ''} ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
+            className={`w-full px-4 py-2.5 rounded-xl border border-[#DDDCD6] bg-white focus:border-ink focus:ring-2 focus:ring-ink/10 transition-all duration-200 outline-none ${isFooter ? 'text-sm py-2' : ''} ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
           />
           {errors.email && (
             <p className="text-xs text-red-500 mt-1">{errors.email}</p>
@@ -217,6 +226,7 @@ export function ContactFormFields({
       
   <div>
   <label
+    htmlFor="phone"
     className={`block font-medium text-slate-700 ${
       isFooter ? "text-xs" : "text-sm"
     } mb-1.5`}
@@ -224,9 +234,15 @@ export function ContactFormFields({
     Phone Number
   </label>
 
+  <div className="phone-field">
   <PhoneInput
-    country={"in"}
+    country={phoneCountry}
+    preferredCountries={PHONE_COUNTRIES}
     enableSearch
+    disableSearchIcon
+    countryCodeEditable={false}
+    searchPlaceholder="Search country or code, e.g. India or +91"
+    searchNotFound="No country found"
     value={formData.phone}
     onChange={(phone) =>
       setFormData((prev) => ({
@@ -234,12 +250,10 @@ export function ContactFormFields({
         phone,
       }))
     }
-    inputClass="!w-full !h-[46px] !pl-14 !rounded-lg !border !border-slate-200 focus:!border-brand-indigo"
-    buttonClass="!border-slate-200 !rounded-l-lg"
-    dropdownClass="!z-50"
-    searchClass="!w-full"
-    placeholder="Enter phone number"
+    inputProps={{ id: "phone", name: "phone", autoComplete: "tel", "aria-label": "Phone number with country code" }}
+    placeholder="Phone number"
   />
+  </div>
 </div>
 
 <div>
@@ -256,7 +270,7 @@ export function ContactFormFields({
     id="subject"
     value={formData.subject}
     onChange={handleChange}
-    className={`w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white
+    className={`w-full px-4 py-2.5 rounded-xl border border-[#DDDCD6] bg-white
       focus:border-brand-indigo
       focus:ring-2
       focus:ring-brand-indigo/20
@@ -322,7 +336,7 @@ export function ContactFormFields({
           value={formData.message}
           onChange={handleChange}
           placeholder="Tell us about your project..."
-          className={`w-full px-4 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/20 transition-all duration-200 outline-none resize-y ${isFooter ? 'text-sm py-2' : ''} ${errors.message ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
+          className={`w-full px-4 py-2.5 rounded-xl border border-[#DDDCD6] bg-white focus:border-ink focus:ring-2 focus:ring-ink/10 transition-all duration-200 outline-none resize-y ${isFooter ? 'text-sm py-2' : ''} ${errors.message ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
         />
         {errors.message && (
           <p className="text-xs text-red-500 mt-1">{errors.message}</p>
@@ -350,7 +364,7 @@ export function ContactFormFields({
       <button
         type="submit"
         disabled={isLoading}
-        className={`w-full font-semibold text-white bg-brand-indigo hover:bg-indigo-700 rounded-lg hover:shadow-lg hover:shadow-brand-indigo/25 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed ${isFooter ? 'py-2.5 text-sm' : 'py-3.5 text-base'}`}
+        className={`w-full font-semibold text-white bg-ink hover:bg-accent rounded-full transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed ${isFooter ? 'py-2.5 text-sm' : 'py-3.5 text-base'}`}
       >
         {isLoading ? (
           <>

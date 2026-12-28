@@ -1,24 +1,24 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Us | Fantasy App Development",
+  title: "About Us | Fantasy Sports App Development Company",
   description:
-    "Meet the Jaipur-based team behind Fantasy App Development. We design, build, and maintain fantasy sports apps for cricket, football, basketball, and more.",
+    "Meet the 35-person team behind Fantasy App Development. We build fantasy sports apps for 400+ clients in the US, UK, UAE, Australia and India.",
   alternates: {
     canonical: "/about-us",
   },
   openGraph: {
-    title: "About Us | Fantasy App Development",
+    title: "About Us | Fantasy Sports App Development Company",
     description:
-      "Meet the Jaipur-based team behind Fantasy App Development. We design, build, and maintain fantasy sports apps for cricket, football, basketball, and more.",
+      "Meet the 35-person team behind Fantasy App Development. We build fantasy sports apps for 400+ clients in the US, UK, UAE, Australia and India.",
     url: "https://fantasyappdevelopment.com/about-us",
     type: "website",
     images: [
       {
-        url: "/fantasy-logo.webp",
-        width: 800,
-        height: 600,
-        alt: "Fantasy App Development logo",
+        url: "/img/team.webp",
+        width: 1400,
+        height: 934,
+        alt: "Fantasy App Development team at work",
       },
     ],
   },
