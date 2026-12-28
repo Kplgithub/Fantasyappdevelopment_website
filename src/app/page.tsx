@@ -162,8 +162,8 @@ export default function Home() {
 
       <PlatformSection
         shots={[
-          { img: "/img/app/match-centre.webp", alt: "Fan checking live fantasy points on a match centre screen", title: "Live match centre", caption: "Points update ball by ball, play by play" },
-          { img: "/img/app/leaderboard.webp", alt: "User checking a fantasy league leaderboard on a phone", title: "Leagues & leaderboards", caption: "Mega contests, private leagues, head-to-head" },
+          { img: "/img/app/match-centre.webp", alt: "Live cricket scorecard screen in a fantasy app we built, held in hand", title: "Live scorecard", caption: "Scores and fantasy points update ball by ball" },
+          { img: "/img/app/leaderboard.webp", alt: "Create team screen of a fantasy cricket app we built, held in both hands", title: "Team builder", caption: "Pick players by role, form and selection %" },
         ]}
         features={FEATURES}
       />
