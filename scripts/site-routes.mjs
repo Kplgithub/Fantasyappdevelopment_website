@@ -34,6 +34,7 @@ export const STATIC_ROUTES = [
   { route: "/about-us", paths: ["src/app/about-us"] },
   { route: "/blogs", paths: ["src/app/blogs/page.tsx", "src/app/blogs/BlogsClient.tsx"] },
   { route: "/portfolio", paths: ["src/app/portfolio"] },
+  { route: "/fantasy-app-development-cost", paths: ["src/app/fantasy-app-development-cost", "src/components/site/CostEstimator.tsx"] },
   ...["usa", "uae", "australia", "uk", "india"].map((m) => ({
     route: `/fantasy-app-development-${m}`,
     paths: [`src/app/fantasy-app-development-${m}`, "src/data/markets.ts", "src/components/site/MarketPage.tsx"],
@@ -42,9 +43,9 @@ export const STATIC_ROUTES = [
     route: `/services/${d}`,
     paths: [`src/app/services/${d}`, "src/data/sportsApps.ts", "src/components/site/SportsAppPage.tsx"],
   })),
-  ...["ai-game-app-development", "ai-game-chatbot-development", "game-ai-development", "ai-fantasy-sports-app-development"].map((d) => ({
+  ...["ai-game-app-development", "ai-game-chatbot-development", "game-ai-development", "ai-fantasy-sports-app-development", "ai-sports-analytics-development"].map((d) => ({
     route: `/services/${d}`,
-    paths: [`src/app/services/${d}`, "src/data/aiPages.ts", "src/components/site/AiPage.tsx", "src/components/site/ai.tsx", "src/components/site/AiBuilder.tsx"],
+    paths: [`src/app/services/${d}`, "src/data/aiPages.ts", "src/components/site/AiPage.tsx", "src/components/site/ai.tsx", "src/components/site/aiShowcase.tsx"],
   })),
   sport("cricket"),
   sport("football"),

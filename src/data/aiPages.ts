@@ -2,24 +2,11 @@
 // sports. No prices on the website: leads come by call or email. Timelines
 // are typical ranges, confirmed per project after a free call.
 
-export type AiSlug = "ai-game-app" | "ai-game-chatbot" | "game-ai" | "ai-fantasy";
+export type AiSlug = "ai-game-app" | "ai-game-chatbot" | "game-ai" | "ai-fantasy" | "ai-sports-analytics";
 
 type Item = { t: string; d: string };
 
 export type AiChatLine = { from: "user" | "ai"; text: string };
-
-/** "Watch the AI build it" demo: prompt, AI steps and generated output. */
-export type AiBuild = {
-  heading: string;
-  prompt: string;
-  steps: string[];
-  time: string;
-  outputLabel: string;
-  /** Optional level map, one string per row: . floor, # wall, * coin, P player, E enemy, S shield, X exit. */
-  grid?: string[];
-  legend?: string[];
-  output: { t: string; d: string; tag?: string }[];
-};
 
 export type AiPageContent = {
   slug: AiSlug;
@@ -45,7 +32,6 @@ export type AiPageContent = {
     chat: AiChatLine[];
     meters: { label: string; value: number }[];
   };
-  build: AiBuild;
   /** Words that scroll in the AI capability strip. */
   capabilities: string[];
   highlight: Item & { label: string };
@@ -89,29 +75,7 @@ export const AI_PAGES: AiPageContent[] = [
         { label: "Reward fit", value: 92 },
       ],
     },
-    build: {
-      heading: "Watch the AI build a level for one player.",
-      prompt: "Player failed level 12 twice. Make an easier version with more coins and one shield, keep it fun.",
-      steps: ["Reading player history", "Scoring skill and churn risk", "Generating level layout", "Balancing rewards"],
-      time: "1.8 seconds",
-      outputLabel: "AI output · Level 12-B",
-      grid: [
-        "#############",
-        "#P..*..#..*.#",
-        "#.##.#.#.#..#",
-        "#..*.#...#E.#",
-        "#.#..S.#*...#",
-        "#...#..E..#X#",
-        "#############",
-      ],
-      legend: ["Green: player", "Gold: coins", "Purple: shield", "Red: bots", "Blue: exit"],
-      output: [
-        { tag: "Difficulty", t: "Easy+ (was Hard)", d: "Bot speed 0.85x, one less patrol on the main path." },
-        { tag: "Rewards", t: "6 coins + 1 shield", d: "Placed on the route this player usually takes." },
-        { tag: "Hint", t: "AI tip ready", d: "\"Grab the shield before the second corridor.\"" },
-        { tag: "Prediction", t: "Win chance 71%", d: "Up from 22%. Churn risk drops to low." },
-      ],
-    },
+
     capabilities: ["Adaptive difficulty", "AI opponents", "Player modelling", "Personalised rewards", "LLM game master", "Procedural levels", "Anti-cheat", "Churn prediction"],
     highlight: {
       label: "Adaptive engine",
@@ -190,19 +154,7 @@ export const AI_PAGES: AiPageContent[] = [
         { label: "Player rating", value: 91 },
       ],
     },
-    build: {
-      heading: "Watch the AI answer a real support question.",
-      prompt: "Player: \"Why is my withdrawal on hold? I won yesterday's contest.\"",
-      steps: ["Reading the player's account", "Checking withdrawal and KYC rules", "Writing a reply in brand voice", "Running safety checks"],
-      time: "1.2 seconds",
-      outputLabel: "AI output · reply + actions",
-      output: [
-        { tag: "Reply", t: "\"Congrats on the win! Your payout is waiting for one step.\"", d: "Your ID check is still pending. Upload it and the money is released within 24 hours." },
-        { tag: "Found in account", t: "KYC: ID pending", d: "Winnings safe in wallet, nothing lost." },
-        { tag: "Action", t: "Upload ID button", d: "Deep link to the KYC screen added to the chat." },
-        { tag: "Hand-off", t: "Not needed", d: "Solved by AI. Ticket closed and logged for your team." },
-      ],
-    },
+
     capabilities: ["Rules & how-to-play", "Team and game tips", "Live match chat", "24/7 support", "Multi-language", "Voice chat", "Wallet & KYC help", "Human hand-off"],
     highlight: {
       label: "Grounded answers",
@@ -280,29 +232,7 @@ export const AI_PAGES: AiPageContent[] = [
         { label: "Human-likeness", value: 90 },
       ],
     },
-    build: {
-      heading: "Watch the AI generate a room and its guards.",
-      prompt: "Generate a dungeon room with two guards that patrol, spot the player and call for backup.",
-      steps: ["Generating room layout", "Placing loot and cover", "Building guard behaviour trees", "Testing with 1,000 AI playthroughs"],
-      time: "3.4 seconds",
-      outputLabel: "AI output · Room 7",
-      grid: [
-        "#############",
-        "#E....#....*#",
-        "#.###.#.##..#",
-        "#.#*......#.#",
-        "#.#.##.##.#.#",
-        "#P.....E...X#",
-        "#############",
-      ],
-      legend: ["Green: player", "Red: guards", "Gold: loot", "Blue: exit"],
-      output: [
-        { tag: "Guard A", t: "Patrol · North loop", d: "Checks corners, hears footsteps up to 6 tiles." },
-        { tag: "Guard B", t: "Patrol · South corridor", d: "Calls Guard A when the player is seen." },
-        { tag: "Balance", t: "Clear rate 58%", d: "From 1,000 bot runs. Target was 50 to 65%." },
-        { tag: "Bugs found", t: "1 stuck spot fixed", d: "AI tester found a corner where guards got stuck." },
-      ],
-    },
+
     capabilities: ["Behaviour trees", "Pathfinding", "Reinforcement learning", "LLM characters", "Procedural generation", "AI playtesting", "Matchmaking", "Anti-cheat"],
     highlight: {
       label: "Smart NPCs",
@@ -381,19 +311,7 @@ export const AI_PAGES: AiPageContent[] = [
         { label: "Team balance", value: 94 },
       ],
     },
-    build: {
-      heading: "Watch the AI build a fantasy team.",
-      prompt: "Build a safe team for tonight's T20 match, 100 credits, captain in form, max 7 from one side.",
-      steps: ["Loading lineups and pitch report", "Projecting points for 22 players", "Optimising within 100 credits", "Writing reasons for each pick"],
-      time: "2.1 seconds",
-      outputLabel: "AI output · team (sample players)",
-      output: [
-        { tag: "Captain · Batter", t: "R. Mehta · 58 pts", d: "3 fifties in last 4 at this venue. Owned by 61% of top teams." },
-        { tag: "Vice-captain · All-rounder", t: "J. Carter · 52 pts", d: "Bats top 4 and bowls 4 overs on a dry pitch." },
-        { tag: "Differential · Bowler", t: "S. Khan · 41 pts", d: "Low 12% ownership, strong record against left-handers." },
-        { tag: "Team", t: "Projected 412 pts", d: "99.5 credits used · 6-5 split · win chance 67%." },
-      ],
-    },
+
     capabilities: ["AI team builder", "Player projections", "Captain picks", "Win probability", "AI chat coach", "Injury & lineup alerts", "Fraud detection", "Personalised contests"],
     highlight: {
       label: "AI team builder",
@@ -440,6 +358,79 @@ export const AI_PAGES: AiPageContent[] = [
       { q: "Is AI allowed in fantasy sports apps?", a: "AI suggestions are generally fine, but rules on prizes and promotions differ by market. We check the rules for your country or state before launch." },
     ],
     blogKeywords: ["ai", "fantasy cricket", "scoring engine"],
+  },
+  {
+    slug: "ai-sports-analytics",
+    path: "/services/ai-sports-analytics-development",
+    name: "AI sports analytics",
+    short: "AI analytics",
+    note: "Computer vision that tracks every player from match video: speed, heatmaps, highlights.",
+    metaTitle: "AI Sports Analytics Software Development | Computer Vision Tracking",
+    metaDesc:
+      "Build AI sports analytics: computer vision player tracking from video, speed and distance, heatmaps, auto highlights and match predictions for clubs, leagues and media.",
+    eyebrow: "AI sports analytics development",
+    h1Lead: "AI that watches",
+    h1Accent: "every second of the match.",
+    intro:
+      "Computer vision that tracks every player and the ball from ordinary match video, then turns it into speed, heatmaps, tactics, auto highlights and predictions for clubs, leagues, coaches and media apps.",
+    hero: "/img/sports/hockey.webp",
+    heroAlt: "Two ice hockey players battling for the puck under arena lights",
+    answer:
+      "AI sports analytics uses computer vision and machine learning to detect and track players and the ball in match video, then measures speed, distance, positions and events automatically. A first tracking and dashboard product usually takes 10 to 16 weeks. Book a free call and get a written plan.",
+    demo: {
+      title: "AI Vision · tracking",
+      chat: [],
+      meters: [
+        { label: "Detection confidence", value: 97 },
+        { label: "Tracking stability", value: 93 },
+      ],
+    },
+    capabilities: ["Player tracking", "Ball tracking", "Pose estimation", "Speed & distance", "Heatmaps", "Auto highlights", "Tactical analysis", "Match prediction"],
+    highlight: {
+      label: "Computer vision",
+      t: "From plain video to pro-level data.",
+      d: "Detection, tracking and pose models follow every player frame by frame, so you get broadcast-style stats without wearables or sensors.",
+    },
+    features: [
+      { t: "Player & ball tracking", d: "Detect and follow every player, the ball or puck through the whole match." },
+      { t: "Speed & workload", d: "Top speed, sprints, distance and load for each player." },
+      { t: "Heatmaps & passing", d: "Where players spend time and how the ball moves between them." },
+      { t: "Auto highlights", d: "Goals, wickets and big moments clipped and tagged in minutes." },
+      { t: "Pose & technique", d: "Body pose analysis for batting, shooting and bowling technique." },
+      { t: "Predictions", d: "Win probability and player form models trained on tracked data." },
+    ],
+    useCases: [
+      { t: "Clubs & academies", d: "Scouting, training load and match review for coaches." },
+      { t: "Leagues & federations", d: "Official stats and highlights for every game, not just TV games." },
+      { t: "Media & live score apps", d: "Rich stats, graphics and auto clips for fans." },
+      { t: "Fantasy & prediction apps", d: "Better projections from tracking-level data." },
+    ],
+    pipeline: [
+      { t: "Capture", d: "Match video from broadcast, a phone or a fixed camera." },
+      { t: "Detect", d: "Vision models find players, ball and field lines in each frame." },
+      { t: "Track", d: "Each player keeps one ID across the match, even in crowds." },
+      { t: "Insight", d: "Stats, heatmaps, clips and predictions land in your dashboard." },
+    ],
+    tiers: [
+      { name: "Vision pilot", time: "6–10 weeks", d: "Tracking for one sport and one camera setup, with a simple stats dashboard." },
+      { name: "Analytics platform", time: "10–16 weeks", d: "Tracking, heatmaps, highlights, coach dashboard and APIs." },
+      { name: "Media & fan product", time: "16+ weeks", d: "Live stats for apps and broadcasts, auto clips and prediction models." },
+      { name: "Model care", time: "After launch", d: "Retraining for new venues, cameras and sports as you grow." },
+    ],
+    tech: [
+      { k: "Vision models", v: "YOLO-family detectors, multi-object tracking and pose estimation, fine-tuned for your sport." },
+      { k: "Video pipeline", v: "GPU processing on AWS or Google Cloud, live streams or uploaded match files." },
+      { k: "Analytics", v: "Python, PyTorch and time-series stores, with dashboards on web and mobile." },
+      { k: "Data rules", v: "Consent, privacy and league data rules checked for each market before launch." },
+    ],
+    faqs: [
+      { q: "How much does AI sports analytics software cost?", a: "It depends on the sport, camera setup, live or recorded video and the stats you need. Every project is different, so we share a free, written estimate after a short call or email." },
+      { q: "Do players need wearables or sensors?", a: "No. Computer vision works from ordinary video. A stable, wide camera angle gives the best accuracy." },
+      { q: "Which sports can AI track?", a: "Football, cricket, basketball, hockey, kabaddi, tennis and most team sports. We fine-tune the models for each sport and venue." },
+      { q: "Can it work on live video?", a: "Yes. With GPU servers the system can track live streams with a few seconds of delay, or process recorded matches after the game." },
+      { q: "Can tracking data feed my fantasy or live score app?", a: "Yes. We expose the stats through an API, so your fantasy, prediction or live score app can use them." },
+    ],
+    blogKeywords: ["ai", "data api", "statistics"],
   },
 ];
 

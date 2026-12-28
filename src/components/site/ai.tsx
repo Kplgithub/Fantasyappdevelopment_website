@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowIcon, SectionHead, Serif } from "@/components/site/ui";
-import { AI_PAGES, type AiPageContent } from "@/data/aiPages";
+import { AI_PAGES } from "@/data/aiPages";
 
 /* CSS-only AI visuals for the AI service pages (no client JS). */
 
@@ -38,54 +38,6 @@ export function NeuralNet({ className = "", height = 120 }: { className?: string
         <circle key={i} cx={p.x} cy={p.y} r="4.5" fill={i % 4 === 0 ? "#8B5CF6" : "#1078F8"} stroke="#CFE3FF" strokeWidth="1" className="ai-node" style={{ animationDelay: `${-(i % 6) * 0.4}s` }} />
       ))}
     </svg>
-  );
-}
-
-/** Hero console: live AI demo with neural net, chat and model meters. */
-export function AiConsole({ p }: { p: AiPageContent }) {
-  return (
-    <aside className="glass relative overflow-hidden rounded-[32px] p-6 md:p-8">
-      <div className="ai-scan" aria-hidden="true" />
-      <div className="relative flex items-center justify-between gap-3">
-        <p className="flex items-center gap-2.5 text-[13px] text-white/75">
-          <span className="live-dot" aria-hidden="true" />
-          {p.demo.title}
-        </p>
-        <span className="ai-chip">✦ AI</span>
-      </div>
-      <NeuralNet className="relative mt-5 h-[96px] w-full" height={110} />
-      <div className="relative mt-5 flex flex-col gap-3" aria-label="Sample AI conversation">
-        {p.demo.chat.map((m, i) =>
-          m.from === "user" ? (
-            <p key={i} className="ai-bubble ml-auto max-w-[82%] rounded-[18px] rounded-br-md bg-white/[.1] px-4 py-3 text-[14px] leading-snug text-white/90" style={{ animationDelay: `${0.5 + i * 1.2}s` }}>
-              {m.text}
-            </p>
-          ) : (
-            <div key={i} className="ai-bubble flex max-w-[90%] gap-2.5" style={{ animationDelay: `${0.5 + i * 1.2}s` }}>
-              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#1078F8,#8B5CF6)] text-[12px] font-bold" aria-hidden="true">AI</span>
-              <p className="rounded-[18px] rounded-tl-md border border-[rgba(156,198,255,.25)] bg-[rgba(16,120,248,.16)] px-4 py-3 text-[14px] leading-snug text-white">{m.text}</p>
-            </div>
-          ),
-        )}
-        <p className="ai-bubble ai-typing pl-10" style={{ animationDelay: `${0.5 + p.demo.chat.length * 1.2}s` }} aria-hidden="true">
-          <span /><span /><span />
-        </p>
-      </div>
-      <dl className="relative mt-5 grid gap-3 border-t border-white/10 pt-5">
-        {p.demo.meters.map((m, i) => (
-          <div key={m.label}>
-            <div className="flex justify-between text-[12px] text-white/65">
-              <dt>{m.label}</dt>
-              <dd className="font-semibold text-white">{m.value}%</dd>
-            </div>
-            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
-              <div className="ai-bar h-full rounded-full bg-[linear-gradient(90deg,#1078F8,#8B5CF6)]" style={{ width: `${m.value}%`, animationDelay: `${0.8 + i * 0.25}s` }} />
-            </div>
-          </div>
-        ))}
-      </dl>
-      <p className="relative mt-4 text-[11px] text-white/45">Sample data from a demo model.</p>
-    </aside>
   );
 }
 
@@ -169,11 +121,11 @@ export function AiServicesSection({ n = "05", exclude }: { n?: string; exclude?:
           n={n}
           label="AI development"
           title={<>Games and sports apps <Serif className="ai-grad">powered by AI.</Serif></>}
-          intro="AI game apps, in-game AI chatbots, game AI for Unity and Unreal, and AI fantasy team builders, built by the same team behind our fantasy platforms."
+          intro="AI game apps, in-game AI chatbots, game AI for Unity and Unreal, AI fantasy team builders and computer-vision sports analytics, built by the same team behind our fantasy platforms."
         />
         <div className={`mt-14 grid gap-4 sm:grid-cols-2 ${list.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-          {list.map((p) => (
-            <Link key={p.slug} href={p.path} className="glass tile tile-glass group relative flex min-h-[300px] flex-col gap-4 rounded-[28px] p-7">
+          {list.map((p, i) => (
+            <Link key={p.slug} href={p.path} className={`glass tile tile-glass group relative flex min-h-[300px] flex-col gap-4 rounded-[28px] p-7 ${list.length === 5 && i === 0 ? "sm:col-span-2" : ""}`}>
               <NeuralNet className="pointer-events-none absolute -right-6 top-10 h-[90px] w-[200px] opacity-40" height={100} />
               <div className="relative flex items-start justify-between gap-3">
                 <span className="ai-chip">✦ {p.short}</span>

@@ -22,6 +22,7 @@
 - [About Us](https://fantasyappdevelopment.com/about-us): Company background, mission, vision, values, development expertise, journey, and end-to-end fantasy platform capabilities.
 - [Portfolio](https://fantasyappdevelopment.com/portfolio): Fantasy sports apps and platforms the team has built.
 - [Contact](https://fantasyappdevelopment.com/contact): Request a free scope, timeline and estimate.
+- [Fantasy App Development Cost 2027](https://fantasyappdevelopment.com/fantasy-app-development-cost): Full price and build guide: cost by app type, sport, feature and market, running costs, timeline, sample budget and a cost calculator.
 
 ## Services
 
@@ -40,6 +41,7 @@
 - [AI Game Chatbot Development](https://fantasyappdevelopment.com/services/ai-game-chatbot-development): In-app AI chatbots for games, fantasy and sports apps: tips, team advice, live match chat, 24/7 support, multi-language.
 - [Game AI Development](https://fantasyappdevelopment.com/services/game-ai-development): Game AI for Unity and Unreal: smart NPCs, reinforcement-learning bots, LLM characters, procedural content, AI playtesting.
 - [AI Fantasy Sports App Development](https://fantasyappdevelopment.com/services/ai-fantasy-sports-app-development): AI team builder, player projections, captain picks, win probability and AI chat coach for fantasy apps.
+- [AI Sports Analytics Development](https://fantasyappdevelopment.com/services/ai-sports-analytics-development): Computer vision player and ball tracking from match video, speed and distance, heatmaps, auto highlights and predictions.
 
 ## Markets
 
