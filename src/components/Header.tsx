@@ -33,7 +33,7 @@ export default function Header() {
             alt="Fantasy App Development"
             width={1013}
             height={240}
-            className="h-12 w-auto sm:h-14"
+            className="h-10 w-auto sm:h-11"
             loading="eager"
           />
         </Link>
