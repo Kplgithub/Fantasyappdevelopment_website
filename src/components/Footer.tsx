@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { SPORTS, CONTACT } from "@/data/site";
 import { MARKET_PAGES } from "@/data/markets";
+import { SPORTS_APP_PAGES } from "@/data/sportsApps";
 
 export default function Footer() {
   return (
@@ -11,7 +12,7 @@ export default function Footer() {
           <div className="flex flex-col gap-6 max-w-sm">
             <Image src="/img/logo.webp" alt="Fantasy App Development" width={1109} height={186} className="h-9 w-auto self-start" />
             <p className="text-[15px] leading-relaxed text-white/60">
-              A fantasy sports app development company. We design, build and launch custom and white-label fantasy platforms for clients in the US, UK, UAE, Australia and India.
+              A fantasy and sports app development company. We design, build and launch fantasy platforms, live score, news and tournament apps for clients in the US, UK, UAE, Australia and India.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/contact" className="btn btn-glow !py-3 !px-5 text-[14px]">Start a project</Link>
@@ -24,6 +25,9 @@ export default function Footer() {
             <ul className="flex flex-col gap-3 text-[15px] text-white/75">
               {SPORTS.map((s) => (
                 <li key={s.key}><Link href={s.href} className="hover:text-white">{s.name} App</Link></li>
+              ))}
+              {SPORTS_APP_PAGES.map((p) => (
+                <li key={p.slug}><Link href={p.path} className="hover:text-white">{p.name}</Link></li>
               ))}
             </ul>
           </div>

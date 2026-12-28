@@ -7,6 +7,7 @@ import { PageHero, SectionHead, Serif, FaqList, faqJsonLd, MarketMarquee } from 
 import { MARKET_PAGES } from "@/data/markets";
 import {
   SportCards,
+  SportsAppsSection,
   PlatformSection,
   WorkCases,
   MarketsSection,
@@ -58,6 +59,10 @@ const FAQS = [
     a: "It depends on the country and sometimes the state. In India, real-money games are banned under the Online Gaming Act, 2025, so Indian apps are free-to-play or rewards-based. In the US it varies by state. We help you choose a model that fits local rules before we build.",
   },
   {
+    q: "Do you build sports apps other than fantasy?",
+    a: "Yes. We also build live score apps like Cricbuzz, sports news and media apps like ESPN, stats portals like ESPNcricinfo, and tournament and league apps for cricket, football and other sports.",
+  },
+  {
     q: "Do you support the app after launch?",
     a: "Yes. We offer maintenance, updates, security monitoring, new features and match-day support after launch.",
   },
@@ -83,7 +88,7 @@ export default function Home() {
             Fantasy sports apps, <Serif className="font-normal text-accent-soft">built to win</Serif> on match day.
           </>
         }
-        intro="Custom and white-label fantasy sports apps for startups, leagues, media brands and operators in the US, UK, UAE, Australia and India. Strategy, design, engineering and launch under one roof."
+        intro="Custom and white-label fantasy sports apps for startups, leagues, media brands and operators in the US, UK, UAE, Australia and India. Plus live score, sports news, stats and tournament apps. Strategy, design, engineering and launch under one roof."
         image="/img/hero.webp"
         imageAlt="Fan filming a stadium match on a phone"
         imagePos="70% center"
@@ -162,11 +167,12 @@ export default function Home() {
         features={FEATURES}
       />
 
-      <WorkCases n="04" />
-      <MarketsSection n="05" />
-      <ApproachSection n="06" />
+      <SportsAppsSection n="04" />
+      <WorkCases n="05" />
+      <MarketsSection n="06" />
+      <ApproachSection n="07" />
       <TestimonialsSection />
-      <FaqList items={FAQS} n="07" />
+      <FaqList items={FAQS} n="08" />
       <RelatedBlogs limit={3} />
       <LeadSection />
     </>

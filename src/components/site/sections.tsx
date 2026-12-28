@@ -5,6 +5,7 @@ import LazyContactForm from "@/components/contact/LazyContactForm";
 import { SectionHead, Serif, ArrowIcon, Glow } from "@/components/site/ui";
 import { SPORTS, CONTACT, type SportKey } from "@/data/site";
 import { MARKET_PAGES } from "@/data/markets";
+import { SPORTS_APP_PAGES } from "@/data/sportsApps";
 import { getApiBase } from "@/utils/api";
 
 /* ------------------------------------------------------------------ */
@@ -188,6 +189,37 @@ export function MarketsSection({ n = "05", sport, exclude }: { n?: string; sport
               </div>
               <h3 className="mt-auto text-[16px] font-semibold">{m.name}</h3>
               <p className="text-[14px] leading-relaxed text-muted">{m.note}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Sports apps beyond fantasy: live score, news, stats, tournaments.    */
+/* ------------------------------------------------------------------ */
+export function SportsAppsSection({ n = "02", exclude }: { n?: string; exclude?: string }) {
+  const list = SPORTS_APP_PAGES.filter((p) => p.slug !== exclude);
+  return (
+    <section id="sports-apps" className="py-24 md:py-32 scroll-mt-20">
+      <div className="wrap">
+        <SectionHead
+          n={n}
+          label="Beyond fantasy"
+          title={<>Every kind of <Serif>sports app.</Serif></>}
+          intro="Live score apps, sports news and media, stats portals and tournament apps for any sport, built by the same team that builds our fantasy platforms."
+        />
+        <div className={`mt-14 grid gap-4 sm:grid-cols-2 ${list.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+          {list.map((p, i) => (
+            <Link key={p.slug} href={p.path} className={`tile group flex min-h-[300px] flex-col gap-4 p-7 ${i === 0 && !exclude ? "bg-night text-white" : "tile-light"}`}>
+              <div className="flex items-start justify-between gap-3">
+                <span className={`text-[13px] font-semibold ${i === 0 && !exclude ? "text-accent-soft" : "text-accent"}`}>Like {p.like}</span>
+                <span className={`arrow flex h-10 w-10 items-center justify-center rounded-full ${i === 0 && !exclude ? "bg-white text-ink" : "bg-[#F1F0EC]"}`} aria-hidden="true"><ArrowIcon className="" /></span>
+              </div>
+              <h3 className="display mt-auto text-[28px] md:text-[32px] font-bold leading-[1.02] tracking-[-0.035em]">{p.name}</h3>
+              <p className={`text-[14px] leading-relaxed ${i === 0 && !exclude ? "text-white/65" : "text-muted"}`}>{p.note}</p>
             </Link>
           ))}
         </div>
