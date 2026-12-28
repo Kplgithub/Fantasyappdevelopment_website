@@ -31,9 +31,9 @@ export default function Header() {
           <Image
             src="/img/logo.webp"
             alt="Fantasy App Development"
-            width={1109}
-            height={186}
-            className="h-8 w-auto"
+            width={1013}
+            height={240}
+            className="h-12 w-auto sm:h-14"
             loading="eager"
           />
         </Link>

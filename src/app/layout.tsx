@@ -62,8 +62,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/fantasy-logo.webp",
-        width: 800,
-        height: 600,
+        width: 1200,
+        height: 499,
         alt: "Fantasy App Development logo",
       },
     ],
