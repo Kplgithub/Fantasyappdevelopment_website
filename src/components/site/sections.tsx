@@ -21,7 +21,7 @@ export function LeadSection({
 }) {
   return (
     <section id={id} className="relative overflow-hidden bg-night text-white scroll-mt-20">
-      <Image src="/img/stadium.webp" alt="" fill sizes="100vw" className="object-cover opacity-30" />
+      <Image src="/img/stadium.webp" alt="" fill sizes="100vw" className="object-cover opacity-25 grayscale" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,#06070A_0%,rgba(6,7,10,.55)_40%,rgba(6,7,10,.92)_100%)]" />
       <div aria-hidden="true" className="orb -right-48 top-48 h-[760px] w-[760px] bg-[rgba(16,120,248,.38)]" />
       <div className="wrap relative py-24 md:py-36">
@@ -34,37 +34,71 @@ export function LeadSection({
           )}
         </h2>
         <div className="mt-14 grid gap-5 lg:grid-cols-[1fr_1.35fr]">
-          <div className="glass flex flex-col gap-7 rounded-[28px] p-7 md:p-10">
-            <p className="text-[17px] leading-relaxed text-white/75">
+          <div className="glass-dark flex flex-col gap-8 rounded-[28px] p-7 md:p-10">
+            <p className="text-[17px] leading-relaxed text-white/80">
               {intro ??
                 "Tell us your sport, market and launch date. A senior developer replies within one business day with a scope, timeline and cost estimate. No obligation."}
             </p>
-            <ul className="grid gap-4 text-[15px] text-white/80 sm:grid-cols-2">
+
+            <div>
+              <p className="label text-accent-soft">What happens next</p>
+              <ol className="mt-5 flex flex-col">
+                {[
+                  ["We reply within one business day", "A senior developer reads your brief and asks anything that is missing."],
+                  ["A short discovery call", "We talk through sports, formats, market rules and your launch date."],
+                  ["Your written estimate", "Scope, timeline and cost in USD, with white-label and custom options."],
+                ].map(([t, d], i) => (
+                  <li key={t} className="relative flex gap-4 pb-6 last:pb-0">
+                    {i < 2 && <span aria-hidden="true" className="absolute left-[17px] top-10 bottom-1 w-px bg-white/15" />}
+                    <span className="display flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-[14px] font-bold text-white shadow-[0_0_24px_rgba(16,120,248,.6)]">{i + 1}</span>
+                    <div>
+                      <p className="text-[16px] font-semibold text-white">{t}</p>
+                      <p className="mt-1 text-[14px] leading-relaxed text-white/60">{d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <ul className="grid gap-x-6 gap-y-3 text-[14px] text-white/80 sm:grid-cols-2">
               {[
                 "Free scope and cost estimate",
                 "White-label launch in about 30 days",
-                "Clients in the US, UK, UAE, Australia, India",
                 "Android, iOS, web and admin panel",
+                "400+ clients worldwide",
               ].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-soft" />
+                <li key={t} className="flex items-start gap-2.5">
+                  <svg className="mt-0.5 shrink-0 text-accent-soft" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
                   {t}
                 </li>
               ))}
             </ul>
-            <div className="mt-auto flex flex-wrap gap-x-10 gap-y-4 border-t border-white/10 pt-7 text-[15px]">
-              <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="hover:text-accent-soft">
-                <span className="block text-[12px] text-white/55 label">WhatsApp</span>
-                {CONTACT.phoneDisplay}
+
+            <div className="mt-auto grid gap-3">
+              <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="tile tile-glass glass group flex items-center gap-3 !rounded-2xl p-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[12px] label text-white/55">WhatsApp</span>
+                  <span className="block text-[15px] text-white">{CONTACT.phoneDisplay}</span>
+                </span>
               </a>
-              <a href={`mailto:${CONTACT.email}`} className="break-all hover:text-accent-soft">
-                <span className="block text-[12px] text-white/55 label">Email</span>
-                {CONTACT.email}
+              <a href={`mailto:${CONTACT.email}`} className="tile tile-glass glass group flex items-center gap-3 !rounded-2xl p-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[12px] label text-white/55">Email</span>
+                  <span className="block break-all text-[15px] text-white">{CONTACT.email}</span>
+                </span>
               </a>
             </div>
-            <div className="flex flex-wrap gap-2 text-[12px] text-white/80">
+
+            <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-6 text-[12px] text-white/80">
+              <span className="mr-1 text-white/50">Market pages:</span>
               {MARKET_PAGES.map((m) => (
-                <Link key={m.slug} href={m.path} className="rounded-full border border-white/15 px-3 py-1.5 hover:border-white/40">{m.short}</Link>
+                <Link key={m.slug} href={m.path} className="rounded-full border border-white/15 px-3 py-1.5 transition-colors hover:border-white/50 hover:bg-white/10">{m.short}</Link>
               ))}
             </div>
           </div>

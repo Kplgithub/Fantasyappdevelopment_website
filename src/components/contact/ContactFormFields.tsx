@@ -2,6 +2,14 @@
 "use client";
 
 import { useState, useRef, ChangeEvent, FormEvent } from "react";
+
+// Default the phone country from the browser language (en-GB -> gb), else US.
+const PHONE_COUNTRIES = ["us", "ae", "au", "gb", "in", "sa", "ca"];
+function detectCountry(): string {
+  if (typeof navigator === "undefined") return "us";
+  const region = (navigator.language || "").split("-")[1]?.toLowerCase();
+  return region && /^[a-z]{2}$/.test(region) ? region : "us";
+}
 import { Loader2 } from "lucide-react";
 import ReCAPTCHA from "react-google-recaptcha";
 import PhoneInput from "react-phone-input-2";
@@ -28,6 +36,7 @@ export function ContactFormFields({
   message: "",
 });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [phoneCountry] = useState(detectCountry);
   const [isLoading, setIsLoading] = useState(false);
   const [interacted, setInteracted] = useState(false);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
@@ -217,6 +226,7 @@ export function ContactFormFields({
       
   <div>
   <label
+    htmlFor="phone"
     className={`block font-medium text-slate-700 ${
       isFooter ? "text-xs" : "text-sm"
     } mb-1.5`}
@@ -224,9 +234,15 @@ export function ContactFormFields({
     Phone Number
   </label>
 
+  <div className="phone-field">
   <PhoneInput
-    country={"in"}
+    country={phoneCountry}
+    preferredCountries={PHONE_COUNTRIES}
     enableSearch
+    disableSearchIcon
+    countryCodeEditable={false}
+    searchPlaceholder="Search country or code, e.g. India or +91"
+    searchNotFound="No country found"
     value={formData.phone}
     onChange={(phone) =>
       setFormData((prev) => ({
@@ -234,12 +250,10 @@ export function ContactFormFields({
         phone,
       }))
     }
-    inputClass="!w-full !h-[46px] !pl-14 !rounded-xl !border !border-[#DDDCD6] focus:!border-ink"
-    buttonClass="!border-slate-200 !rounded-l-lg"
-    dropdownClass="!z-50"
-    searchClass="!w-full"
-    placeholder="Enter phone number"
+    inputProps={{ id: "phone", name: "phone", autoComplete: "tel", "aria-label": "Phone number with country code" }}
+    placeholder="Phone number"
   />
+  </div>
 </div>
 
 <div>

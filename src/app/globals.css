@@ -329,3 +329,24 @@ details[open] .faq-plus { transform: rotate(45deg); }
   0%, 100% { transform: scale(1); opacity: 0.3; }
   50% { transform: scale(1.2); opacity: 0.6; }
 }
+
+/* Phone field: clear country picker with flag, name, dial code and search. */
+.phone-field .react-tel-input { font-family: inherit; }
+.phone-field .react-tel-input .form-control { width: 100%; height: 48px; padding-left: 88px; border: 1px solid #DDDCD6; border-radius: 12px; font-size: 15px; color: #0B0B0F; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.phone-field .react-tel-input .form-control:focus { border-color: #1078F8; box-shadow: 0 0 0 3px rgba(16,120,248,.15); outline: none; }
+.phone-field .react-tel-input .flag-dropdown { background: #F7F7F5; border: 1px solid #DDDCD6; border-right: 1px solid #DDDCD6; border-radius: 12px 0 0 12px; }
+.phone-field .react-tel-input .flag-dropdown.open, .phone-field .react-tel-input .flag-dropdown.open .selected-flag { background: #EEF5FF; border-radius: 12px 0 0 12px; }
+.phone-field .react-tel-input .selected-flag { width: 76px; padding-left: 14px; border-radius: 12px 0 0 12px; }
+.phone-field .react-tel-input .selected-flag:hover, .phone-field .react-tel-input .selected-flag:focus { background: #EEF5FF; }
+.phone-field .react-tel-input .selected-flag .arrow { left: 30px; border-top-color: #5F5F68; }
+.phone-field .react-tel-input .country-list { width: min(360px, 86vw); max-height: 300px; margin-top: 8px; border-radius: 14px; border: 1px solid #E3E2DD; box-shadow: 0 24px 60px -20px rgba(11,11,15,.35); z-index: 60; padding-bottom: 6px; }
+.phone-field .react-tel-input .country-list .search { position: sticky; top: 0; z-index: 2; padding: 10px; background: #fff; border-bottom: 1px solid #ECEBE6; }
+.phone-field .react-tel-input .country-list .search-box { width: 100%; margin: 0; height: 40px; padding: 0 12px; border: 1px solid #DDDCD6; border-radius: 10px; font-size: 14px; }
+.phone-field .react-tel-input .country-list .search-box:focus { border-color: #1078F8; outline: none; }
+.phone-field .react-tel-input .country-list .country { display: flex; align-items: center; padding: 10px 14px; font-size: 14px; }
+.phone-field .react-tel-input .country-list .country .flag { position: relative; top: auto; left: auto; margin: 0 10px 0 0; flex: none; }
+.phone-field .react-tel-input .country-list .country .country-name { margin-right: 8px; }
+.phone-field .react-tel-input .country-list .country:hover, .phone-field .react-tel-input .country-list .country.highlight { background: #EEF5FF; }
+.phone-field .react-tel-input .country-list .country .dial-code { color: #5F5F68; }
+.phone-field .react-tel-input .country-list .divider { margin: 4px 0; border-bottom-color: #ECEBE6; }
+.phone-field .react-tel-input .country-list .no-entries-message { padding: 12px 14px; color: #5F5F68; }
