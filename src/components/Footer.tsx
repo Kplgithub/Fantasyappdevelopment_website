@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="wrap pt-24 pb-10">
         <div className="grid gap-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_.8fr_.8fr_1.2fr]">
           <div className="flex flex-col gap-6 max-w-sm">
-            <Image src="/img/logo.webp" alt="Fantasy App Development" width={1013} height={240} className="h-14 w-auto self-start" />
+            <Image src="/img/logo.webp" alt="Fantasy App Development" width={1013} height={240} className="h-12 w-auto self-start" />
             <p className="text-[15px] leading-relaxed text-white/60">
               A fantasy and sports app development company. We design, build and launch fantasy platforms, live score, news and tournament apps for clients in the US, UK, UAE, Australia and India.
             </p>
