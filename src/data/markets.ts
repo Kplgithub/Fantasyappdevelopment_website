@@ -1,6 +1,6 @@
 // Country landing pages (US, UAE, Australia, UK, India).
 // Facts here are kept in line with the matching country guides on the blog.
-// Costs are planning ranges in USD, not quotes.
+// No prices on the website (kapil 2026-12-28): leads come by call or email.
 
 export type MarketSlug = "usa" | "uae" | "australia" | "uk" | "india";
 
@@ -31,7 +31,7 @@ export type MarketPageContent = {
   sportsTitle: [string, string];
   sports: Tile[];
   alsoPopular: { title: string; d: string };
-  tiers: { name: string; price: string; time: string; d: string }[];
+  tiers: { name: string; time: string; d: string }[];
   rulesTitle: [string, string];
   rulesIntro: string;
   rules: { k: string; v: string }[];
@@ -64,16 +64,16 @@ export const MARKET_PAGES: MarketPageContent[] = [
     note: "DFS, season-long and pick'em apps with state-by-state geofencing and age checks.",
     metaTitle: "Fantasy Sports App Development Company in the USA | NFL, NBA, MLB",
     metaDesc:
-      "Fantasy sports app development for the US: season-long, DFS, best ball and pick'em apps for NFL, NBA, MLB and NHL. USD pricing from $10k, state-by-state compliance. Free estimate.",
+      "Fantasy sports app development for the US: season-long, DFS, best ball and pick'em apps for NFL, NBA, MLB and NHL. State-by-state compliance planned in. Free estimate.",
     eyebrow: "NFL · NBA · MLB · NHL · College",
     h1Lead: "Fantasy sports app development",
     h1Accent: "in the USA.",
     intro:
-      "Season-long leagues, DFS, best ball and pick'em apps for American fans, with snake drafts, live scoring and state-by-state compliance planned from day one. Priced in USD.",
+      "Season-long leagues, DFS, best ball and pick'em apps for American fans, with snake drafts, live scoring and state-by-state compliance planned from day one.",
     hero: "/img/sports/basketball.webp",
     heroAlt: "Basketball arena under lights",
     answer:
-      "A US fantasy sports app usually costs $10,000 to $20,000 for a free-to-play MVP, $20,000 to $50,000 for a full season-long or pick'em app, and $50,000+ for a paid DFS platform with wallet, KYC and geolocation.",
+      "We build US fantasy apps three ways: a free-to-play MVP in 6 to 10 weeks, a full season-long or pick'em app, or a paid DFS platform with wallet, KYC and geolocation. Book a free call and get a written plan.",
     fact: { value: "~73M", label: "US adults play fantasy sports (FSGA)" },
     currency: "USD",
     sportsTitle: ["Built for the leagues", "Americans play."],
@@ -85,10 +85,10 @@ export const MARKET_PAGES: MarketPageContent[] = [
     ],
     alsoPopular: { title: "College football, golf, MMA, F1, esports and cricket.", d: "One-and-done, tournament picks and DFS for event-based sports." },
     tiers: [
-      { name: "Free-to-play MVP", price: "$10k–$20k", time: "6 to 10 weeks", d: "One sport, one format, leagues, live scoring and admin panel. Launch nationwide." },
-      { name: "White label", price: "$15k–$25k", time: "2 to 6 weeks", d: "Our proven platform with your brand, sports and contest formats." },
-      { name: "Full platform", price: "$20k–$50k", time: "2 to 5 months", d: "Season-long, best ball or pick'em, drafts, chat, referrals and push alerts." },
-      { name: "Paid DFS", price: "$50k+", time: "6 to 9+ months", d: "Wallet, KYC, geolocation, responsible gaming and per-state compliance." },
+      { name: "Free-to-play MVP", time: "6 to 10 weeks", d: "One sport, one format, leagues, live scoring and admin panel. Launch nationwide." },
+      { name: "White label", time: "2 to 6 weeks", d: "Our proven platform with your brand, sports and contest formats." },
+      { name: "Full platform", time: "2 to 5 months", d: "Season-long, best ball or pick'em, drafts, chat, referrals and push alerts." },
+      { name: "Paid DFS", time: "6 to 9+ months", d: "Wallet, KYC, geolocation, responsible gaming and per-state compliance." },
     ],
     rulesTitle: ["Is a fantasy app", "legal in the US?"],
     rulesIntro:
@@ -113,7 +113,7 @@ export const MARKET_PAGES: MarketPageContent[] = [
       { t: "MLB", d: "Season starts late March. Start building by November." },
     ],
     faqs: [
-      { q: "How much does it cost to build a fantasy sports app in the USA?", a: "Usually $10,000 to $20,000 for a free-to-play MVP, $20,000 to $50,000 for a full season-long or pick'em app, and $50,000+ for a paid DFS platform with wallet, KYC and geolocation." },
+      { q: "How much does it cost to build a fantasy sports app in the USA?", a: "It depends on the sports, formats and whether entry is free or paid. A paid DFS platform with wallet, KYC and geolocation needs much more work than a free-to-play app. Every project is different, so we share a free, written estimate after a short call or email about your idea." },
       { q: "Is daily fantasy sports legal in every US state?", a: "No. Paid fantasy is regulated state by state, and some states restrict it. Free-to-play leagues can run nationwide. Always take US legal advice before launching paid contests." },
       { q: "Can you build an app like Sleeper, DraftKings or Underdog?", a: "Yes. We build custom apps with comparable features, such as live drafts, best ball, pick'em and DFS, under your own brand." },
       { q: "Which sports data feeds do you use for US leagues?", a: "We integrate licensed providers for NFL, NBA, MLB and NHL stats, chosen to fit your budget and the formats you need." },
@@ -132,16 +132,16 @@ export const MARKET_PAGES: MarketPageContent[] = [
     note: "Free-to-play and sponsor-funded fantasy for football and cricket fans, with Arabic on request.",
     metaTitle: "Fantasy Sports App Development Company in the UAE & Saudi Arabia",
     metaDesc:
-      "Fantasy football and cricket app development for the UAE, Saudi Arabia and the Gulf: Arabic and English, free-to-play with sponsor prizes, USD pricing from $10k. Free estimate.",
+      "Fantasy football and cricket app development for the UAE, Saudi Arabia and the Gulf: Arabic and English, free-to-play with sponsor prizes, Free estimate.",
     eyebrow: "Football · Cricket · Esports · Arabic & English",
     h1Lead: "Fantasy sports app development",
     h1Accent: "in the UAE.",
     intro:
-      "Bilingual fantasy football, cricket and esports apps for Gulf fans and brands, built on the free-to-play, sponsor-funded model the region's own leagues use. Priced in USD, with AED wallets on request.",
+      "Bilingual fantasy football, cricket and esports apps for Gulf fans and brands, built on the free-to-play, sponsor-funded model the region's own leagues use. AED wallets on request.",
     hero: "/img/lights.webp",
     heroAlt: "Stadium floodlights at night",
     answer:
-      "A UAE or Gulf fantasy app usually costs $10,000 to $20,000 for a free-to-play MVP and $30,000 to $50,000+ for a full bilingual platform with leagues, live scoring and sponsor tools. Free entry with sponsor-funded prizes is the safe, proven model.",
+      "We build Gulf fantasy apps in Arabic and English, from a free-to-play MVP to a full bilingual platform with leagues, live scoring and sponsor tools. Free entry with sponsor-funded prizes is the safe, proven model.",
     fact: { value: "AED 62k", label: "Prize pool of ADNOC Pro League Fantasy 2024-25" },
     currency: "USD / AED",
     sportsTitle: ["Built for the sports", "the Gulf follows."],
@@ -153,10 +153,10 @@ export const MARKET_PAGES: MarketPageContent[] = [
     ],
     alsoPopular: { title: "Esports, F1, padel and Champions League predictors.", d: "Short, event-led games that fit sponsor campaigns." },
     tiers: [
-      { name: "Free-to-play MVP", price: "$10k–$20k", time: "6 to 10 weeks", d: "One sport, Arabic or English, leagues, live scoring and admin panel." },
-      { name: "White label", price: "$15k–$25k", time: "2 to 6 weeks", d: "Our platform with your brand, sponsors and contest formats." },
-      { name: "Bilingual platform", price: "$30k–$50k", time: "3 to 5 months", d: "Full Arabic RTL and English, several leagues, prizes, sponsor tools." },
-      { name: "Enterprise / brand", price: "$50k+", time: "4 to 9 months", d: "Club or telco-scale games with SSO, loyalty points and campaign analytics." },
+      { name: "Free-to-play MVP", time: "6 to 10 weeks", d: "One sport, Arabic or English, leagues, live scoring and admin panel." },
+      { name: "White label", time: "2 to 6 weeks", d: "Our platform with your brand, sponsors and contest formats." },
+      { name: "Bilingual platform", time: "3 to 5 months", d: "Full Arabic RTL and English, several leagues, prizes, sponsor tools." },
+      { name: "Enterprise / brand", time: "4 to 9 months", d: "Club or telco-scale games with SSO, loyalty points and campaign analytics." },
     ],
     rulesTitle: ["Is a fantasy app", "legal in the UAE?"],
     rulesIntro:
@@ -181,7 +181,7 @@ export const MARKET_PAGES: MarketPageContent[] = [
       { t: "Champions League", d: "Starts September. Start building by April." },
     ],
     faqs: [
-      { q: "How much does a fantasy sports app cost in the UAE?", a: "Usually $10,000 to $20,000 for a free-to-play MVP and $30,000 to $50,000 or more for a full bilingual platform with several leagues, prizes and sponsor tools." },
+      { q: "How much does a fantasy sports app cost in the UAE?", a: "It depends on the languages, leagues, prizes and sponsor tools you need. Every project is different, so we share a free, written estimate after a short call or email about your idea." },
       { q: "Is fantasy sports legal in the UAE and Saudi Arabia?", a: "Free-to-play fantasy with sponsor-funded prizes is the accepted model and is used by the official league games. Paid-entry contests are high risk in the UAE and not an option in Saudi Arabia. Take local legal advice before launch." },
       { q: "Can the app be in Arabic and English?", a: "Yes. We build full right-to-left Arabic and English versions, with bilingual content, notifications and admin tools." },
       { q: "How do Gulf fantasy apps make money?", a: "Through sponsorships, branded leagues, advertising, subscriptions and partner rewards, rather than paid entry fees." },
@@ -200,16 +200,16 @@ export const MARKET_PAGES: MarketPageContent[] = [
     note: "AFL, NRL, cricket and footy tipping apps built around local rules.",
     metaTitle: "Fantasy Sports App Development Company in Australia | AFL, NRL, Cricket",
     metaDesc:
-      "Fantasy sports and footy tipping app development for Australia: AFL, NRL, cricket and A-League. Free-to-play from $10k (USD), licensed paid DFS planned with you. Free estimate.",
+      "Fantasy sports and footy tipping app development for Australia: AFL, NRL, cricket and A-League. Free-to-play or licensed paid DFS, planned with you. Free estimate.",
     eyebrow: "AFL · NRL · Cricket · A-League · Tipping",
     h1Lead: "Fantasy sports app development",
     h1Accent: "in Australia.",
     intro:
-      "Salary-cap fantasy, footy tipping and sponsor-led prediction games for AFL, NRL and cricket fans, built around Australian wagering and consumer rules. Priced in USD, with AUD wallets on request.",
+      "Salary-cap fantasy, footy tipping and sponsor-led prediction games for AFL, NRL and cricket fans, built around Australian wagering and consumer rules. AUD wallets on request.",
     hero: "/img/stadium.webp",
     heroAlt: "Floodlit stadium on match night",
     answer:
-      "An Australian fantasy app usually costs $10,000 to $20,000 (USD) for a free-to-play MVP or tipping app, $15,000 to $25,000 for a branded white-label game, $20,000 to $50,000 for a full multi-sport platform, and $50,000+ for a licensed paid DFS platform.",
+      "We build Australian fantasy apps as a free-to-play or tipping app, a branded white-label game, a full multi-sport platform, or a licensed paid DFS platform. Book a free call and get a written plan.",
     fact: { value: "21 Aug 2023", label: "BetStop national self-exclusion went live" },
     currency: "USD / AUD",
     sportsTitle: ["Built for the codes", "Australians love."],
@@ -221,10 +221,10 @@ export const MARKET_PAGES: MarketPageContent[] = [
     ],
     alsoPopular: { title: "Rugby union, F1, NFL and women's competitions (AFLW, NRLW).", d: "Niche leagues are where new apps win loyal players." },
     tiers: [
-      { name: "Free-to-play / tipping", price: "$10k–$20k", time: "6 to 10 weeks", d: "Footy tipping or one-sport fantasy with leagues and admin panel." },
-      { name: "White label", price: "$15k–$25k", time: "2 to 6 weeks", d: "A branded game for clubs, media or sponsors." },
-      { name: "Full platform", price: "$20k–$50k", time: "2 to 5 months", d: "Multi-sport salary cap, trades, chat, referrals and push alerts." },
-      { name: "Paid DFS", price: "$50k+", time: "6 to 9+ months", d: "Licensed wagering setup, BetStop, KYC and responsible gambling tools." },
+      { name: "Free-to-play / tipping", time: "6 to 10 weeks", d: "Footy tipping or one-sport fantasy with leagues and admin panel." },
+      { name: "White label", time: "2 to 6 weeks", d: "A branded game for clubs, media or sponsors." },
+      { name: "Full platform", time: "2 to 5 months", d: "Multi-sport salary cap, trades, chat, referrals and push alerts." },
+      { name: "Paid DFS", time: "6 to 9+ months", d: "Licensed wagering setup, BetStop, KYC and responsible gambling tools." },
     ],
     rulesTitle: ["Is a fantasy app", "legal in Australia?"],
     rulesIntro:
@@ -249,7 +249,7 @@ export const MARKET_PAGES: MarketPageContent[] = [
       { t: "Tipping", d: "Sign-ups peak in February. Launch by January." },
     ],
     faqs: [
-      { q: "How much does it cost to build a fantasy app in Australia?", a: "Usually $10,000 to $20,000 (USD) for a free-to-play MVP or tipping app, $15,000 to $25,000 for a white-label game, $20,000 to $50,000 for a full platform and $50,000+ for a licensed paid DFS platform." },
+      { q: "How much does it cost to build a fantasy app in Australia?", a: "It depends on the sports, formats and whether you need a licensed paid platform. Every project is different, so we share a free, written estimate after a short call or email about your idea." },
       { q: "Is paid fantasy sports legal in Australia?", a: "Paid contests are treated as wagering and need a licence. Operators have been licensed in the Northern Territory and must follow federal rules such as BetStop and the credit card ban. Free games need no wagering licence." },
       { q: "Can you build a footy tipping app?", a: "Yes. We build tipping comps for AFL, NRL and other codes with margins, ladders, private comps and sponsor prizes." },
       { q: "Which sports should an Australian fantasy app start with?", a: "Most start with AFL or NRL for the winter season, then add cricket for summer so the app stays busy all year." },
@@ -268,16 +268,16 @@ export const MARKET_PAGES: MarketPageContent[] = [
     note: "Free-to-play and prize games, with UK Gambling Commission rules checked before launch.",
     metaTitle: "Fantasy Sports App Development Company in the UK | Football, Cricket",
     metaDesc:
-      "Fantasy football, cricket, rugby and F1 app development for the UK: FPL-style salary cap, mini-leagues and sponsor prizes, Gambling Commission rules checked. From $10k (USD). Free estimate.",
+      "Fantasy football, cricket, rugby and F1 app development for the UK: FPL-style salary cap, mini-leagues and sponsor prizes, Gambling Commission rules checked. Free estimate.",
     eyebrow: "Premier League · Cricket · Rugby · F1",
     h1Lead: "Fantasy sports app development",
     h1Accent: "in the UK.",
     intro:
-      "FPL-style salary-cap games, mini-leagues and sponsor-backed prize competitions for British fans, with Gambling Commission and data protection rules checked before launch. Priced in USD, with GBP wallets on request.",
+      "FPL-style salary-cap games, mini-leagues and sponsor-backed prize competitions for British fans, with Gambling Commission and data protection rules checked before launch. GBP wallets on request.",
     hero: "/img/sports/football.webp",
     heroAlt: "Football stadium on match day",
     answer:
-      "A UK fantasy app usually costs $10,000 to $20,000 for a free-to-play MVP, $15,000 to $25,000 for a branded white-label game, $20,000 to $50,000 for a full platform, and $50,000+ for a paid-entry platform that needs a Gambling Commission licence.",
+      "We build UK fantasy apps as a free-to-play MVP, a branded white-label game, a full platform, or a paid-entry platform that needs a Gambling Commission licence. Book a free call and get a written plan.",
     fact: { value: "13M+", label: "Fantasy Premier League managers" },
     currency: "USD / GBP",
     sportsTitle: ["Built for the sports", "Britain plays."],
@@ -289,10 +289,10 @@ export const MARKET_PAGES: MarketPageContent[] = [
     ],
     alsoPopular: { title: "Formula 1, golf, tennis, darts and women's football.", d: "Tournament picks and one-and-done formats for event sports." },
     tiers: [
-      { name: "Free-to-play MVP", price: "$10k–$20k", time: "6 to 10 weeks", d: "One sport, salary cap, mini-leagues, live scoring and admin panel." },
-      { name: "White label", price: "$15k–$25k", time: "2 to 6 weeks", d: "A branded game for clubs, media or sponsors." },
-      { name: "Full platform", price: "$20k–$50k", time: "2 to 5 months", d: "Several sports, chips, transfers, chat, referrals and push alerts." },
-      { name: "Paid entry", price: "$50k+", time: "6 to 9+ months", d: "Gambling Commission licence setup, age and ID checks, safer gambling tools." },
+      { name: "Free-to-play MVP", time: "6 to 10 weeks", d: "One sport, salary cap, mini-leagues, live scoring and admin panel." },
+      { name: "White label", time: "2 to 6 weeks", d: "A branded game for clubs, media or sponsors." },
+      { name: "Full platform", time: "2 to 5 months", d: "Several sports, chips, transfers, chat, referrals and push alerts." },
+      { name: "Paid entry", time: "6 to 9+ months", d: "Gambling Commission licence setup, age and ID checks, safer gambling tools." },
     ],
     rulesTitle: ["Is a fantasy app", "legal in the UK?"],
     rulesIntro:
@@ -317,7 +317,7 @@ export const MARKET_PAGES: MarketPageContent[] = [
       { t: "Formula 1", d: "Season starts March. Start building by October." },
     ],
     faqs: [
-      { q: "How much does it cost to build a fantasy app in the UK?", a: "Usually $10,000 to $20,000 for a free-to-play MVP, $15,000 to $25,000 for a white-label game, $20,000 to $50,000 for a full platform and $50,000+ for a paid-entry platform that needs a Gambling Commission licence." },
+      { q: "How much does it cost to build a fantasy app in the UK?", a: "It depends on the sports, formats and whether paid entry needs a Gambling Commission licence. Every project is different, so we share a free, written estimate after a short call or email about your idea." },
       { q: "Do I need a gambling licence for a fantasy football app in the UK?", a: "Not for free games or genuine skill-based prize competitions. Paid leagues where the prize pool comes from entry fees are likely pool betting and need a Gambling Commission licence." },
       { q: "Can you build an app like Fantasy Premier League?", a: "Yes. We build salary-cap games with transfers, chips, mini-leagues and live scoring, under your own brand and with licensed data." },
       { q: "Which sports work best in the UK?", a: "Football first, then cricket in the summer, with rugby, F1 and darts as strong niche options." },
@@ -346,7 +346,7 @@ export const MARKET_PAGES: MarketPageContent[] = [
     heroAlt: "Cricket match in progress",
     heroPos: "60% center",
     answer:
-      "An Indian fantasy app usually costs $10,000 to $20,000 for a free-to-play MVP, $15,000 to $25,000 for a branded white-label app and $20,000 to $50,000 for a full multi-sport platform. Since the Online Gaming Act, 2025, new apps must be free-to-play or rewards-based.",
+      "We build Indian fantasy apps as a free-to-play MVP, a branded white-label app or a full multi-sport platform. Since the Online Gaming Act, 2025, new apps must be free-to-play or rewards-based.",
     fact: { value: "2025", label: "Online Gaming Act bans real-money games" },
     currency: "USD / INR",
     sportsTitle: ["Built for the sports", "India lives for."],
@@ -358,10 +358,10 @@ export const MARKET_PAGES: MarketPageContent[] = [
     ],
     alsoPopular: { title: "Hockey, esports, badminton and regional leagues.", d: "Language-first apps for Hindi and regional audiences." },
     tiers: [
-      { name: "Free-to-play MVP", price: "$10k–$20k", time: "6 to 10 weeks", d: "One sport, team builder, leagues, live scoring and admin panel." },
-      { name: "White label", price: "$15k–$25k", time: "2 to 6 weeks", d: "Our platform with your brand, sponsors and reward system." },
-      { name: "Full platform", price: "$20k–$50k", time: "2 to 5 months", d: "Multi-sport, rewards store, chat, referrals and regional languages." },
-      { name: "Brand / enterprise", price: "$50k+", time: "4 to 9 months", d: "Media or brand-scale games with loyalty, ads and sponsor analytics." },
+      { name: "Free-to-play MVP", time: "6 to 10 weeks", d: "One sport, team builder, leagues, live scoring and admin panel." },
+      { name: "White label", time: "2 to 6 weeks", d: "Our platform with your brand, sponsors and reward system." },
+      { name: "Full platform", time: "2 to 5 months", d: "Multi-sport, rewards store, chat, referrals and regional languages." },
+      { name: "Brand / enterprise", time: "4 to 9 months", d: "Media or brand-scale games with loyalty, ads and sponsor analytics." },
     ],
     rulesTitle: ["Is a fantasy app", "legal in India?"],
     rulesIntro:
@@ -387,7 +387,7 @@ export const MARKET_PAGES: MarketPageContent[] = [
     ],
     faqs: [
       { q: "Is fantasy sports legal in India after 2025?", a: "Free-to-play fantasy is legal. Real-money fantasy contests are banned under the Promotion and Regulation of Online Gaming Act, 2025, so new apps use ads, sponsors, subscriptions and rewards instead of entry fees." },
-      { q: "How much does a fantasy cricket app cost in India?", a: "Usually $10,000 to $20,000 for a free-to-play MVP, $15,000 to $25,000 for a white-label app and $20,000 to $50,000 for a full platform. We share INR quotes on request." },
+      { q: "How much does a fantasy cricket app cost in India?", a: "It depends on the sports, features and rewards model you need. Every project is different, so we share a free, written estimate after a short call or email about your idea." },
       { q: "How do free-to-play fantasy apps make money in India?", a: "Through sponsorships, advertising, premium subscriptions, brand partnerships and in-app reward stores." },
       { q: "Can you build an app like Dream11 or Myfab11?", a: "Yes. We build cricket-first platforms with comparable features, under your own brand, and we built Myfab11, a free-to-play fantasy cricket app." },
       { q: "Can the app support Hindi and regional languages?", a: "Yes. We build multilingual apps with Hindi and regional language interfaces and notifications." },

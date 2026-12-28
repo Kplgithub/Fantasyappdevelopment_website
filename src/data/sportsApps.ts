@@ -1,5 +1,5 @@
 // Sports app service pages beyond fantasy: live score, sports news, stats
-// portals and tournament apps. Costs are planning ranges in USD, not quotes.
+// portals and tournament apps. No prices on the website: leads come by call or email.
 // Brand names (Cricbuzz, ESPN, ESPNcricinfo, TennisCricket) are used only to
 // describe the type of product; we are not affiliated with them.
 
@@ -30,7 +30,7 @@ export type SportsAppPageContent = {
   highlight: Item & { label: string };
   features: Item[];
   types: Item[];
-  tiers: { name: string; price: string; time: string; d: string }[];
+  tiers: { name: string; time: string; d: string }[];
   tech: { k: string; v: string }[];
   faqs: { q: string; a: string }[];
   blogKeywords: string[];
@@ -56,7 +56,7 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
     heroAlt: "Football player in a stadium holding a ball and a phone",
     heroPos: "60% center",
     answer:
-      "A live score app shows scores, commentary and stats in real time from a licensed sports data feed. A cricket or football MVP with scores, scorecards, commentary and push alerts usually costs $12,000 to $25,000 and takes 6 to 10 weeks. Data feed fees are billed separately.",
+      "A live score app shows scores, commentary and stats in real time from a licensed sports data feed. A cricket or football MVP with scores, scorecards, commentary and push alerts usually takes 6 to 10 weeks. Book a free call and get a written plan.",
     fact: { value: "<1s", label: "Target score push delay" },
     highlight: {
       label: "Match centre",
@@ -78,10 +78,10 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
       { t: "Local and club scores", d: "Your own scorers enter scores for local matches." },
     ],
     tiers: [
-      { name: "Single-sport MVP", price: "$12k–25k", time: "6–10 weeks", d: "One sport, live scores, scorecards, commentary, alerts and an admin panel." },
-      { name: "Multi-sport app", price: "$25k–50k", time: "10–16 weeks", d: "Several sports, news CMS, videos, widgets, ads and subscriptions." },
-      { name: "Media platform", price: "$50k+", time: "16+ weeks", d: "Web portal with SEO pages, editorial tools, stats and high-traffic scaling." },
-      { name: "Running costs", price: "Monthly", time: "Data + hosting", d: "Licensed data feeds, servers, CDN and push are billed by the provider." },
+      { name: "Single-sport MVP", time: "6–10 weeks", d: "One sport, live scores, scorecards, commentary, alerts and an admin panel." },
+      { name: "Multi-sport app", time: "10–16 weeks", d: "Several sports, news CMS, videos, widgets, ads and subscriptions." },
+      { name: "Media platform", time: "16+ weeks", d: "Web portal with SEO pages, editorial tools, stats and high-traffic scaling." },
+      { name: "Support & growth", time: "After launch", d: "Hosting, data feeds, updates, match-day monitoring and new features." },
     ],
     tech: [
       { k: "Sports data", v: "Licensed live feeds such as Sportradar, Sportmonks or Entity Sport, or your own scorers through our scoring panel." },
@@ -90,7 +90,7 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
       { k: "Apps", v: "Flutter or React Native apps for Android and iOS, plus a fast Next.js website for SEO." },
     ],
     faqs: [
-      { q: "How much does it cost to build a live score app like Cricbuzz?", a: "A single-sport MVP with live scores, scorecards, commentary and alerts usually costs $12,000 to $25,000. A multi-sport app with news, videos and subscriptions is often $25,000 to $50,000. Data feed fees are separate and depend on the sports and leagues." },
+      { q: "How much does it cost to build a live score app like Cricbuzz?", a: "It depends on the sports, leagues, data feed and features such as news, video and subscriptions. Every project is different, so we share a free, written estimate after a short call or email about your idea." },
       { q: "Where does the live score data come from?", a: "From a licensed sports data provider such as Sportradar, Sportmonks or Entity Sport, or from your own scorers using a scoring panel we build. We never copy data from other apps." },
       { q: "How do live score apps make money?", a: "Mostly from ads, sponsored series, ad-free subscriptions and affiliate partnerships where they are legal in your market." },
       { q: "How long does it take?", a: "Usually 6 to 10 weeks for a single-sport MVP and 10 to 16 weeks for a multi-sport app." },
@@ -116,7 +116,7 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
     hero: "/img/stadium.webp",
     heroAlt: "Floodlit stadium on match night",
     answer:
-      "A sports news app combines articles, videos and live scores with a CMS for your editors. A news app and website MVP usually costs $10,000 to $22,000 and takes 6 to 10 weeks. Adding live scores, video streaming or subscriptions adds to that.",
+      "A sports news app combines articles, videos and live scores with a CMS for your editors. A news app and website MVP usually takes 6 to 10 weeks. Book a free call and get a written plan.",
     fact: { value: "1 CMS", label: "For app and website" },
     highlight: {
       label: "Newsroom CMS",
@@ -138,10 +138,10 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
       { t: "Regional language app", d: "Coverage in Hindi, Arabic or any language, with RTL support." },
     ],
     tiers: [
-      { name: "News MVP", price: "$10k–22k", time: "6–10 weeks", d: "App, website, CMS, categories, push alerts and ads." },
-      { name: "News + live scores", price: "$22k–45k", time: "10–14 weeks", d: "Adds live scores, fixtures, team pages and live blogs." },
-      { name: "Media platform", price: "$45k+", time: "14+ weeks", d: "Video streaming, subscriptions, personalisation and multi-language." },
-      { name: "Running costs", price: "Monthly", time: "Hosting + video", d: "Servers, CDN, video storage and data feeds billed by provider." },
+      { name: "News MVP", time: "6–10 weeks", d: "App, website, CMS, categories, push alerts and ads." },
+      { name: "News + live scores", time: "10–14 weeks", d: "Adds live scores, fixtures, team pages and live blogs." },
+      { name: "Media platform", time: "14+ weeks", d: "Video streaming, subscriptions, personalisation and multi-language." },
+      { name: "Support & growth", time: "After launch", d: "Hosting, data feeds, updates, match-day monitoring and new features." },
     ],
     tech: [
       { k: "CMS", v: "Headless CMS with roles for editors, writers and admins, scheduling and live blog tools." },
@@ -150,7 +150,7 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
       { k: "Apps", v: "Android and iOS apps with offline reading, dark mode and deep links from push." },
     ],
     faqs: [
-      { q: "How much does a sports news app like ESPN cost?", a: "A news app and website MVP usually costs $10,000 to $22,000. With live scores and team pages it is often $22,000 to $45,000, and a full media platform with video and subscriptions costs more." },
+      { q: "How much does a sports news app like ESPN cost?", a: "It depends on the content types, live scores, video and subscriptions you need. Every project is different, so we share a free, written estimate after a short call or email about your idea." },
       { q: "Can my editors publish to the app and website together?", a: "Yes. One CMS publishes to the app, the website and push notifications at the same time." },
       { q: "Will the website rank in Google?", a: "We build it for search: fast pages, structured data, clean URLs and news sitemaps. Rankings still depend on your content and authority." },
       { q: "Can you support Hindi, Arabic or other languages?", a: "Yes, including right-to-left layouts for Arabic." },
@@ -176,7 +176,7 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
     hero: "/img/sports/baseball.webp",
     heroAlt: "Baseball batter hitting the ball under stadium lights",
     answer:
-      "A sports stats portal stores match, player and team data in a searchable database and shows it as profiles, records and charts. A stats website MVP usually costs $15,000 to $30,000 and takes 8 to 12 weeks, plus data feed fees.",
+      "A sports stats portal stores match, player and team data in a searchable database and shows it as profiles, records and charts. A stats website MVP usually takes 8 to 12 weeks. Book a free call and get a written plan.",
     fact: { value: "SEO", label: "Thousands of player pages" },
     highlight: {
       label: "Stats engine",
@@ -198,10 +198,10 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
       { t: "Team & academy analytics", d: "Private dashboards for coaches and scouts." },
     ],
     tiers: [
-      { name: "Stats website MVP", price: "$15k–30k", time: "8–12 weeks", d: "Database, player and team pages, records, search and admin." },
-      { name: "Stats + apps", price: "$30k–60k", time: "12–18 weeks", d: "Adds Android and iOS apps, charts, comparisons and live scores." },
-      { name: "Analytics platform", price: "$60k+", time: "18+ weeks", d: "Advanced models, dashboards, data API and paid plans." },
-      { name: "Running costs", price: "Monthly", time: "Data + hosting", d: "Historical and live data licences, servers and CDN." },
+      { name: "Stats website MVP", time: "8–12 weeks", d: "Database, player and team pages, records, search and admin." },
+      { name: "Stats + apps", time: "12–18 weeks", d: "Adds Android and iOS apps, charts, comparisons and live scores." },
+      { name: "Analytics platform", time: "18+ weeks", d: "Advanced models, dashboards, data API and paid plans." },
+      { name: "Support & growth", time: "After launch", d: "Hosting, data feeds, updates, match-day monitoring and new features." },
     ],
     tech: [
       { k: "Data", v: "Licensed historical and live data, cleaned into one database with player and team IDs." },
@@ -210,7 +210,7 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
       { k: "Charts", v: "Interactive charts on web and app, plus image export for social sharing." },
     ],
     faqs: [
-      { q: "How much does a stats website like ESPNcricinfo cost?", a: "A stats website MVP usually costs $15,000 to $30,000. With apps, charts and live scores it is often $30,000 to $60,000. Historical data licences are separate." },
+      { q: "How much does a stats website like ESPNcricinfo cost?", a: "It depends on the sports, the depth of data and whether you need apps and live scores too. Every project is different, so we share a free, written estimate after a short call or email about your idea." },
       { q: "Where does historical data come from?", a: "From licensed data providers, official league data, or your own collected data. We clean and import it into one database." },
       { q: "Can thousands of player pages rank on Google?", a: "Yes, if they have useful unique stats, fast pages and structured data. We build them that way." },
       { q: "Can I sell my stats data?", a: "Yes. We can build a secure data API with keys, limits and billing, as long as your data licence allows it." },
@@ -236,7 +236,7 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
     hero: "/img/sports/cricket.webp",
     heroAlt: "Batter and wicketkeeper during a cricket match on a local ground",
     answer:
-      "A tournament app lets organisers register teams, make fixtures, score matches live and publish tables and stats. An MVP with registration, fixtures, live scoring and tables usually costs $10,000 to $20,000 and takes 6 to 10 weeks.",
+      "A tournament app lets organisers register teams, make fixtures, score matches live and publish tables and stats. An MVP with registration, fixtures, live scoring and tables usually takes 6 to 10 weeks. Book a free call and get a written plan.",
     fact: { value: "Any sport", label: "Cricket, football, kabaddi and more" },
     highlight: {
       label: "Live scoring",
@@ -258,10 +258,10 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
       { t: "Academies", d: "Training, attendance, player reports and fees." },
     ],
     tiers: [
-      { name: "Tournament MVP", price: "$10k–20k", time: "6–10 weeks", d: "Registration, fixtures, live scoring, tables and admin." },
-      { name: "League platform", price: "$20k–40k", time: "10–14 weeks", d: "Auctions, streaming, payments, player stats and sponsors." },
-      { name: "Multi-sport network", price: "$40k+", time: "14+ weeks", d: "Many organisers, many sports, marketplace and white-label." },
-      { name: "Running costs", price: "Monthly", time: "Hosting + streaming", d: "Servers, video streaming and SMS or payment fees." },
+      { name: "Tournament MVP", time: "6–10 weeks", d: "Registration, fixtures, live scoring, tables and admin." },
+      { name: "League platform", time: "10–14 weeks", d: "Auctions, streaming, payments, player stats and sponsors." },
+      { name: "Multi-sport network", time: "14+ weeks", d: "Many organisers, many sports, marketplace and white-label." },
+      { name: "Support & growth", time: "After launch", d: "Hosting, data feeds, updates, match-day monitoring and new features." },
     ],
     tech: [
       { k: "Scoring", v: "Offline-friendly scorer app that syncs when the network returns at the ground." },
@@ -270,7 +270,7 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
       { k: "Apps", v: "Android, iOS and web, plus an organiser dashboard." },
     ],
     faqs: [
-      { q: "How much does a tournament app like TennisCricket cost?", a: "A tournament MVP with registration, fixtures, live scoring and tables usually costs $10,000 to $20,000. With auctions, streaming and payments it is often $20,000 to $40,000." },
+      { q: "How much does a tournament app like TennisCricket cost?", a: "It depends on the sports and features such as auctions, streaming and payments. Every project is different, so we share a free, written estimate after a short call or email about your idea." },
       { q: "Can scorers update scores without good internet?", a: "Yes. The scorer app works offline and syncs when the connection comes back." },
       { q: "Can I live stream matches?", a: "Yes. Organisers can stream from a phone with live score overlays." },
       { q: "Which sports do you support?", a: "Cricket, tennis-ball cricket, football, futsal, kabaddi, basketball and others. The scoring rules are set per sport." },

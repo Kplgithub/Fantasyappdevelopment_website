@@ -47,7 +47,7 @@ export function LeadSection({
                 {[
                   ["We reply within one business day", "A senior developer reads your brief and asks anything that is missing."],
                   ["A short discovery call", "We talk through sports, formats, market rules and your launch date."],
-                  ["Your written estimate", "Scope, timeline and cost in USD, with white-label and custom options."],
+                  ["Your written estimate", "Scope, timeline and estimate, with white-label and custom options."],
                 ].map(([t, d], i) => (
                   <li key={t} className="relative flex gap-4 pb-6 last:pb-0">
                     {i < 2 && <span aria-hidden="true" className="absolute left-[17px] top-10 bottom-1 w-px bg-white/15" />}
@@ -192,6 +192,49 @@ export function MarketsSection({ n = "05", sport, exclude }: { n?: string; sport
             </Link>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Homepage app showcase: store-style screens.                          */
+/* ------------------------------------------------------------------ */
+const SHOWCASE = [
+  { img: "/img/work/screens/myfab11.webp", alt: "Myfab11 fantasy cricket app home screen", tag: "Live client app" },
+  { img: "/img/work/screens/battle11.webp", alt: "Battle11 multi-sport fantasy app home screen", tag: "Live client app" },
+  { img: "/img/work/screens/live.webp", alt: "Live score app screen with scorecard, win probability and commentary", tag: "Sample design" },
+  { img: "/img/work/screens/pitch.webp", alt: "Fantasy football team screen with players on a pitch", tag: "Sample design" },
+  { img: "/img/work/screens/contest.webp", alt: "Fantasy contest list with upcoming cricket and football matches", tag: "Sample design" },
+  { img: "/img/work/screens/table.webp", alt: "Cricket tournament app with points table and live stream", tag: "Sample design" },
+  { img: "/img/work/screens/shorts.webp", alt: "Sports shorts feed with a match highlight", tag: "Sample design" },
+];
+
+export function AppShowcase({ n = "03" }: { n?: string }) {
+  return (
+    <section className="relative overflow-hidden bg-night py-24 text-white md:py-32">
+      <Glow variant="center" />
+      <div className="wrap relative">
+        <SectionHead
+          n={n}
+          dark
+          label="App showcase"
+          title={<>Screens fans <Serif className="text-accent-soft">love to open.</Serif></>}
+          intro="Myfab11 and Battle11 are live apps we built for clients. The rest are sample screens from our design team for live score, fantasy, tournament and shorts apps."
+        />
+      </div>
+      <div className="relative mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:px-[max(20px,calc((100vw-1320px)/2+20px))]">
+        {SHOWCASE.map((s) => (
+          <figure key={s.img} className="w-[64vw] shrink-0 snap-center sm:w-[260px] lg:w-[280px]">
+            <div className="tile tile-glass relative aspect-[9/16] border border-white/10">
+              <Image src={s.img} alt={s.alt} fill sizes="(min-width:1024px) 280px, (min-width:640px) 260px, 64vw" className="zoom object-cover" />
+            </div>
+            <figcaption className="mt-3 flex items-center gap-2 text-[12px] uppercase tracking-[.08em] text-white/60">
+              {s.tag === "Live client app" && <span className="live-dot" aria-hidden="true" />}
+              {s.tag}
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );

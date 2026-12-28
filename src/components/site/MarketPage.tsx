@@ -57,7 +57,7 @@ export default function MarketPage({ slug }: { slug: MarketSlug }) {
         imageAlt={m.heroAlt}
         imagePos={m.heroPos}
         primary={{ label: `Get a ${m.short} project estimate`, href: "#contact" }}
-        secondary={{ label: `See ${m.short} pricing`, href: "#pricing" }}
+        secondary={{ label: "See launch options", href: "#pricing" }}
         aside={
           <aside className="glass rounded-[32px] p-7 md:p-9">
             <p className="label text-accent-soft">Quick answer</p>
@@ -77,7 +77,7 @@ export default function MarketPage({ slug }: { slug: MarketSlug }) {
         stats={[
           { value: "400+", label: "Clients worldwide" },
           { value: "35", label: "In-house specialists" },
-          { value: m.currency, label: "Pricing currency" },
+          { value: "Free", label: "Call and written estimate" },
           { value: "3 apps", label: "Android, iOS and web" },
         ]}
       />
@@ -126,20 +126,18 @@ export default function MarketPage({ slug }: { slug: MarketSlug }) {
       <section id="pricing" className="relative overflow-hidden bg-[#07080C] py-24 text-white md:py-36 scroll-mt-20">
         <Glow variant="center" />
         <div className="wrap relative">
-          <SectionHead dark n="02" label={`${m.short} pricing`} title={<>What a fantasy app {m.inName} <Serif className="text-accent-soft">really costs.</Serif></>} />
+          <SectionHead dark n="02" label={`${m.short} launch options`} title={<>Pick how you want <Serif className="text-accent-soft">to launch.</Serif></>} />
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {m.tiers.map((t) => (
               <div key={t.name} className="glass tile tile-glass flex min-h-[200px] md:min-h-[340px] flex-col gap-3 p-7 md:p-8">
                 <p className="label text-accent-soft">{t.name}</p>
-                <p className="display text-[36px] md:text-[42px] font-bold leading-none tracking-[-0.04em]">{t.price}</p>
-                <p className="text-[14px] text-white/50">{t.time}</p>
+                <p className="display text-[30px] md:text-[34px] font-bold leading-[1.05] tracking-[-0.035em]">{t.time}</p>
                 <p className="mt-auto text-[15px] leading-relaxed text-white/75">{t.d}</p>
+                <a href="#contact" className="ulink mt-2 self-start text-[14px] font-semibold text-white">Get a free quote →</a>
               </div>
             ))}
           </div>
-          <p className="mt-8 text-[14px] text-white/50">
-            Planning estimates in USD, not quotes. Sports data, hosting and maintenance are billed separately and often run $1,000 to $10,000+ a month.
-          </p>
+          <p className="mt-8 text-[15px] text-white/70">Tell us your idea on a call, WhatsApp or email. We reply within one business day with a free, written plan and estimate.</p>
         </div>
       </section>
 

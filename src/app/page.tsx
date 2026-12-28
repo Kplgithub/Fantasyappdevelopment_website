@@ -8,6 +8,7 @@ import { MARKET_PAGES } from "@/data/markets";
 import {
   SportCards,
   SportsAppsSection,
+  AppShowcase,
   PlatformSection,
   WorkCases,
   MarketsSection,
@@ -168,11 +169,12 @@ export default function Home() {
       />
 
       <SportsAppsSection n="04" />
-      <WorkCases n="05" />
-      <MarketsSection n="06" />
-      <ApproachSection n="07" />
+      <AppShowcase n="05" />
+      <WorkCases n="06" />
+      <MarketsSection n="07" />
+      <ApproachSection n="08" />
       <TestimonialsSection />
-      <FaqList items={FAQS} n="08" />
+      <FaqList items={FAQS} n="09" />
       <RelatedBlogs limit={3} />
       <LeadSection />
     </>
