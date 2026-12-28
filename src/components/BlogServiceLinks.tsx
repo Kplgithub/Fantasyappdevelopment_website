@@ -11,6 +11,15 @@ const SERVICES = [
   { href: "/services/fantasy-kabaddi-app-development", label: "Fantasy kabaddi app development", words: ["kabaddi"] },
 ];
 
+// Country landing pages, and words that mark a post as about that market.
+const MARKETS = [
+  { href: "/fantasy-app-development-usa", label: "Fantasy app development in the USA", words: ["usa", "united states", "nfl", "nba", "mlb", "nhl", "nascar", "draftkings", "fanduel", "prizepicks", "underdog", "sleeper", "best-ball", "best ball", "college", "canada"] },
+  { href: "/fantasy-app-development-uk", label: "Fantasy app development in the UK", words: ["uk", "united kingdom", "fpl", "premier league", "europe", "darts", "rugby", "cycling", "horse"] },
+  { href: "/fantasy-app-development-uae", label: "Fantasy app development in the UAE", words: ["uae", "saudi", "middle east", "gulf", "africa"] },
+  { href: "/fantasy-app-development-australia", label: "Fantasy app development in Australia", words: ["australia", "afl", "footy", "nrl", "tipping"] },
+  { href: "/fantasy-app-development-india", label: "Fantasy app development in India", words: ["india", "dream11", "ipl", "kabaddi", "howzat", "vision11", "akhada", "my11circle"] },
+];
+
 export function sportKeywords(text: string): string[] {
   const t = text.toLowerCase();
   return SERVICES.filter((s) => s.words.some((w) => t.includes(w))).flatMap((s) => s.words);
@@ -22,6 +31,9 @@ export default function BlogServiceLinks({ text }: { text: string }) {
   const t = text.toLowerCase();
   const matched = SERVICES.filter((s) => s.words.some((w) => t.includes(w)));
   const others = SERVICES.filter((s) => !matched.includes(s));
+  // Whole-word match, so "uk" doesn't hit "duke" and "usa" doesn't hit "usage".
+  const padded = ` ${t.replace(/[^a-z0-9]+/g, " ")} `;
+  const markets = MARKETS.filter((m) => m.words.some((w) => padded.includes(` ${w.replace(/[^a-z0-9]+/g, " ")} `)));
 
   return (
     <section className="bg-paper pb-4">
@@ -47,10 +59,24 @@ export default function BlogServiceLinks({ text }: { text: string }) {
                     </Link>
                   </span>
                 ))}{" "}
-                {matched.length > 1 ? "services" : "service"} for features, timelines and pricing.
+                {matched.length > 1 ? "services" : "service"} for features and timelines.
               </>
             )}
           </p>
+          {markets.length > 0 && (
+            <p className="mt-3 text-[#3A3A42] leading-relaxed">
+              Launching in a specific market? Read our{" "}
+              {markets.map((m, i) => (
+                <span key={m.href}>
+                  {i > 0 && (i === markets.length - 1 ? " and " : ", ")}
+                  <Link href={m.href} className="font-semibold text-accent hover:underline">
+                    {m.label}
+                  </Link>
+                </span>
+              ))}{" "}
+              {markets.length > 1 ? "pages" : "page"}.
+            </p>
+          )}
           <div className="mt-6 flex flex-wrap gap-2">
             {(matched.length > 0 ? others : SERVICES).map((s) => (
               <Link

@@ -102,7 +102,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             type: "article",
             publishedTime: blog.createdAt,
             modifiedTime: blog.updatedAt,
-            authors: [blog.author || "Charles Vincent"],
+            authors: [blog.author || "Fantasy App Development"],
             images: [
               {
                 url: imageUrl,
