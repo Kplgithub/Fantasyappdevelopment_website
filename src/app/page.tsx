@@ -5,6 +5,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import RelatedBlogs from "@/components/RelatedBlogs";
 import { PageHero, SectionHead, Serif, FaqList, faqJsonLd, MarketMarquee } from "@/components/site/ui";
 import { MARKET_PAGES } from "@/data/markets";
+import { AiServicesSection } from "@/components/site/ai";
 import {
   SportCards,
   SportsAppsSection,
@@ -169,12 +170,13 @@ export default function Home() {
       />
 
       <SportsAppsSection n="04" />
-      <AppShowcase n="05" />
-      <WorkCases n="06" />
-      <MarketsSection n="07" />
-      <ApproachSection n="08" />
+      <AiServicesSection n="05" />
+      <AppShowcase n="06" />
+      <WorkCases n="07" />
+      <MarketsSection n="08" />
+      <ApproachSection n="09" />
       <TestimonialsSection />
-      <FaqList items={FAQS} n="09" />
+      <FaqList items={FAQS} n="10" />
       <RelatedBlogs limit={3} />
       <LeadSection />
     </>

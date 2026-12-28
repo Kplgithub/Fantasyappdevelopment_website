@@ -36,6 +36,11 @@
 - [Sports Stats Website Development](https://fantasyappdevelopment.com/services/sports-stats-website-development): Player and team statistics websites with records, comparisons and data feeds.
 - [Tournament Management App Development](https://fantasyappdevelopment.com/services/tournament-management-app-development): Apps for running leagues and tournaments: fixtures, registrations, scoring and standings.
 
+- [AI Game App Development](https://fantasyappdevelopment.com/services/ai-game-app-development): AI-powered mobile and web games with adaptive difficulty, AI opponents, personalised rewards, LLM game master and anti-cheat.
+- [AI Game Chatbot Development](https://fantasyappdevelopment.com/services/ai-game-chatbot-development): In-app AI chatbots for games, fantasy and sports apps: tips, team advice, live match chat, 24/7 support, multi-language.
+- [Game AI Development](https://fantasyappdevelopment.com/services/game-ai-development): Game AI for Unity and Unreal: smart NPCs, reinforcement-learning bots, LLM characters, procedural content, AI playtesting.
+- [AI Fantasy Sports App Development](https://fantasyappdevelopment.com/services/ai-fantasy-sports-app-development): AI team builder, player projections, captain picks, win probability and AI chat coach for fantasy apps.
+
 ## Markets
 
 - [Fantasy App Development in the USA](https://fantasyappdevelopment.com/fantasy-app-development-usa): NFL, NBA, MLB, NHL and college fantasy apps, state-by-state rules for paid contests.
