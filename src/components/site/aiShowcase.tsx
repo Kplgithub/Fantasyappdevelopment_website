@@ -251,7 +251,7 @@ export function ChatPhone() {
         <div className="overflow-hidden rounded-[38px] bg-[linear-gradient(180deg,#140B2B,#0B0716)]">
           <div className="flex items-center gap-3 border-b border-white/10 px-5 pb-3 pt-6">
             <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#8B5CF6,#1078F8)] text-[13px] font-bold text-white">
-              AI<span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#140B2B] bg-[#3DDC84]" />
+              AI
             </span>
             <div>
               <p className="text-[14px] font-semibold text-white">Coach AI</p>
@@ -341,7 +341,7 @@ export function FantasyGround() {
   return (
     <div className="relative rounded-[32px] border border-white/12 bg-[#05110C]/80 p-4 backdrop-blur md:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-3">
-        <p className="flex items-center gap-2 text-[13px] font-semibold text-white"><span className="live-dot" aria-hidden="true" />AI Team Builder</p>
+        <p className="flex items-center gap-2 text-[13px] font-semibold text-white">AI Team Builder</p>
         <p className="font-mono text-[11px] text-white/60">99.5 / 100 cr · 6–5 split</p>
       </div>
       <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-[50%] border-[3px] border-white/25 bg-[radial-gradient(circle_at_50%_50%,#1F7A4A,#0E4A2C_70%)]">

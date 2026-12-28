@@ -80,15 +80,6 @@ function StatRow({ dark = true }: { dark?: boolean }) {
   );
 }
 
-function Eyebrow({ children, dark = true }: { children: ReactNode; dark?: boolean }) {
-  return (
-    <p className={`inline-flex items-center gap-2.5 rounded-full py-2 pl-2 pr-4 text-[13px] ${dark ? "glass text-white/90" : "border border-[#E3E2DD] bg-white text-ink"}`}>
-      <span className={`ai-chip !px-2 !py-0.5 ${dark ? "" : "!text-white !bg-[linear-gradient(120deg,#1078F8,#8B5CF6)]"}`}>✦ AI</span>
-      {children}
-    </p>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* Heroes: one distinct layout per page                                */
 /* ------------------------------------------------------------------ */
@@ -107,8 +98,7 @@ function Hero({ p }: { p: AiPageContent }) {
         <div className="wrap relative pb-16 pt-12 md:pt-16">
           <div className="mx-auto max-w-4xl text-center">
             <div className="flex justify-center"><Crumbs p={p} /></div>
-            <Eyebrow>{p.eyebrow}</Eyebrow>
-            <h1 className="display-xl mt-6 text-[44px] leading-[.95] md:text-[72px]">{title}</h1>
+            <h1 className="display-xl mt-2 text-[44px] leading-[.95] md:text-[72px]">{title}</h1>
             <p className="mx-auto mt-5 max-w-2xl text-[17px] leading-relaxed text-white/70 md:text-[18px]">{p.intro}</p>
             <Ctas center />
           </div>
@@ -131,8 +121,7 @@ function Hero({ p }: { p: AiPageContent }) {
           <div className="grid items-start gap-12 xl:grid-cols-[.8fr_1.2fr]">
             <div className="xl:pt-10">
               <Crumbs p={p} dark={false} />
-              <Eyebrow dark={false}>{p.eyebrow}</Eyebrow>
-              <h1 className="display-xl mt-7 text-[46px] leading-[.95] md:text-[76px]">
+              <h1 className="display-xl mt-2 text-[46px] leading-[.95] md:text-[76px]">
                 {p.h1Lead} <Serif className="font-normal text-accent">{p.h1Accent}</Serif>
               </h1>
               <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted md:text-[19px]">{p.intro}</p>
@@ -155,8 +144,7 @@ function Hero({ p }: { p: AiPageContent }) {
         <div className="wrap relative pb-16 pt-16 md:pt-24">
           <div className="mx-auto max-w-4xl text-center">
             <div className="flex justify-center"><Crumbs p={p} /></div>
-            <Eyebrow>{p.eyebrow}</Eyebrow>
-            <h1 className="display-xl mt-7 text-[46px] leading-[.95] md:text-[84px]">{title}</h1>
+            <h1 className="display-xl mt-2 text-[46px] leading-[.95] md:text-[84px]">{title}</h1>
             <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-white/70 md:text-[19px]">{p.intro}</p>
             <Ctas center />
           </div>
@@ -201,8 +189,7 @@ function Hero({ p }: { p: AiPageContent }) {
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_.95fr]">
             <div>
               <Crumbs p={p} />
-              <Eyebrow>{p.eyebrow}</Eyebrow>
-              <h1 className="display-xl mt-7 text-[46px] leading-[.95] md:text-[80px]">
+              <h1 className="display-xl mt-2 text-[46px] leading-[.95] md:text-[80px]">
                 {p.h1Lead} <Serif className="font-normal text-[#7CF0B0]">{p.h1Accent}</Serif>
               </h1>
               <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/70 md:text-[19px]">{p.intro}</p>
@@ -223,8 +210,7 @@ function Hero({ p }: { p: AiPageContent }) {
         <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_.9fr]">
           <div>
             <Crumbs p={p} />
-            <Eyebrow>{p.eyebrow}</Eyebrow>
-            <h1 className="display-xl mt-7 text-[46px] leading-[.95] md:text-[84px]">{title}</h1>
+            <h1 className="display-xl mt-2 text-[46px] leading-[.95] md:text-[84px]">{title}</h1>
           </div>
           <div>
             <p className="text-[17px] leading-relaxed text-white/70 md:text-[19px]">{p.intro}</p>

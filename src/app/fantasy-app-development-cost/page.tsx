@@ -273,11 +273,7 @@ export default function CostGuidePage() {
             <span aria-hidden="true">/</span>
             <span className="text-white">Cost guide {YEAR}</span>
           </nav>
-          <p className="glass inline-flex items-center gap-2.5 rounded-full py-2 pl-3 pr-4 text-[13px] text-white/90">
-            <span className="live-dot" aria-hidden="true" />
-            Updated for {YEAR} · prices in USD
-          </p>
-          <h1 className="display-xl mt-7 max-w-5xl text-[46px] leading-[.95] md:text-[88px]">
+          <h1 className="display-xl mt-2 max-w-5xl text-[46px] leading-[.95] md:text-[88px]">
             Fantasy app development cost <Serif className="font-normal text-accent-soft">{YEAR}.</Serif>
           </h1>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-white/75 md:text-[19px]">

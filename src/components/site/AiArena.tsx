@@ -483,7 +483,6 @@ export default function AiArena({ compact = false }: { compact?: boolean }) {
             <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
           </span>
           <span className="ml-2 flex items-center gap-2 text-[12px] font-medium text-white/80">
-            <span className="live-dot" aria-hidden="true" />
             AI Match Engine · live simulation
           </span>
         </div>
