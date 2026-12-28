@@ -35,7 +35,8 @@ export default async function BlogsPage() {
       <PageHero
         compact
         eyebrow="Insights & guides"
-        title={<>Guides for fantasy sports <Serif className="text-accent-soft">founders.</Serif></>}
+        // The line break keeps the title on two lines whether or not the web font has loaded yet (stops a layout shift).
+        title={<>Guides for fantasy sports <br className="hidden md:inline" /><Serif className="text-accent-soft">founders.</Serif></>}
         intro="Costs, features, laws and growth playbooks for launching a fantasy sports app in the US, UK, UAE, Australia, India and beyond."
         image="/img/lights.webp"
         imageAlt="Stadium floodlights at night"
