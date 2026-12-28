@@ -1,7 +1,7 @@
 // src/components/contact/ContactFormFields.tsx
 "use client";
 
-import { useState, useRef, ChangeEvent, FormEvent } from "react";
+import { useState, useRef, useCallback, ChangeEvent, FormEvent } from "react";
 
 // Default the phone country from the browser language (en-GB -> gb), else US.
 const PHONE_COUNTRIES = ["us", "ae", "au", "gb", "in", "sa", "ca"];
@@ -11,9 +11,10 @@ function detectCountry(): string {
   return region && /^[a-z]{2}$/.test(region) ? region : "us";
 }
 import { Loader2 } from "lucide-react";
-import ReCAPTCHA from "react-google-recaptcha";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
+
+const API_BASE = "https://api.fantasyappdevelopment.com";
 
 interface ContactFormFieldsProps {
   recaptchaBadge?: "bottomleft" | "bottomright";
@@ -24,7 +25,6 @@ interface ContactFormFieldsProps {
 
 
 export function ContactFormFields({ 
-  recaptchaBadge = "bottomleft", 
   onSuccess,
   variant = "default"
 }: ContactFormFieldsProps) {
@@ -39,7 +39,25 @@ export function ContactFormFields({
   const [phoneCountry] = useState(detectCountry);
   const [isLoading, setIsLoading] = useState(false);
   const [interacted, setInteracted] = useState(false);
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const [captcha, setCaptcha] = useState<{ question: string; token: string } | null>(null);
+  const [captchaAnswer, setCaptchaAnswer] = useState("");
+
+  // Number CAPTCHA ("4 + 7 = ?"), loaded once the visitor starts using the form.
+  const loadCaptcha = useCallback(async () => {
+    setCaptchaAnswer("");
+    try {
+      const res = await fetch(`${API_BASE}/form-captcha`, { cache: "no-store" });
+      if (res.ok) setCaptcha(await res.json());
+    } catch {
+      setCaptcha(null);
+    }
+  }, []);
+
+  const startInteraction = () => {
+    if (interacted) return;
+    setInteracted(true);
+    loadCaptcha();
+  };
 
   const isFooter = variant === "footer";
   const honeypotRef = useRef<HTMLInputElement>(null);
@@ -73,6 +91,10 @@ export function ContactFormFields({
     tempErrors.message = "Message is required";
   }
 
+  if (!captchaAnswer.trim()) {
+    tempErrors.captcha = "Please answer the question";
+  }
+
   setErrors(tempErrors);
 
   return Object.keys(tempErrors).length === 0;
@@ -101,94 +123,60 @@ export function ContactFormFields({
 
  const handleSubmit = async (e: FormEvent) => {
   e.preventDefault();
-
   setErrors({});
-
   if (!validateForm()) return;
-
-  if (!interacted) {
-    setInteracted(true);
-    setIsLoading(true);
-    let attempts = 0;
-    const interval = setInterval(async () => {
-      attempts++;
-      if (recaptchaRef.current) {
-        clearInterval(interval);
-        try {
-          await recaptchaRef.current.execute();
-        } catch (error) {
-          console.error(error);
-          setIsLoading(false);
-        }
-      } else if (attempts > 30) { // 3 seconds timeout
-        clearInterval(interval);
-        setIsLoading(false);
-        setErrors({ submit: "Verification service failed to load. Please try again." });
-      }
-    }, 100);
+  if (!captcha) {
+    setErrors({ submit: "Please wait a moment and try again." });
+    loadCaptcha();
     return;
   }
 
+  setIsLoading(true);
+
+  const formDataToSend = new FormData();
+  formDataToSend.append("name", formData.name);
+  formDataToSend.append("email", formData.email);
+  formDataToSend.append("phone", `+${formData.phone}`);
+  formDataToSend.append("subject", formData.subject);
+  formDataToSend.append("message", formData.message);
+  formDataToSend.append("captchaToken", captcha.token);
+  formDataToSend.append("captchaAnswer", captchaAnswer.trim());
+  formDataToSend.append("website", honeypotRef.current?.value || "");
+  formDataToSend.append("pagefrom", typeof window !== "undefined" ? window.location.href : "");
+
   try {
-    await recaptchaRef.current?.execute();
-  } catch (error) {
-    console.error(error);
+    const response = await fetch(`${API_BASE}/get-form-data`, {
+      method: "POST",
+      body: formDataToSend,
+    });
+
+    if (response.ok) {
+      const name = formData.name;
+      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+      if (onSuccess) {
+        onSuccess(name);
+      }
+    } else {
+      const errorData = await response.json().catch(() => ({}));
+      setErrors({
+        submit: errorData.error || errorData.message || "Submission failed. Try again.",
+      });
+    }
+  } catch (err) {
+    setErrors({ submit: "Failed to submit. Check connection." });
+  } finally {
+    // Each question works once, so always fetch a fresh one.
+    loadCaptcha();
+    setIsLoading(false);
   }
 };
-
-  const onRecaptchaChange = async (token: string | null) => {
-    if (!token) return;
-    
-    setIsLoading(true);
-
-    const formDataToSend = new FormData();
-    formDataToSend.append("name", formData.name);
-    formDataToSend.append("email", formData.email);
-   formDataToSend.append("phone", `+${formData.phone}`);
-   formDataToSend.append("subject", formData.subject);
-    formDataToSend.append("message", formData.message);
-    formDataToSend.append("g-recaptcha-response", token);
-    formDataToSend.append("website", honeypotRef.current?.value || "");
-    formDataToSend.append("pagefrom", typeof window !== "undefined" ? window.location.href : "");
-
-    try {
-      const response = await fetch("https://api.fantasyappdevelopment.com/get-form-data", {
-        method: "POST",
-        body: formDataToSend,
-      });
-
-      if (response.ok) {
-        const name = formData.name;
-        setFormData({ name: "", email: "", phone: "",  subject: "",message: "" });
-        recaptchaRef.current?.reset();
-        if (onSuccess) {
-          onSuccess(name);
-        }
-      } else {
-        const errorData = await response.json().catch(() => ({}));
-        setErrors({
-          submit: errorData.error || errorData.message || "Submission failed. Try again.",
-        });
-        recaptchaRef.current?.reset();
-      }
-    } catch (err) {
-      setErrors({ submit: "Failed to submit. Check connection." });
-      recaptchaRef.current?.reset();
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const onRecaptchaExpired = () => {
-    recaptchaRef.current?.reset();
-  };
 
   return (
     <form
       onSubmit={handleSubmit}
-      onFocus={() => setInteracted(true)}
-      onMouseEnter={() => setInteracted(true)}
-      onTouchStart={() => setInteracted(true)}
+      onFocus={startInteraction}
+      onMouseEnter={startInteraction}
+      onTouchStart={startInteraction}
       className="space-y-4"
     >
       {/* Hidden from people; bots that fill every field get dropped. */}
@@ -370,16 +358,31 @@ export function ContactFormFields({
         </div>
       )}
       
-      {interacted && (
-        <ReCAPTCHA
-          ref={recaptchaRef}
-          sitekey="6LfFkkwtAAAAAOz1Xf7colWKlRDUHqqSe16bZtdQ"
-          onChange={onRecaptchaChange}
-          onExpired={onRecaptchaExpired}
-          size="invisible"
-          badge={recaptchaBadge}
+      <div>
+        <label
+          htmlFor={isFooter ? "captcha-footer" : "captcha"}
+          className={`block font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'} mb-1.5`}
+        >
+          Quick check: {captcha ? <span className="font-semibold text-ink">{captcha.question}</span> : "loading..."} *
+        </label>
+        <input
+          id={isFooter ? "captcha-footer" : "captcha"}
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          maxLength={3}
+          value={captchaAnswer}
+          onChange={(e) => {
+            setCaptchaAnswer(e.target.value.replace(/\D/g, ""));
+            if (errors.captcha) setErrors((prev) => ({ ...prev, captcha: "" }));
+          }}
+          placeholder="Your answer"
+          className={`w-full px-4 py-2.5 rounded-xl border border-[#DDDCD6] bg-white focus:border-ink focus:ring-2 focus:ring-ink/10 transition-all duration-200 outline-none ${isFooter ? 'text-sm py-2' : ''} ${errors.captcha ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
         />
-      )}
+        {errors.captcha && (
+          <p className="text-xs text-red-500 mt-1">{errors.captcha}</p>
+        )}
+      </div>
       
       <button
         type="submit"
