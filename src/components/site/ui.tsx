@@ -67,7 +67,6 @@ export function Glow({ variant = "hero" }: { variant?: "hero" | "center" | "corn
 
 /** Dark cinematic hero used at the top of every page: photo, blue glow, glass stats. */
 export function PageHero({
-  eyebrow,
   title,
   intro,
   image,
@@ -81,7 +80,8 @@ export function PageHero({
   crumbs,
   compact = false,
 }: {
-  eyebrow: string;
+  /** No longer rendered (hero pill removed); kept so existing callers still type-check. */
+  eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
   image: string;
@@ -127,11 +127,7 @@ export function PageHero({
                 ))}
               </nav>
             )}
-            <p className="glass inline-flex items-center gap-2.5 rounded-full py-2 pl-3 pr-4 text-[13px] text-white/90">
-              <span className="live-dot" aria-hidden="true" />
-              {eyebrow}
-            </p>
-            <h1 className={`display-xl mt-7 max-w-5xl ${compact ? "text-[44px] md:text-[72px]" : "text-[50px] md:text-[88px] lg:text-[104px]"} leading-[0.92]`}>
+            <h1 className={`display-xl max-w-5xl ${compact ? "text-[44px] md:text-[72px]" : "text-[50px] md:text-[88px] lg:text-[104px]"} leading-[0.92]`}>
               {title}
             </h1>
             {intro && <p className="mt-7 max-w-xl text-[17px] md:text-[19px] leading-relaxed text-white/75">{intro}</p>}

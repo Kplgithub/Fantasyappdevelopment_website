@@ -229,10 +229,11 @@ export function AppShowcase({ n = "03" }: { n?: string }) {
             <div className="tile tile-glass relative aspect-[9/16] border border-white/10">
               <Image src={s.img} alt={s.alt} fill sizes="(min-width:1024px) 280px, (min-width:640px) 260px, 64vw" className="zoom object-cover" />
             </div>
-            <figcaption className="mt-3 flex items-center gap-2 text-[12px] uppercase tracking-[.08em] text-white/60">
-              {s.tag === "Live client app" && <span className="live-dot" aria-hidden="true" />}
-              {s.tag}
-            </figcaption>
+            {s.tag !== "Live client app" && (
+              <figcaption className="mt-3 flex items-center gap-2 text-[12px] uppercase tracking-[.08em] text-white/60">
+                {s.tag}
+              </figcaption>
+            )}
           </figure>
         ))}
       </div>
@@ -320,9 +321,6 @@ export function WorkCases({ n = "04", heading = true }: { n?: string; heading?: 
             const photo = (
               <div key={c.name + "-img"} className={`tile relative min-h-[340px] md:min-h-[520px] lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
                 <Image src={c.img} alt={c.alt} fill sizes="(min-width:1024px) 58vw, 100vw" className="zoom object-cover" />
-                <span className="glass-dark absolute left-5 top-5 flex items-center gap-2 rounded-full px-3.5 py-2 text-[12px] uppercase tracking-[.08em] text-white">
-                  <span className="live-dot" aria-hidden="true" /> Live · {c.cat}
-                </span>
               </div>
             );
             const text = (
@@ -571,7 +569,7 @@ export function PlatformSection({
     <figure key={s.img} className="tile relative m-0 min-h-[380px] border border-white/10 sm:col-span-2 lg:col-span-7 lg:row-span-2">
       <Image src={s.img} alt={s.alt} fill sizes="(min-width:1024px) 58vw, 100vw" className="zoom object-cover" />
       <figcaption className="glass-dark absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-2 rounded-[20px] px-5 py-4 text-[14px] text-white/70">
-        <span className="flex items-center gap-2.5 text-[16px] font-semibold text-white">{k === 0 && <span className="live-dot" aria-hidden="true" />}{s.title}</span>
+        {k !== 0 && <span className="text-[16px] font-semibold text-white">{s.title}</span>}
         <span>{s.caption}</span>
       </figcaption>
     </figure>
