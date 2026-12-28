@@ -90,7 +90,7 @@ export default function MarketPage({ slug }: { slug: MarketSlug }) {
             {m.sports.map((s, i) => {
               const inner = (
                 <>
-                  {s.img && <Image src={s.img} alt="" fill sizes={i === 0 ? "(min-width:1024px) 58vw, 100vw" : "(min-width:1024px) 40vw, 100vw"} className="zoom object-cover" style={{ objectPosition: s.pos }} />}
+                  {s.img && <Image src={s.img} alt={`${s.name} app development`} fill sizes={i === 0 ? "(min-width:1024px) 58vw, 100vw" : "(min-width:1024px) 40vw, 100vw"} className="zoom object-cover" style={{ objectPosition: s.pos }} />}
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_35%,rgba(0,0,0,.86)_100%)]" />
                   <div className="relative flex items-end justify-between gap-4">
                     <div className="min-w-0">

@@ -20,9 +20,9 @@ import {
 // Serve cached HTML and refresh it in the background every 5 minutes.
 export const revalidate = 300;
 
-const TITLE = "Fantasy Sports App Development Company | US, UK, UAE, Australia & India";
+const TITLE = "Fantasy Sports App Development Company | Global Clients";
 const DESC =
-  "Custom and white-label fantasy sports apps for cricket, football, basketball, baseball, hockey and kabaddi. 400+ clients worldwide, launch in about 30 days. Get a free estimate.";
+  "Custom and white-label fantasy sports apps for cricket, football, basketball, baseball, hockey and kabaddi. 400+ clients worldwide, launch in ~30 days.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -98,7 +98,7 @@ export default function BlogsClient({ initialBlogs }: { initialBlogs: Blog[] }) 
             <div className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-[#ECEBE6]">
               {imageUrl(featured.image) && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={imageUrl(featured.image)!} alt="" fetchPriority="high" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <img src={imageUrl(featured.image)!} alt={featured.title} fetchPriority="high" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
               )}
             </div>
             <div>
@@ -117,7 +117,7 @@ export default function BlogsClient({ initialBlogs }: { initialBlogs: Blog[] }) 
                 <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#ECEBE6]">
                   {imageUrl(b.image) && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={imageUrl(b.image)!} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <img src={imageUrl(b.image)!} alt={b.title} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                   )}
                 </div>
                 <div>

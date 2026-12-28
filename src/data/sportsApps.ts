@@ -44,9 +44,9 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
     name: "Live score apps",
     note: "Ball-by-ball scores, commentary and alerts, like Cricbuzz.",
     like: "Cricbuzz",
-    metaTitle: "Live Score App Development | Cricket & Football Apps Like Cricbuzz",
+    metaTitle: "Live Score App Development | Apps Like Cricbuzz",
     metaDesc:
-      "Build a live score app like Cricbuzz for cricket, football and more: real-time scores, ball-by-ball commentary, push alerts and ads. Android, iOS and web. Free estimate.",
+      "Build a live score app like Cricbuzz for cricket, football and more: real-time scores, ball-by-ball commentary, push alerts and ads. Android, iOS and web.",
     eyebrow: "Live score app development",
     h1Lead: "Live score apps fans",
     h1Accent: "open every ball.",
@@ -165,7 +165,7 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
     name: "Stats & analytics portals",
     note: "Player records, stats databases and analytics, like ESPNcricinfo.",
     like: "ESPNcricinfo",
-    metaTitle: "Sports Stats Website Development | Cricket Stats Portals Like Cricinfo",
+    metaTitle: "Sports Stats Website Development | Like ESPNcricinfo",
     metaDesc:
       "Build a sports statistics website and app like ESPNcricinfo: player profiles, records, stats search, rankings and analytics dashboards. Free estimate.",
     eyebrow: "Sports stats & analytics development",
@@ -227,7 +227,7 @@ export const SPORTS_APP_PAGES: SportsAppPageContent[] = [
     like: "TennisCricket",
     metaTitle: "Tournament Management App Development | Cricket League Apps",
     metaDesc:
-      "Build a tournament and league app for cricket, football or any sport: team registration, fixtures, live scoring, points tables, live streaming and payments. Free estimate.",
+      "Build a tournament and league app for cricket, football or any sport: team registration, fixtures, live scoring, points tables, live streaming and payments.",
     eyebrow: "Tournament & league app development",
     h1Lead: "Run every tournament",
     h1Accent: "from one app.",

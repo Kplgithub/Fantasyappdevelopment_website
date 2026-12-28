@@ -21,7 +21,7 @@ export function SectionHead({
 }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[240px_1fr] lg:gap-12 items-end">
-      <p className={`label ${dark ? "text-white/50" : "text-muted"}`}>
+      <p className={`label ${dark ? "text-white/60" : "text-muted"}`}>
         {n ? `(${n}) ` : ""}
         {label}
       </p>
@@ -175,7 +175,7 @@ export function MarketMarquee() {
   return (
     <div className="relative overflow-hidden border-t border-white/10 bg-night py-6 text-white" aria-hidden="true">
       <div className="mask-x">
-        <div className="marquee display whitespace-nowrap text-[18px] md:text-[22px] font-medium tracking-tight text-white/50">
+        <div className="marquee display whitespace-nowrap text-[18px] md:text-[22px] font-medium tracking-tight text-white/60">
           {[...row, ...row].map((t, i) => (
             <span key={i} className={t === "✦" ? "text-accent" : ""}>{t}</span>
           ))}
