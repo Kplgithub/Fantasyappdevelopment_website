@@ -72,9 +72,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div aria-hidden="true" className="display pointer-events-none select-none whitespace-nowrap text-center leading-[0.8] text-transparent bg-clip-text bg-[linear-gradient(180deg,#1A1C24,#050507_85%)] font-extrabold tracking-[-0.06em] text-[15vw] -mb-[2vw]">
-        Fantasy App
-      </div>
     </footer>
   );
 }
