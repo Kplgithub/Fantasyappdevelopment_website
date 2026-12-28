@@ -66,7 +66,7 @@ export default function Header() {
                         className="rounded-xl px-4 py-3 hover:bg-white/5"
                       >
                         <span className="block text-[15px] text-white">{s.name}</span>
-                        <span className="block text-[13px] text-white/50 mt-0.5 leading-snug">{s.blurb}</span>
+                        <span className="block text-[13px] text-white/60 mt-0.5 leading-snug">{s.blurb}</span>
                       </Link>
                     ))}
                   </div>
@@ -74,7 +74,7 @@ export default function Header() {
                     {SPORTS_APP_PAGES.map((p) => (
                       <Link key={p.slug} href={p.path} className="rounded-xl px-4 py-3 hover:bg-white/5">
                         <span className="block text-[15px] text-white">{p.name}</span>
-                        <span className="block text-[13px] text-white/50 mt-0.5 leading-snug">Like {p.like}</span>
+                        <span className="block text-[13px] text-white/60 mt-0.5 leading-snug">Like {p.like}</span>
                       </Link>
                     ))}
                   </div>

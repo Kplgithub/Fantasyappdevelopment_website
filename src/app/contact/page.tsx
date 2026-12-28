@@ -7,7 +7,7 @@ import JsonLd from "@/components/seo/JsonLd";
 
 const TITLE = "Contact Us | Get a Free Fantasy App Development Estimate";
 const DESC =
-  "Tell us about your fantasy sports app. A senior developer replies within one business day with scope, timeline and cost. Clients in the US, UK, UAE, Australia, India.";
+  "Tell us about your fantasy sports app. A senior developer replies within one business day with scope and timeline. Clients in the US, UK, UAE, Australia, India.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -61,7 +61,7 @@ export default function ContactPage() {
             </div>
             <div className="grid gap-6 sm:grid-cols-2">
               <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="rounded-3xl bg-ink p-7 text-white hover:bg-[#16161c]">
-                <p className="label text-white/50">WhatsApp / call</p>
+                <p className="label text-white/60">WhatsApp / call</p>
                 <p className="display mt-3 text-[24px]">{CONTACT.phoneDisplay}</p>
                 <p className="mt-2 text-[14px] text-white/60">Fastest way to reach us</p>
               </a>

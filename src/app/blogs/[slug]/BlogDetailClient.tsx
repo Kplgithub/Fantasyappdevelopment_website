@@ -163,7 +163,7 @@ export default function BlogDetailClient({
 
             {getImageUrl(blog.image) && (
               <div className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-3xl bg-[#ECEBE6]">
-                <img src={getImageUrl(blog.image) || ""} alt={blog.title} className="h-auto w-full object-cover" fetchPriority="high" />
+                <img src={getImageUrl(blog.image) || ""} alt={blog.title} width={1200} height={800} className="h-auto w-full object-cover" fetchPriority="high" />
               </div>
             )}
 
@@ -176,7 +176,7 @@ export default function BlogDetailClient({
               />
 
               <aside className="my-14 rounded-3xl bg-ink p-8 text-white md:p-10">
-                <p className="label text-white/50">Free estimate</p>
+                <p className="label text-white/60">Free estimate</p>
                 <p className="display mt-3 text-[28px] leading-tight md:text-[34px]">
                   Planning a fantasy sports app? <span className="serif text-accent-soft">Let&apos;s talk.</span>
                 </p>

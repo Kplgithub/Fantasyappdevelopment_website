@@ -97,7 +97,7 @@ export function LeadSection({
             </div>
 
             <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-6 text-[12px] text-white/80">
-              <span className="mr-1 text-white/50">Market pages:</span>
+              <span className="mr-1 text-white/60">Market pages:</span>
               {MARKET_PAGES.map((m) => (
                 <Link key={m.slug} href={m.path} className="rounded-full border border-white/15 px-3 py-1.5 transition-colors hover:border-white/50 hover:bg-white/10">{m.short}</Link>
               ))}
@@ -562,7 +562,7 @@ export function PlatformSection({
   // Remaining feature cards fill rows below. Without photos: an even glass grid.
   const glassCard = (f: { t: string; d: string }, i: number, span: string) => (
     <div key={f.t} className={`glass tile tile-glass flex min-h-[220px] flex-col gap-3 p-7 md:p-9 ${span}`}>
-      <span className="text-[13px] text-white/50">{String(i + 1).padStart(2, "0")}</span>
+      <span className="text-[13px] text-white/60">{String(i + 1).padStart(2, "0")}</span>
       <h3 className="display text-[26px] font-bold tracking-[-0.035em] md:text-[32px]">{f.t}</h3>
       <p className="text-[15px] leading-relaxed text-white/65">{f.d}</p>
     </div>

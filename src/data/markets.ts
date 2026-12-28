@@ -64,7 +64,7 @@ export const MARKET_PAGES: MarketPageContent[] = [
     note: "DFS, season-long and pick'em apps with state-by-state geofencing and age checks.",
     metaTitle: "Fantasy Sports App Development Company in the USA | NFL, NBA, MLB",
     metaDesc:
-      "Fantasy sports app development for the US: season-long, DFS, best ball and pick'em apps for NFL, NBA, MLB and NHL. State-by-state compliance planned in. Free estimate.",
+      "Fantasy sports app development for the US: season-long, DFS, best ball and pick'em apps for NFL, NBA, MLB and NHL. State-by-state compliance planned in.",
     eyebrow: "NFL · NBA · MLB · NHL · College",
     h1Lead: "Fantasy sports app development",
     h1Accent: "in the USA.",
@@ -198,7 +198,7 @@ export const MARKET_PAGES: MarketPageContent[] = [
     name: "Australia",
     inName: "in Australia",
     note: "AFL, NRL, cricket and footy tipping apps built around local rules.",
-    metaTitle: "Fantasy Sports App Development Company in Australia | AFL, NRL, Cricket",
+    metaTitle: "Fantasy Sports App Development Development in Australia | AFL, NRL, Cricket",
     metaDesc:
       "Fantasy sports and footy tipping app development for Australia: AFL, NRL, cricket and A-League. Free-to-play or licensed paid DFS, planned with you. Free estimate.",
     eyebrow: "AFL · NRL · Cricket · A-League · Tipping",
@@ -266,9 +266,9 @@ export const MARKET_PAGES: MarketPageContent[] = [
     name: "United Kingdom",
     inName: "in the UK",
     note: "Free-to-play and prize games, with UK Gambling Commission rules checked before launch.",
-    metaTitle: "Fantasy Sports App Development Company in the UK | Football, Cricket",
+    metaTitle: "Fantasy Sports App Development Development in the UK | Football, Cricket",
     metaDesc:
-      "Fantasy football, cricket, rugby and F1 app development for the UK: FPL-style salary cap, mini-leagues and sponsor prizes, Gambling Commission rules checked. Free estimate.",
+      "Fantasy football, cricket, rugby and F1 app development for the UK: FPL-style salary cap, mini-leagues and sponsor prizes, Gambling Commission rules checked.",
     eyebrow: "Premier League · Cricket · Rugby · F1",
     h1Lead: "Fantasy sports app development",
     h1Accent: "in the UK.",
@@ -334,9 +334,9 @@ export const MARKET_PAGES: MarketPageContent[] = [
     name: "India",
     inName: "in India",
     note: "Free-to-play and rewards-based fantasy, compliant with the Online Gaming Act, 2025.",
-    metaTitle: "Fantasy Sports App Development Company in India | Free-to-Play Cricket",
+    metaTitle: "Fantasy Sports App Development Development in India | Free-to-Play",
     metaDesc:
-      "Fantasy cricket, kabaddi and football app development in India, built free-to-play and compliant with the Online Gaming Act, 2025. White-label in ~30 days. Free estimate.",
+      "Fantasy cricket, kabaddi and football app development in India, built free-to-play and compliant with the Online Gaming Act, 2025. White-label in ~30 days.",
     eyebrow: "Cricket · Kabaddi · Football · Free-to-play",
     h1Lead: "Fantasy sports app development",
     h1Accent: "in India.",
