@@ -56,8 +56,12 @@ export function ContactFormFields({
     tempErrors.email = "Invalid email address";
   }
 
-  if (!formData.phone.trim()) {
+  // The picker always holds the dial code, so check for a full number too.
+  const phoneDigits = formData.phone.replace(/\D/g, "");
+  if (!phoneDigits) {
     tempErrors.phone = "Phone number is required";
+  } else if (phoneDigits.length < 8 || phoneDigits.length > 15) {
+    tempErrors.phone = "Enter a valid phone number";
   }
 
   if (!formData.subject.trim()) {
@@ -159,8 +163,10 @@ export function ContactFormFields({
           onSuccess(name);
         }
       } else {
-        const errorData = await response.json();
-        setErrors({ submit: errorData.error || "Submission failed. Try again." });
+        const errorData = await response.json().catch(() => ({}));
+        setErrors({
+          submit: errorData.error || errorData.message || "Submission failed. Try again.",
+        });
         recaptchaRef.current?.reset();
       }
     } catch (err) {
@@ -254,6 +260,9 @@ export function ContactFormFields({
     placeholder="Phone number"
   />
   </div>
+  {errors.phone && (
+    <p className="text-xs text-red-500 mt-1">{errors.phone}</p>
+  )}
 </div>
 
 <div>
