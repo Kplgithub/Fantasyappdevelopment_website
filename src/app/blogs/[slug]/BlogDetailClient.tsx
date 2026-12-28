@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Calendar, ArrowLeft, Loader2, Clock, AlertTriangle } from "lucide-react";
+import { Calendar, ArrowLeft, Loader2, Clock, AlertTriangle, RefreshCw } from "lucide-react";
 import { getApiBase } from "@/utils/api";
 import BlogFAQs from "@/components/BlogFAQs";
 import BlogReadTracker from "@/components/BlogReadTracker";
@@ -151,6 +151,12 @@ export default function BlogDetailClient({
               <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] text-muted">
                 {blog.author && <span>By <span className="font-semibold text-ink">{blog.author}</span></span>}
                 {blog.date && <span className="inline-flex items-center gap-1.5"><Calendar className="h-4 w-4" />{formatDate(blog.date)}</span>}
+                {blog.updatedAt && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <RefreshCw className="h-4 w-4" />
+                    Last updated <time dateTime={blog.updatedAt}>{formatDate(blog.updatedAt.slice(0, 10))}</time>
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4" />{getReadTime(blog.additionalData)}</span>
               </div>
             </header>
