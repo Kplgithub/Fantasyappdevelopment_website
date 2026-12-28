@@ -42,6 +42,7 @@ export default function Footer() {
               <li><Link href="/about-us" className="hover:text-white">About us</Link></li>
               <li><Link href="/portfolio" className="hover:text-white">Our work</Link></li>
               <li><Link href="/blogs" className="hover:text-white">Insights &amp; guides</Link></li>
+              <li><Link href="/fantasy-app-development-cost" className="hover:text-white">App cost guide 2027</Link></li>
               <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
             </ul>
           </div>
