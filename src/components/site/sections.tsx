@@ -278,6 +278,90 @@ export function WorkCases({ n = "04", heading = true }: { n?: string; heading?: 
 }
 
 /* ------------------------------------------------------------------ */
+/* App screens gallery + Battle11 how-to-play steps (portfolio page).   */
+/* ------------------------------------------------------------------ */
+const SCREENS = [
+  { img: "/img/work/screens/myfab11.webp", alt: "Myfab11 fantasy cricket app home screen with match list and Refer and Earn banner" },
+  { img: "/img/work/screens/battle11.webp", alt: "Battle11 multi-sport fantasy app home screen with cricket, football and basketball tabs" },
+  { img: "/img/work/screens/app-home.webp", alt: "Fantasy cricket app home screen with upcoming matches and contests" },
+  { img: "/img/work/screens/app-team.webp", alt: "Fantasy cricket team builder screen with player picks and points" },
+  { img: "/img/work/screens/app-score.webp", alt: "Fantasy cricket live scorecard screen with batting figures" },
+];
+
+const BATTLE11_STEPS = [
+  ["Select a match", "Pick the match you want to play from the upcoming list."],
+  ["Select a contest", "Choose from mega, head-to-head and free contests for that match."],
+  ["Create your team", "Pick 11 players across categories inside the credit limit."],
+  ["Pick captain and vice-captain", "Captain earns 2x points and vice-captain 1.5x."],
+  ["Join contests", "Check the entry fee and discount, then join in one tap."],
+];
+
+export function ScreensSection({ n = "02" }: { n?: string }) {
+  return (
+    <>
+      <section className="relative overflow-hidden bg-night py-24 text-white md:py-32">
+        <Glow variant="center" />
+        <div className="wrap relative">
+          <SectionHead
+            n={n}
+            label="Inside the apps"
+            dark
+            title={<>Real screens from <Serif className="text-accent-soft">live apps.</Serif></>}
+            intro="Home, team builder and live scorecard screens from fantasy apps we built and run for clients."
+          />
+          <div className="mask-x -mx-5 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
+            {SCREENS.map((s) => (
+              <div key={s.img} className="tile tile-glass relative aspect-[9/16] w-[68vw] shrink-0 snap-center border border-white/10 sm:w-[300px] lg:w-auto">
+                <Image src={s.img} alt={s.alt} fill sizes="(min-width:1024px) 20vw, 68vw" className="zoom object-cover" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 md:py-32">
+        <div className="wrap">
+          <SectionHead
+            label="Battle11 · How it plays"
+            title={<>Six steps from match to <Serif>leaderboard.</Serif></>}
+            intro="The user journey we built for Battle11, from picking a match to joining contests."
+            action={
+              <a href="https://www.battle11.com/how" target="_blank" rel="noopener" className="ulink text-[15px] font-semibold">
+                See it on battle11.com ↗
+              </a>
+            }
+          />
+          <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {BATTLE11_STEPS.map(([t, d], i) => (
+              <li key={t} className="tile tile-light flex flex-col">
+                <div className="relative aspect-square overflow-hidden bg-white">
+                  <Image src={`/img/work/screens/battle11-step${i + 1}.webp`} alt={`Battle11 app: ${t.toLowerCase()} screen`} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 90vw" className="zoom object-contain" />
+                </div>
+                <div className="flex gap-4 border-t border-[#ECEBE6] p-6">
+                  <span className="display text-[28px] font-bold leading-none text-accent">0{i + 1}</span>
+                  <div>
+                    <h3 className="text-[17px] font-semibold">{t}</h3>
+                    <p className="mt-1 text-[14px] leading-relaxed text-muted">{d}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+            <li className="tile flex flex-col justify-between gap-6 bg-night p-8 text-white">
+              <span className="display text-[64px] font-bold leading-none text-accent-soft">06</span>
+              <div>
+                <h3 className="display text-[32px] font-bold leading-tight tracking-[-0.03em]">Create up to 6 teams per match</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-white/70">More teams, more strategies. Want this flow in your own app?</p>
+              </div>
+              <Link href="/contact" className="btn btn-glow self-start">Build an app like Battle11 <ArrowIcon /></Link>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Launch options + process.                                            */
 /* ------------------------------------------------------------------ */
 export function ApproachSection({ n = "05" }: { n?: string }) {

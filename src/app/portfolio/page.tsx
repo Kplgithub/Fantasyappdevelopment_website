@@ -3,7 +3,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { getApiBase } from "@/utils/api";
 import { SITE_URL } from "@/data/organization";
 import { PageHero, SectionHead, Serif } from "@/components/site/ui";
-import { WorkCases, CASES, CtaBand, LeadSection } from "@/components/site/sections";
+import { WorkCases, ScreensSection, CASES, CtaBand, LeadSection } from "@/components/site/sections";
 
 const TITLE = "Fantasy Sports App Portfolio | Live Apps We Built";
 const DESC =
@@ -80,6 +80,7 @@ export default async function PortfolioPage() {
         secondary={{ label: "See case studies", href: "#work" }}
       />
       <WorkCases heading={false} />
+      <ScreensSection />
 
       {more.length > 0 && (
         <section className="pb-24 md:pb-32">
