@@ -361,24 +361,28 @@ export function ContactFormFields({
       <div>
         <label
           htmlFor={isFooter ? "captcha-footer" : "captcha"}
-          className={`block font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'} mb-1.5`}
+          className={`flex items-center gap-2 font-medium text-slate-700 ${isFooter ? 'text-xs' : 'text-sm'}`}
         >
-          Quick check: {captcha ? <span className="font-semibold text-ink">{captcha.question}</span> : "loading..."} *
+          <span>Quick check:</span>
+          <span className="font-semibold text-ink whitespace-nowrap">
+            {captcha ? captcha.question.replace(/\s*=\s*\?\s*$/, "") : "… + …"} =
+          </span>
+          <input
+            id={isFooter ? "captcha-footer" : "captcha"}
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={3}
+            value={captchaAnswer}
+            onChange={(e) => {
+              setCaptchaAnswer(e.target.value.replace(/\D/g, ""));
+              if (errors.captcha) setErrors((prev) => ({ ...prev, captcha: "" }));
+            }}
+            placeholder="?"
+            aria-label="Answer to the sum"
+            className={`w-16 px-2 py-1.5 text-center rounded-lg border border-[#DDDCD6] bg-white font-semibold text-ink focus:border-ink focus:ring-2 focus:ring-ink/10 transition-all duration-200 outline-none ${errors.captcha ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
+          />
         </label>
-        <input
-          id={isFooter ? "captcha-footer" : "captcha"}
-          type="text"
-          inputMode="numeric"
-          autoComplete="off"
-          maxLength={3}
-          value={captchaAnswer}
-          onChange={(e) => {
-            setCaptchaAnswer(e.target.value.replace(/\D/g, ""));
-            if (errors.captcha) setErrors((prev) => ({ ...prev, captcha: "" }));
-          }}
-          placeholder="Your answer"
-          className={`w-full px-4 py-2.5 rounded-xl border border-[#DDDCD6] bg-white focus:border-ink focus:ring-2 focus:ring-ink/10 transition-all duration-200 outline-none ${isFooter ? 'text-sm py-2' : ''} ${errors.captcha ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : ''}`}
-        />
         {errors.captcha && (
           <p className="text-xs text-red-500 mt-1">{errors.captcha}</p>
         )}
