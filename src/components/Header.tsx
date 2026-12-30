@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { SPORTS, NAV } from "@/data/site";
 import { SPORTS_APP_PAGES } from "@/data/sportsApps";
 import { AI_PAGES } from "@/data/aiPages";
+import { COST_GUIDE_PATH, COST_GUIDE_LABEL } from "@/data/costGuide";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -88,6 +89,10 @@ export default function Header() {
                       </Link>
                     ))}
                   </div>
+                  <Link href={COST_GUIDE_PATH} className="col-span-4 mt-1 flex items-center justify-between rounded-xl border-t border-white/10 px-4 py-3 hover:bg-white/5">
+                    <span className="text-[15px] text-white">{COST_GUIDE_LABEL}: full price &amp; build guide</span>
+                    <span className="text-[13px] text-white/60">Free cost calculator →</span>
+                  </Link>
                 </div>
               </div>
             )}
@@ -146,6 +151,9 @@ export default function Header() {
                     <Link href={p.path} className="block py-3.5 text-lg">✦ {p.name}</Link>
                   </li>
                 ))}
+                <li className="border-b border-white/10">
+                  <Link href={COST_GUIDE_PATH} className="block py-3.5 text-lg">{COST_GUIDE_LABEL} guide</Link>
+                </li>
               </ul>
             </div>
             <ul className="flex flex-col">

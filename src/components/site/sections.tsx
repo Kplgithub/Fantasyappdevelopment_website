@@ -6,6 +6,7 @@ import { SectionHead, Serif, ArrowIcon, Glow } from "@/components/site/ui";
 import { SPORTS, CONTACT, type SportKey } from "@/data/site";
 import { MARKET_PAGES } from "@/data/markets";
 import { SPORTS_APP_PAGES } from "@/data/sportsApps";
+import { COST_GUIDE_YEAR, COST_GUIDE_PATH, COST_GUIDE_LABEL } from "@/data/costGuide";
 import { getApiBase } from "@/utils/api";
 
 /* ------------------------------------------------------------------ */
@@ -470,6 +471,9 @@ export function ApproachSection({ n = "05" }: { n?: string }) {
             </li>
           ))}
         </ol>
+        <p className="mt-8 text-[15px] text-muted">
+          Want the numbers first? Read our <Link href={COST_GUIDE_PATH} className="ulink font-semibold text-ink">{COST_GUIDE_LABEL.toLowerCase()} and timeline guide</Link>.
+        </p>
       </div>
     </section>
   );
@@ -510,6 +514,33 @@ export async function TestimonialsSection() {
                 </figcaption>
               </figure>
             ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Internal link to the yearly cost guide.                              */
+/* ------------------------------------------------------------------ */
+export function CostGuideBanner({ topic = "fantasy app" }: { topic?: string }) {
+  return (
+    <section className="pb-6 pt-2 md:pb-10">
+      <div className="wrap">
+        <div className="tile tile-light flex flex-col items-start justify-between gap-5 p-7 md:flex-row md:items-center md:p-9">
+          <div className="max-w-2xl">
+            <p className="label text-muted">Planning your budget?</p>
+            <p className="display mt-2 text-[24px] font-semibold leading-tight tracking-tight md:text-[28px]">
+              See what your {topic} will cost to build in {COST_GUIDE_YEAR}.
+            </p>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">
+              Our <Link href={COST_GUIDE_PATH} className="ulink font-semibold text-ink">{COST_GUIDE_LABEL.toLowerCase()} guide</Link> breaks it down by app type, sport, feature and market, with a free calculator.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href={`${COST_GUIDE_PATH}#calculator`} className="btn btn-dark">Estimate my cost <ArrowIcon /></Link>
+            <Link href={COST_GUIDE_PATH} className="btn btn-ghost">Read the guide</Link>
           </div>
         </div>
       </div>

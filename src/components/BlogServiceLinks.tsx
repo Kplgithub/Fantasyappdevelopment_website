@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { COST_GUIDE_PATH, COST_GUIDE_LABEL } from "@/data/costGuide";
 
 // Each sport's service page, the keyword it targets, and words that mark a post as about that sport.
 const SERVICES = [
@@ -62,6 +63,13 @@ export default function BlogServiceLinks({ text }: { text: string }) {
                 {matched.length > 1 ? "services" : "service"} for features and timelines.
               </>
             )}
+          </p>
+          <p className="mt-3 text-[#3A3A42] leading-relaxed">
+            Working out a budget? Our{" "}
+            <Link href={COST_GUIDE_PATH} className="font-semibold text-accent hover:underline">
+              {COST_GUIDE_LABEL.toLowerCase()} guide
+            </Link>{" "}
+            covers prices by app type, sport and market, with a free cost calculator.
           </p>
           {markets.length > 0 && (
             <p className="mt-3 text-[#3A3A42] leading-relaxed">
