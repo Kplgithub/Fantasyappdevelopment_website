@@ -8,14 +8,15 @@ import { SectionHead, Serif, FaqList, faqJsonLd, Glow, ArrowIcon } from "@/compo
 import { LeadSection, WorkCases } from "@/components/site/sections";
 import CostEstimator from "@/components/site/CostEstimator";
 import { CONTACT } from "@/data/site";
+import { COST_GUIDE_YEAR, COST_GUIDE_PATH } from "@/data/costGuide";
 
 export const revalidate = 300;
 
-// Change YEAR (and UPDATED) once a year; the URL stays the same.
-const YEAR = 2027;
+// Change COST_GUIDE_YEAR in src/data/costGuide.ts (and UPDATED here) once a year; the URL stays the same.
+const YEAR = COST_GUIDE_YEAR;
 const UPDATED = "2026-12-30T10:00:00+05:30";
 const PUBLISHED = "2026-12-28T10:00:00+05:30";
-const PATH = "/fantasy-app-development-cost";
+const PATH = COST_GUIDE_PATH;
 const TITLE = `Fantasy App Development Cost ${YEAR}: Full Price & Build Guide`;
 const DESC = `How much does fantasy app development cost in ${YEAR}? USD prices by app type, sport, feature and market, running costs, timelines and a free cost calculator.`;
 

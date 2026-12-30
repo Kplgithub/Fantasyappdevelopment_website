@@ -3,6 +3,7 @@ import Image from "next/image";
 import { SPORTS, CONTACT } from "@/data/site";
 import { MARKET_PAGES } from "@/data/markets";
 import { SPORTS_APP_PAGES } from "@/data/sportsApps";
+import { COST_GUIDE_YEAR } from "@/data/costGuide";
 import { AI_PAGES } from "@/data/aiPages";
 
 export default function Footer() {
@@ -42,7 +43,7 @@ export default function Footer() {
               <li><Link href="/about-us" className="hover:text-white">About us</Link></li>
               <li><Link href="/portfolio" className="hover:text-white">Our work</Link></li>
               <li><Link href="/blogs" className="hover:text-white">Insights &amp; guides</Link></li>
-              <li><Link href="/fantasy-app-development-cost" className="hover:text-white">App cost guide 2027</Link></li>
+              <li><Link href="/fantasy-app-development-cost" className="hover:text-white">App cost guide {COST_GUIDE_YEAR}</Link></li>
               <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
             </ul>
           </div>

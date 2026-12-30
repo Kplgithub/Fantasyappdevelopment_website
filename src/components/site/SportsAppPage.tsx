@@ -5,7 +5,7 @@ import RelatedBlogs from "@/components/RelatedBlogs";
 import { SITE_URL, serviceJsonLd } from "@/data/organization";
 import { SPORTS_APP_BY_SLUG, type SportsAppSlug } from "@/data/sportsApps";
 import { PageHero, SectionHead, Serif, FaqList, faqJsonLd, Glow } from "@/components/site/ui";
-import { WorkCases, SportsAppsSection, LeadSection } from "@/components/site/sections";
+import { WorkCases, SportsAppsSection, LeadSection, CostGuideBanner } from "@/components/site/sections";
 
 export function sportsAppMetadata(slug: SportsAppSlug): Metadata {
   const p = SPORTS_APP_BY_SLUG[slug];
@@ -154,6 +154,7 @@ export default function SportsAppPage({ slug }: { slug: SportsAppSlug }) {
         </div>
       </section>
 
+      <CostGuideBanner topic={`${p.short.toLowerCase()} app`} />
       <WorkCases n="05" />
       <FaqList items={p.faqs} n="06" title={<>{p.short} app <Serif>questions.</Serif></>} />
       <SportsAppsSection n="07" exclude={p.slug} />

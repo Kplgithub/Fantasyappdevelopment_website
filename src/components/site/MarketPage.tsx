@@ -6,7 +6,7 @@ import RelatedBlogs from "@/components/RelatedBlogs";
 import { SITE_URL, serviceJsonLd } from "@/data/organization";
 import { MARKET_BY_SLUG, type MarketSlug } from "@/data/markets";
 import { PageHero, SectionHead, Serif, FaqList, faqJsonLd, ArrowIcon, Glow } from "@/components/site/ui";
-import { WorkCases, MarketsSection, LeadSection } from "@/components/site/sections";
+import { WorkCases, MarketsSection, LeadSection, CostGuideBanner } from "@/components/site/sections";
 
 export function marketMetadata(slug: MarketSlug): Metadata {
   const m = MARKET_BY_SLUG[slug];
@@ -199,6 +199,7 @@ export default function MarketPage({ slug }: { slug: MarketSlug }) {
         </div>
       </section>
 
+      <CostGuideBanner topic={`${m.short} fantasy app`} />
       <WorkCases n="05" />
       <FaqList items={m.faqs} n="06" title={<>Asked by {m.short} <Serif>founders.</Serif></>} />
       <MarketsSection n="07" exclude={m.slug} />

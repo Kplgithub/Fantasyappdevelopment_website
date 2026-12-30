@@ -6,7 +6,7 @@ import RelatedBlogs from "@/components/RelatedBlogs";
 import { SITE_URL, serviceJsonLd } from "@/data/organization";
 import { AI_PAGE_BY_SLUG, type AiPageContent, type AiSlug } from "@/data/aiPages";
 import { SectionHead, Serif, FaqList, faqJsonLd, Glow, ArrowIcon } from "@/components/site/ui";
-import { WorkCases, LeadSection } from "@/components/site/sections";
+import { WorkCases, LeadSection, CostGuideBanner } from "@/components/site/sections";
 import { AiStrip, AiPipeline, AiServicesSection, AiCore } from "@/components/site/ai";
 import AiArena from "@/components/site/AiArena";
 import Reveal from "@/components/site/Reveal";
@@ -484,6 +484,7 @@ export default function AiPage({ slug }: { slug: AiSlug }) {
         </div>
       </section>
 
+      <CostGuideBanner topic="AI-powered app" />
       <WorkCases n="07" />
       <FaqList items={p.faqs} n="08" title={<>{p.short} <Serif>questions.</Serif></>} />
       <AiServicesSection n="09" exclude={p.slug} />
