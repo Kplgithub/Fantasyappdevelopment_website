@@ -42,6 +42,7 @@ export const organizationJsonLd = {
       description: organization.description,
       email: organization.email,
       telephone: organization.telephone,
+      priceRange: "$$",
       numberOfEmployees: {
         "@type": "QuantitativeValue",
         value: organization.employees,

@@ -13,7 +13,8 @@ export const revalidate = 300;
 
 // Change YEAR (and UPDATED) once a year; the URL stays the same.
 const YEAR = 2027;
-const UPDATED = "2026-12-28";
+const UPDATED = "2026-12-30T10:00:00+05:30";
+const PUBLISHED = "2026-12-28T10:00:00+05:30";
 const PATH = "/fantasy-app-development-cost";
 const TITLE = `Fantasy App Development Cost ${YEAR}: Full Price & Build Guide`;
 const DESC = `How much does fantasy app development cost in ${YEAR}? USD prices by app type, sport, feature and market, running costs, timelines and a free cost calculator.`;
@@ -239,7 +240,7 @@ export default function CostGuidePage() {
     "@type": "Article",
     headline: TITLE,
     description: DESC,
-    datePublished: "2026-12-28",
+    datePublished: PUBLISHED,
     dateModified: UPDATED,
     mainEntityOfPage: `${SITE_URL}${PATH}`,
     image: `${SITE_URL}/img/stadium.webp`,
