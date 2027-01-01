@@ -1,0 +1,36 @@
+{
+  "title": "How to Build a Fantasy Cricket App Like Dream11: Step-by-Step Guide",
+  "titleTag": "How to Build a Fantasy Cricket App Like Dream11 (2026)",
+  "pageTitle": "how-to-build-a-fantasy-cricket-app-like-dream11",
+  "description": "Learn how to build a fantasy cricket app like Dream11 in 2026: business model, features, tech stack, timeline, cost and India's new gaming law.",
+  "category": "General",
+  "author": "Charles Vincent",
+  "imageAlt": "Fantasy cricket app team builder screen on a smartphone",
+  "meta": "",
+  "faqs": [
+    {
+      "question": "How do I build a fantasy cricket app like Dream11?",
+      "answer": "Pick your market and business model, plan core features (team builder, contests, live points, admin panel), connect a ball-by-ball cricket data feed, choose a scalable tech stack, then build an MVP, load test it and launch around a major tournament."
+    },
+    {
+      "question": "How long does it take to develop a fantasy cricket app?",
+      "answer": "A basic MVP usually takes 2 to 4 months, a mid-level app 4 to 6 months, and an advanced platform with AI features 6 to 10 months or more, depending on features and platforms."
+    },
+    {
+      "question": "Is a fantasy cricket app legal in India?",
+      "answer": "Free-to-play fantasy cricket apps can operate in India. The Promotion and Regulation of Online Gaming Act, 2025 bans real-money online games, so paid contests are not allowed. Always confirm your model with a gaming lawyer."
+    },
+    {
+      "question": "How does a free fantasy cricket app make money?",
+      "answer": "Through in-app advertising, sponsored and branded contests, premium subscriptions for expert tools, and white-label or private league deals with brands, media and clubs."
+    },
+    {
+      "question": "Which tech stack is best for a fantasy cricket app?",
+      "answer": "A common stack is Flutter or React Native for mobile, Node.js or Go for the backend, PostgreSQL or MongoDB with Redis for live leaderboards, and AWS or Google Cloud with auto-scaling."
+    },
+    {
+      "question": "What features does a fantasy cricket app need?",
+      "answer": "Sign-up with age check, match lobby, credit-based team builder, captain and vice-captain picks, contests and private leagues, live scoring and leaderboards, push notifications, rewards, and a full admin panel."
+    }
+  ]
+}
