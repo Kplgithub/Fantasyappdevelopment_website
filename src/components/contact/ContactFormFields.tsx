@@ -3,13 +3,9 @@
 
 import { useState, useRef, useCallback, ChangeEvent, FormEvent } from "react";
 
-// Default the phone country from the browser language (en-GB -> gb), else US.
-const PHONE_COUNTRIES = ["us", "ae", "au", "gb", "in", "sa", "ca"];
-function detectCountry(): string {
-  if (typeof navigator === "undefined") return "us";
-  const region = (navigator.language || "").split("-")[1]?.toLowerCase();
-  return region && /^[a-z]{2}$/.test(region) ? region : "us";
-}
+// Phone country always defaults to India (+91); visitors can still pick another.
+const PHONE_COUNTRIES = ["in", "us", "ae", "au", "gb", "sa", "ca"];
+const DEFAULT_PHONE_COUNTRY = "in";
 import { Loader2 } from "lucide-react";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
@@ -36,7 +32,7 @@ export function ContactFormFields({
   message: "",
 });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [phoneCountry] = useState(detectCountry);
+  const phoneCountry = DEFAULT_PHONE_COUNTRY;
   const [isLoading, setIsLoading] = useState(false);
   const [interacted, setInteracted] = useState(false);
   const [captcha, setCaptcha] = useState<{ question: string; token: string } | null>(null);
